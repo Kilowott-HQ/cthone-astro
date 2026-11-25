@@ -18,18 +18,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="carousel__shade" aria-hidden="true"></div>
 
   <div class="carousel__nav">
-    <button type="button" class="carousel__btn" data-prev aria-label="Previous capabilities" disabled>←</button>
-    <button type="button" class="carousel__btn" data-next aria-label="Next capabilities">→</button>
+    <button type="button" class="carousel__btn carousel__btn--prev" data-prev aria-label="Previous capabilities" disabled><Icon name="arrow" size={16} /></button>
+    <button type="button" class="carousel__btn" data-next aria-label="Next capabilities"><Icon name="arrow" size={16} /></button>
   </div>
 
   <ul class="carousel__track" data-track aria-label="Honing capabilities">
     {items.map((c) => (
       <li class="cap" tabindex="0" data-img={imageUrl(c.image, 2520)}>
-        <span class="cap__meta t-label"><span>{pad(c.order)}</span>{c.group}</span>
-        <span class="cap__name t-body-l">{c.name}</span>
+        <span class="cap__label">
+          <span class="cap__meta t-label"><span>{pad(c.order)}</span>{c.group}</span>
+          <span class="cap__name">{c.name}</span>
+        </span>
         <span class="cap__arrow" aria-hidden="true"><Icon name="arrow" size={14} /></span>
-        {c.description && <span class="cap__desc t-body-s">{c.description}</span>}
-      </li>
+              </li>
     ))}
   </ul>
 </div>
@@ -42,14 +43,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .carousel__nav { position: relative; display: flex; justify-content: flex-end; gap: 8px; padding: 0 40px 16px; }
   .carousel__btn {
     width: 54px; height: 50px; display: grid; place-items: center;
-    border: 1px solid var(--amber-500); color: var(--amber-500); background: rgb(12 14 17 / 0.35);
+    color: var(--amber-500); background: rgb(224 162 74 / 0.3);
     backdrop-filter: blur(8px); transition: background-color 0.2s, opacity 0.2s;
   }
-  .carousel__btn:hover:not(:disabled) { background: var(--amber-tint-30); }
+  .carousel__btn--prev :global(svg) { rotate: 180deg; }
+  .carousel__btn:hover:not(:disabled) { background: rgb(224 162 74 / 0.5); }
   .carousel__btn:disabled { opacity: 0.35; cursor: default; }
 
   .carousel__track {
-    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 230px; gap: 16px;
+    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: 16px; align-items: start;
     padding: 0 40px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 40px;
     scrollbar-width: none;
   }
@@ -57,20 +59,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .cap {
     position: relative; scroll-snap-align: start;
-    display: grid; gap: 14px; align-content: start; min-height: 102px;
-    padding: 24px 48px 24px 24px;
-    background: rgb(12 14 17 / 0.45); backdrop-filter: blur(10px);
-    border: 1px solid var(--on-dark-line-strong); color: var(--on-dark-primary);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 231px;
+    padding: 24px; background: rgb(0 0 0 / 0.4); backdrop-filter: blur(10px);
+    border: 1px solid transparent; color: #fff;
     cursor: default; transition: background-color 0.3s var(--ease), border-color 0.3s;
   }
+  .cap__label { display: grid; gap: 12px; }
+  .cap__name { font-size: 1.125rem; line-height: 1.4; white-space: nowrap; }
   .cap:hover, .cap:focus-visible { background: rgb(224 162 74 / 0.22); border-color: var(--amber-500); outline: none; }
-  .cap__meta { display: flex; gap: 12px; color: var(--on-dark-secondary); }
-  .cap__arrow { position: absolute; right: 24px; top: 50%; translate: 0 -50%; }
-  .cap__desc { color: var(--on-dark-secondary); }
+  .cap__meta { display: flex; gap: 14px; color: #fff; }
+  .cap__arrow { display: flex; }
 
   @media (max-width: 700px) {
     .carousel { aspect-ratio: auto; min-height: 460px; }
     .carousel__nav { padding-inline: 16px; }
+    .cap__name { white-space: normal; }
     .carousel__track { grid-auto-columns: 75%; padding: 0 16px 16px; scroll-padding-inline: 16px; }
   }
 </style>

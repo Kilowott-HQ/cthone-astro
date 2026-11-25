@@ -236,9 +236,12 @@ const serviceSchema = {
 
   /* SPECS */
   .dark-band { position: relative; }
-  .specs__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 56px; }
-  :global(.specs__spin) { width: 180px !important; flex: none; margin-bottom: -24px; }
-  @media (max-width: 700px) { :global(.specs__spin) { width: 96px !important; } }
+  /* Figma 02: heading 140px from top; tool drawing floats top-right, tilted 13deg, not in the flow */
+  .specs { padding-top: clamp(72px, 9vw, 140px); }
+  .specs__head { position: relative; margin-bottom: 64px; }
+  :global(.specs__spin) { position: absolute !important; right: -55px; bottom: -30px; width: 176px !important; rotate: 13.2deg; }
+  @media (max-width: 1440px) { :global(.specs__spin) { right: 0; } }
+  @media (max-width: 700px) { :global(.specs__spin) { width: 84px !important; bottom: calc(100% + 8px); } }
 
   /* EQUIPMENT */
   .equipment { padding-top: 0; }
@@ -256,10 +259,12 @@ const serviceSchema = {
 
   /* INDUSTRIES */
   .industries__grid { display: grid; grid-template-columns: minmax(0, 740px) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .ind-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--line-light); border-left: 1px solid var(--line-light); }
-  .ind { display: grid; gap: 18px; padding: 18px; min-height: 105px; background: var(--surface-card); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); transition: background-color 0.25s; }
+  /* Figma: #e5e7eb frame, 1px gaps, cells #f2f4f6 @76% over it */
+  .ind-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; padding: 1px; margin-top: 57px; background: #e5e7eb; }
+  .ind { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 16px 18px; min-height: 104px; background: #eff1f3; transition: background-color 0.25s; }
+  .ind span { font-size: 0.875rem; font-weight: 500; color: #111; }
   .ind:hover { background: var(--surface-white); }
-  .ind :global(svg) { color: var(--ink-700); }
+  .ind :global(svg) { color: #111; }
   :global(.industries__img) { width: 100%; aspect-ratio: 472 / 500; object-fit: cover; }
   @media (max-width: 900px) {
     .industries__grid { grid-template-columns: 1fr; }

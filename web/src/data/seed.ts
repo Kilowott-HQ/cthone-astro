@@ -486,7 +486,7 @@ export const pages = {
     hero: {
       heading: 'Precision honing services for diverse industries',
       text: 'Expert I.D. honing: in line, vertical and horizontal, plus blind holes, off-set, key-ways, pipes, tubes, molds and much more.',
-      image: '/img/industries-1.jpg',
+      image: '/img/services-hero.jpg',
       primary: { label: 'Request a quote', href: '#quote' },
       secondary: { label: 'View specifications', href: '#specs' },
       stats: [
@@ -521,7 +521,7 @@ export const pages = {
     industries: {
       heading: 'Where these parts go',
       text: 'Twelve industries, from aerospace and military to medical, marine and oil & gas.',
-      image: '/img/industries-2.jpg',
+      image: '/img/services-industries.jpg',
     },
     approvals: {
       heading: 'Registered & approved',
