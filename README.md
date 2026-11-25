@@ -73,10 +73,8 @@ Without JavaScript the form still posts (no drawing) and lands on `/thank-you`.
 ## Before launch — content to confirm with the client
 
 Search the code for `TODO(content)`:
-- Standard lead time (`[X–Y] days`) — placeholder in the design
 - Testimonial names are design placeholders — need real, approved quotes
 - Steel Piston Shock Strut: live copy describes a bellcrank; needs real job data
 - Steel Pitchlink length (“15,750″” on live site), Plunger tolerance (“+/- 0001”)
-- Facebook / LinkedIn URLs
 - About title said “Since 1972” on the live site; body says 1971 (site now uses 1971)
 - Figma-only photos (services hero, capability carousel, hangar, careers collage, map) still to export

@@ -25,8 +25,8 @@ export const siteSettings: SiteSettings = {
   hours: { days: 'Monday – Friday', time: '7:00 a.m. – 5:00 p.m.' },
   mapsUrl: 'https://maps.google.com/?q=9+Grace+Avenue+Plainville+CT+06062',
   socials: [
-    { label: 'Facebook', href: 'https://www.facebook.com/' }, // TODO(content): confirm page URL
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' }, // TODO(content): confirm page URL
+    { label: 'Facebook', href: 'https://www.facebook.com/cthoneinc' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/ct-hone-inc/' },
   ],
   registration: 'ISO Standard AS9003:2012',
   nav: [
@@ -424,8 +424,7 @@ const envelope = {
     { heading: 'Dimensions', items: [{ label: 'Bore diameter (I.D.)', value: '.060″ – 18″' }, { label: 'Part length', value: 'Up to 12 ft' }] },
     { heading: 'Precision', items: [{ label: 'Tolerance', value: '± .00005″', note: 'fifty millionths' }, { label: 'Surface finish', value: '4 µin Ra', note: 'material dependent' }] },
     { heading: 'Scope', items: [{ label: 'Materials', value: 'Steel, Al, Ti' }, { label: 'Volume', value: '1 pc → production' }] },
-    // TODO(content): standard lead time is a placeholder in the design.
-    { heading: 'Turnaround', items: [{ label: 'Standard lead', value: '[X–Y] business days', accent: true }, { label: 'Rush service', value: '24 hr available' }] },
+    { heading: 'Turnaround', items: [{ label: 'Standard lead', value: '5–7 business days', accent: true }, { label: 'Rush service', value: '24 hr available' }] },
   ],
 };
 
@@ -450,7 +449,7 @@ export const pages = {
       primary: { label: 'Request a quote', href: '#quote' },
       secondary: { label: 'See our work', href: '#work' },
       stats: [
-        { value: '[X–Y] days', label: 'Business-day lead', accent: true }, // TODO(content)
+        { value: '5–7 days', label: 'Business-day lead', accent: true },
         { value: '24 hr', label: 'Rush service' },
         { value: '1 unit', label: 'Minimum order' },
         { value: '.060″–18″', label: 'I.D. range, to 12′ long' },
@@ -519,7 +518,7 @@ export const pages = {
         { heading: 'Dimensions', items: [{ label: 'Diameter (I.D.)', value: '.060″–18″' }, { label: 'Maximum length', value: 'Up to 12 ft' }] },
         { heading: 'Precision', items: [{ label: 'Tolerance', value: '± .00005″', note: 'fifty millionths' }, { label: 'Surface finish', value: '4 µin Ra', note: 'material dependent' }] },
         { heading: 'Scope', items: [{ label: 'Volume', value: '1 unit → mid volume' }, { label: 'Materials', value: '28 types' }] },
-        { heading: 'Turnaround', items: [{ label: 'Standard lead', value: '[X–Y] business days', accent: true }, { label: 'Rush service', value: '24 hr available' }] },
+        { heading: 'Turnaround', items: [{ label: 'Standard lead', value: '5–7 business days', accent: true }, { label: 'Rush service', value: '24 hr available' }] },
       ],
     },
     equipment: {
