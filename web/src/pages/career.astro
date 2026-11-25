@@ -8,6 +8,10 @@ const [page, settings, jobs] = await Promise.all([getPage('careers'), getSetting
 const [introImg, ...rest] = page.images;
 const collage = rest.slice(0, 5);
 const applyImg = rest[5] ?? introImg;
+// "[x]" → amber chip, "/" → desktop line break (see Studio field help).
+const headline = (page.headline ?? '').split('/').map((line) =>
+  line.split(/(\[[^\]]+\])/).filter(Boolean).map((t) => (t.startsWith('[') ? { chip: true, text: t.slice(1, -1) } : { chip: false, text: t })),
+);
 const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 const mailto = (subject: string) => `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -46,7 +50,12 @@ const jobSchema = jobs.map((j) => ({
     <!-- Headline with inline amber chips + 5-photo collage -->
     <section class="headline" aria-label="Why work here">
       <p class="headline__text" data-reveal>
-        CT Hone <span class="chip">1971</span> offers steady, skilled work<br class="lg-br" /> for machinists ready to build<br class="lg-br" /> a career <span class="chip">± .00005″</span> in precision honing.
+        {headline.map((line, li) => (
+          <>
+            {li > 0 && <br class="lg-br" />}
+            {line.map((part) => (part.chip ? <span class="chip">{part.text}</span> : part.text))}
+          </>
+        ))}
       </p>
       <div class="collage" data-reveal>
         {collage.map((src, i) => (

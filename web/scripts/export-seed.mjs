@@ -123,7 +123,7 @@ seed.jobs.forEach((j, i) => docs.push({ ...prep(j), _type: 'job', slug: slug(j.s
 }
 
 /* Page singletons */
-const pageTypes = { home: 'pageHome', honingServices: 'pageHoningServices', about: 'pageAbout', contact: 'pageContact', careers: 'pageCareers' };
+const pageTypes = { home: 'pageHome', honingServices: 'pageHoningServices', about: 'pageAbout', contact: 'pageContact', careers: 'pageCareers', project: 'pageProject' };
 for (const [k, type] of Object.entries(pageTypes)) {
   const page = prep(seed.pages[k]);
   if (k === 'home') page.work.projects = seed.homeProjectOrder.map((s) => projectIdBySlug[s]).filter(Boolean).map(ref);

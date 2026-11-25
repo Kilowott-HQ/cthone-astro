@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
 import Icon from '../../components/Icon.astro';
 import RfqSection from '../../components/RfqSection.astro';
-import { getProjects, getSettings } from '../../lib/content';
+import { getPage, getProjects, getSettings } from '../../lib/content';
 import type { Project } from '../../lib/types';
 
 export async function getStaticPaths() {
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 interface Props { project: Project }
 const { project } = Astro.props;
-const [settings, all] = await Promise.all([getSettings(), getProjects()]);
+const [settings, all, shared] = await Promise.all([getSettings(), getProjects(), getPage('project')]);
 
 const related = (project.related ?? [])
   .map((s) => all.find((p) => p.slug === s))
@@ -59,13 +59,8 @@ const breadcrumb = {
       <div class="bloom bloom--proj" style="left:-281px; top:-162px"></div>
       <div class="container">
         <div class="others__head" data-reveal>
-          <h2 id="others-heading" class="t-h2">Capable for all your needs</h2>
-          <p>
-            At CT Hone, Inc., we specialize in providing precision I.D. honing services to customers in a variety of
-            industries. Our state-of-the-art facility and equipment, as well as our skilled staff, gives us the ability
-            to meet the most challenging honing requirements. Here are just a few examples of I.D. honing projects that
-            we have completed for our customers.
-          </p>
+          <h2 id="others-heading" class="t-h2">{shared.relatedHeading}</h2>
+          <p>{shared.relatedText}</p>
         </div>
         <ul class="plates" data-reveal>
           {related.map((p) => (
@@ -88,8 +83,8 @@ const breadcrumb = {
 
   <RfqSection
     settings={settings}
-    heading="Have a part like this?"
-    text={`Send the print for your ${project.materialShort ?? 'part'} part and we will quote it, same or next day. One-off prototypes through mid-volume production, with no minimum.`}
+    heading={shared.rfqHeading}
+    text={shared.rfqText.replace('{material}', project.materialShort ?? 'part').replace('part part', 'part')}
     assurances={[]}
     variant="steps"
     material={project.material}

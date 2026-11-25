@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import RfqForm from '../components/RfqForm.astro';
 import { getContacts, getPage, getSettings } from '../lib/content';
+import { imageUrl } from '../lib/sanity';
 
 const [page, settings, contacts] = await Promise.all([getPage('contact'), getSettings(), getContacts()]);
 const tel = (p: string) => `tel:+1${p.replace(/\D/g, '')}`;
@@ -74,7 +75,7 @@ const channels = [
         </div>
         <div class="map" data-reveal>
           <a href={settings.mapsUrl} target="_blank" rel="noopener" class="map__img-link" aria-label={`Open ${settings.address} in Google Maps`}>
-            <img class="map__img" src="/img/contact-map.png" alt="" width="715" height="470" loading="lazy" />
+            <img class="map__img" src={imageUrl(page.mapImage, 1430) ?? '/img/contact-map.png'} alt="" width="715" height="470" loading="lazy" />
           </a>
           <a class="map__label" href={settings.mapsUrl} target="_blank" rel="noopener">Open in Maps <Icon name="external" size={20} /></a>
         </div>

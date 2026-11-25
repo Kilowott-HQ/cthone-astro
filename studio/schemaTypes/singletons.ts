@@ -70,6 +70,7 @@ export const pageHoningServices = defineType({
     obj('equipment', 'Equipment', [heading, text]),
     obj('industries', 'Industries', [heading, text, img('image', 'Photo')]),
     obj('approvals', 'Approvals', [heading, text]),
+    obj('rfq', 'Quote section', [heading, text]),
   ],
   preview: { prepare: () => ({ title: 'Honing services page' }) },
 });
@@ -80,7 +81,6 @@ export const pageAbout = defineType({
     seoF, hero(false),
     obj('quote', 'Leadership quote', [txt('text', 'Quote'), str('name'), str('role'), img('photo', 'Portrait')]),
     obj('story', 'Story', [heading, strList('paragraphs', 'Paragraphs'), arr('figures', 'Rotating figures', 'figure')]),
-    strList('values', 'Values'),
     obj('registration', 'Registration', [heading]),
   ],
   preview: { prepare: () => ({ title: 'About page' }) },
@@ -88,7 +88,7 @@ export const pageAbout = defineType({
 
 export const pageContact = defineType({
   name: 'pageContact', title: 'Contact page', type: 'document',
-  fields: [seoF, str('eyebrow'), heading, text, str('directoryHeading', 'Directory heading')],
+  fields: [seoF, str('eyebrow'), heading, text, str('directoryHeading', 'Directory heading'), img('mapImage', 'Map image (links to Google Maps)')],
   preview: { prepare: () => ({ title: 'Contact page' }) },
 });
 
@@ -96,10 +96,22 @@ export const pageCareers = defineType({
   name: 'pageCareers', title: 'Careers page', type: 'document',
   fields: [
     seoF, heading, txt('intro', 'Intro'), txt('statement', 'Statement'), txt('statementSub', 'Statement sub-line', 2),
+    defineField({ ...txt('headline', 'Headline', 2), description: 'Put [square brackets] around words shown in an amber chip, and a / where the line should break on desktop.' }),
     txt('openingsLead', 'Open positions lead', 2), txt('beforeYouApply', 'Before you apply', 2), txt('reachUs', 'Reach us', 2),
-    defineField({ name: 'images', title: 'Photos (5)', type: 'array', of: [defineArrayMember({ type: 'image', options: { hotspot: true } })], validation: (r) => r.length(5) }),
+    defineField({ name: 'images', title: 'Photos (7)', type: 'array', of: [defineArrayMember({ type: 'image', options: { hotspot: true } })], validation: (r) => r.length(7),
+      description: 'In order: 1 intro photo (beside the statement), 2–6 the collage left→right (4 = tall centre photo), 7 the “Before you apply” photo.' }),
   ],
   preview: { prepare: () => ({ title: 'Careers page' }) },
+});
+
+export const pageProject = defineType({
+  name: 'pageProject', title: 'Project pages (shared)', type: 'document',
+  fields: [
+    str('relatedHeading', 'Other projects heading'), txt('relatedText', 'Other projects intro', 4),
+    str('rfqHeading', 'Quote section heading'),
+    defineField({ ...txt('rfqText', 'Quote section text', 3), description: '{material} is replaced with the project’s material, e.g. “aluminum”.' }),
+  ],
+  preview: { prepare: () => ({ title: 'Project pages (shared)' }) },
 });
 
 /** Singleton document IDs used by the website. */
@@ -110,6 +122,7 @@ export const SINGLETONS = [
   { id: 'page.about', type: 'pageAbout', title: 'About' },
   { id: 'page.contact', type: 'pageContact', title: 'Contact' },
   { id: 'page.careers', type: 'pageCareers', title: 'Careers' },
+  { id: 'page.project', type: 'pageProject', title: 'Project pages (shared)' },
 ] as const;
 
-export const singletonTypes = [siteSettings, pageHome, pageHoningServices, pageAbout, pageContact, pageCareers];
+export const singletonTypes = [siteSettings, pageHome, pageHoningServices, pageAbout, pageContact, pageCareers, pageProject];

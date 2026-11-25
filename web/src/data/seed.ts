@@ -430,6 +430,14 @@ const envelope = {
 };
 
 export const pages = {
+  project: {
+    relatedHeading: 'Capable for all your needs',
+    relatedText: 'At CT Hone, Inc., we specialize in providing precision I.D. honing services to customers in a variety of industries. Our state-of-the-art facility and equipment, as well as our skilled staff, gives us the ability to meet the most challenging honing requirements. Here are just a few examples of I.D. honing projects that we have completed for our customers.',
+    rfqHeading: 'Have a part like this?',
+    // {material} is replaced with the project's material (e.g. "aluminum"), or "part" if none.
+    rfqText: 'Send the print for your {material} part and we will quote it, same or next day. One-off prototypes through mid-volume production, with no minimum.',
+  },
+
   home: {
     seo: {
       title: 'CT Hone | Precision I.D. Honing Services, Plainville CT',
@@ -527,6 +535,10 @@ export const pages = {
       heading: 'Registered & approved',
       text: 'One registration, three customer approvals, and the secondary operations that keep a job in one shop.',
     },
+    rfq: {
+      heading: 'Have a part like this?',
+      text: 'Send the print for your part and we will quote it, same or next day. One-off prototypes through mid-volume production, with no minimum.',
+    },
   },
 
   about: {
@@ -558,7 +570,6 @@ export const pages = {
         { value: 'Custom', label: 'approach' },
       ],
     },
-    values: ['Expertise you trust.', 'Reliable. Proven. Precise.', 'Value without compromise.'],
     registration: { heading: 'Registration and paperwork' },
   },
 
@@ -571,6 +582,7 @@ export const pages = {
     heading: 'Speak directly with the team behind CT Hone',
     text: 'Got a question or want to explore how we can help? Reach out. Our team is ready to assist, no strings attached.',
     directoryHeading: 'Who to ask',
+    mapImage: '/img/contact-map.png',
   },
 
   careers: {
@@ -585,6 +597,8 @@ export const pages = {
     openingsLead: 'Join a family-owned shop and work alongside people who know the machines.',
     beforeYouApply: 'No forms or portals. Email your résumé or give us a call, and tell us about the machines you have run.',
     reachUs: 'We read every résumé. Call during shop hours to talk to someone on the floor.',
+    // [text] = amber chip, / = line break on desktop.
+    headline: 'CT Hone [1971] offers steady, skilled work / for machinists ready to build / a career [± .00005″] in precision honing.',
     // Figma order: split-intro photo, collage 1-5 (3 = tall centre), before-you-apply photo.
     images: ['/img/careers/intro.jpg', '/img/careers/collage-1.jpg', '/img/careers/collage-2.jpg', '/img/careers/collage-3.jpg', '/img/careers/collage-4.jpg', '/img/careers/collage-5.jpg', '/img/careers/apply.jpg'],
   },
