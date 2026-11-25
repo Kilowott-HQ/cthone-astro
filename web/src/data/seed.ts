@@ -80,7 +80,7 @@ export const projects: Project[] = [
       { label: 'Bore A', diameter: '.6300″' }, { label: 'Bore B', diameter: '.6925″' },
       { label: 'Bore C', diameter: '.7550″' }, { label: 'Bore D', diameter: '1.0050″' },
     ],
-    related: ['mount-for-aerospace', 'steel-pitchlink-for-aerospace', 'support-assembly-for-aerospace'],
+    related: ['steel-pitchlink-for-aerospace', 'titanium-link-assembly-for-aerospace', 'support-assembly-for-aerospace'],
     featuredOnHome: true,
   },
   {
