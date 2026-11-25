@@ -29,7 +29,7 @@ With no Sanity project configured, the site builds from `web/src/data/seed.ts`.
    npm run import-seed -w studio  # uploads images/PDFs + all documents
    ```
 4. `npm run studio` → http://localhost:3333. Deploy the Studio with `npm run deploy -w studio`.
-5. Add a Sanity webhook (on publish) → your Netlify build hook, so edits rebuild the static site.
+5. Add a Sanity webhook (on publish) → the Vercel deploy hook, so edits rebuild the static site.
 
 ## Content model
 
@@ -46,8 +46,17 @@ missing job-sheet values fall back to Hardness → True position → Part length
 
 ## Forms
 
-The RFQ form posts to **Netlify Forms** (`name="rfq"`, multipart, drawing upload ≤ 8 MB, honeypot spam
-filter). Set the notification email in Netlify → Forms. Larger files: the form asks people to email them.
+The RFQ form posts to `/api/quote` (a Vercel function), which sends it to **HubSpot** through the
+Forms API. Drawings (PDF/TIFF/JPG/STEP/DXF/DWG, up to 100 MB) are uploaded by the browser straight to
+**Vercel Blob** (`/api/upload` issues a short-lived token); HubSpot receives the file link.
+
+The HubSpot form only needs standard contact fields: `firstname`, `lastname`, `email`, `phone`,
+`company`, `message`. Material, quantity, finish, drawing link, NDA flag and the page are written into
+`message`. Env vars (see `web/.env.example`): `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_GUID`,
+`BLOB_READ_WRITE_TOKEN`. Staging uses the agency test portal; swap to the client portal at launch and
+register the site domain in HubSpot (tracking settings) or submissions are flagged as spam.
+
+Without JavaScript the form still posts (no drawing) and lands on `/thank-you`.
 
 ## Before launch — content to confirm with the client
 
