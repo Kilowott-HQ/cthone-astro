@@ -386,7 +386,7 @@ export const processSteps: ProcessStep[] = [
 
 export const jobs: Job[] = [
   {
-    _id: 'job-honing-machine-operator', title: 'Honing Machine Operator', slug: 'honing-machine-operator', active: true,
+    _id: 'job-honing-machine-operator', title: 'Honing Machine Operator', slug: 'honing-machine-operator', active: true, order: 1,
     tags: ['Full-time', 'Machining', 'Sunnen', 'Plainville, CT'],
     highlights: [
       'Full-time, on site in Plainville, CT', '2+ years in a machine shop',
@@ -399,12 +399,21 @@ export const jobs: Job[] = [
       { heading: 'Education', items: [{ label: 'Minimum', value: 'High school diploma' }] },
     ],
     duties: [
-      'Read blueprints and interpret their specifications',
-      'Operate honing machinery to precise tolerances',
-      'Take quality measurements with precision instruments',
-      'Identify materials and handle procurement',
-      'Follow detailed instructions accurately',
+      "Read blueprints and job orders for product specifications such as dimensions, tolerances, and number of parts to be honed, speeds, feed rates, work-holding fixtures, and honing tools to be used.",
+      "Measure honed work-piece for conformance to specifications, using measuring instruments, such as preset gauges, micrometers, & calipers.",
+      "Identify and obtain proper materials",
+      "Perform detailed work within precise limits and accuracy",
+      "Follow written and spoken instruction",
+      "Perform a variety of duties that will change often",
     ],
+  },
+  {
+    // TODO(content): Figma placeholder — bullets copied from the operator role; client to supply the real role or untick "Show on site".
+    _id: 'job-project-manager', title: 'Project Manager', slug: 'project-manager', active: true, order: 2,
+    tags: ["Full-time","Machining","Sunnen","Plainville, CT"],
+    highlights: ["Full-time, on site in Plainville, CT","2+ years in a machine shop","Experience on Sunnen honing machines","High school diploma or equivalent"],
+    summary: [{"heading":"Schedule","items":[{"label":"Type","value":"Full-time"},{"label":"Location","value":"Plainville, CT"}]}],
+    duties: [],
   },
 ];
 

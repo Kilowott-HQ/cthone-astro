@@ -74,6 +74,7 @@ Without JavaScript the form still posts (no drawing) and lands on `/thank-you`.
 
 Search the code for `TODO(content)`:
 - Testimonial names are design placeholders — need real, approved quotes
+- Careers: "Project Manager" is a Figma placeholder (bullets copied from the operator role) — real details, or untick "Show on site"
 - Steel Piston Shock Strut: live copy describes a bellcrank; needs real job data
 - Steel Pitchlink length (“15,750″” on live site), Plunger tolerance (“+/- 0001”)
 - About title said “Since 1972” on the live site; body says 1971 (site now uses 1971)

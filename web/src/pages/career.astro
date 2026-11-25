@@ -111,12 +111,16 @@ const jobSchema = jobs.map((j) => ({
                     </div>
                   ))}
                 </div>
-                <p class="t-label muted">What you will do</p>
-                <ol class="duties">
-                  {job.duties.map((d, n) => (
-                    <li><span class="t-caption amber">{pad(n + 1)}</span><span class="t-body-l">{d}</span></li>
-                  ))}
-                </ol>
+                {job.duties?.length > 0 && (
+                  <>
+                    <p class="t-label muted">What you will do</p>
+                    <ol class="duties">
+                      {job.duties.map((d, n) => (
+                        <li><span class="t-caption amber">{pad(n + 1)}</span><span class="t-body-l">{d}</span></li>
+                      ))}
+                    </ol>
+                  </>
+                )}
                 <div class="job__foot">
                   <a class="btn btn--primary" href={mailto(`Application: ${job.title}`)}>Email your résumé</a>
                   <a class="t-body-s" href={mailto(`Application: ${job.title}`)}>{settings.email}</a>
@@ -192,6 +196,7 @@ const jobSchema = jobs.map((j) => ({
   .openings__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 4.8vw, 4.25rem); line-height: 1.1; letter-spacing: -0.02em; }
   .empty { padding-block: 32px; color: #374151; }
   .role { display: grid; grid-template-columns: 380px 1fr; padding: 28px 0 32px; border-top: 1px solid var(--line-strong); }
+  .role:last-child { border-bottom: 1px solid var(--line-strong); }
   .role__meta { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
   .role__index { font-size: 0.875rem; font-weight: 500; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; max-width: 300px; }
