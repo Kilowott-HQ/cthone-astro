@@ -6,6 +6,8 @@ import type { SiteSettings } from '../lib/types';
 interface Props { settings: SiteSettings; theme?: 'light' | 'dark' }
 const { settings, theme = 'light' } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Pages without a quote form (careers, thank-you, 404) send the CTA to the Contact page's form.
+const quoteHref = /^\/(career|thank-you|404)$/.test(path) ? '/contact#quote' : '#quote';
 const isActive = (href: string) => {
   const h = href.split('#')[0];
   return h !== '/' && (path === h || path.startsWith(h + '/'));
@@ -51,7 +53,7 @@ const isActive = (href: string) => {
           )
         )}
       </ul>
-      <a href="#quote" class="btn btn--primary site-nav__cta">Request a quote</a>
+      <a href={quoteHref} class="btn btn--primary site-nav__cta">Request a quote</a>
     </nav>
   </div>
 </header>

@@ -6,6 +6,8 @@ import type { SiteSettings } from '../lib/types';
 interface Props { settings: SiteSettings }
 const { settings } = Astro.props;
 const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
+// Pages without a quote form (careers, thank-you, 404) send the link to the Contact page's form.
+const quoteHref = /^\/(career|thank-you|404)$/.test(Astro.url.pathname.replace(/\/$/, '')) ? '/contact#quote' : '#quote';
 ---
 <footer class="site-footer">
   <div class="container">
@@ -42,7 +44,7 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
           <p class="t-label col-heading">Contact</p>
           <ul class="links">
             <li><a href="/contact">Contact us</a></li>
-            <li><a href="#quote">Request a quote</a></li>
+            <li><a href={quoteHref}>Request a quote</a></li>
             <li><a href="/career">Careers</a></li>
           </ul>
         </div>

@@ -16,6 +16,8 @@ interface Props {
 const { seo, headerTheme = 'light', schema = [], noindex = false } = Astro.props;
 // Staging/UAT: PUBLIC_NOINDEX=1 hides every page from search engines (unset at launch).
 const hideSite = import.meta.env.PUBLIC_NOINDEX === '1';
+// Google Tag Manager (the live Webflow site uses GTM-N66BJMPD). Leave unset on staging so test traffic stays out of analytics.
+const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
 const settings = await getSettings();
 
 const site = Astro.site ?? new URL('https://www.cthone.com');
@@ -72,9 +74,15 @@ const org = {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" />
 
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {gtmId && (
+      <script is:inline define:vars={{ gtmId }}>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtmId);
+      </script>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
   </head>
   <body>
+    {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <a class="skip-link" href="#main">Skip to content</a>
     <Header settings={settings} theme={headerTheme} />
     <main id="main">
