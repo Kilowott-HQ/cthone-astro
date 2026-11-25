@@ -1,5 +1,5 @@
 /**
- * Singletons: site settings + one document per page (_id "page.<key>").
+ * Singletons: site settings + one document per page (_id "page-<key>"; no dots — Sanity treats dotted IDs as private).
  * Field shapes mirror web/src/data/seed.ts `pages` exactly.
  */
 import { defineArrayMember, defineField, defineType, type FieldDefinition } from 'sanity';
@@ -117,12 +117,12 @@ export const pageProject = defineType({
 /** Singleton document IDs used by the website. */
 export const SINGLETONS = [
   { id: 'siteSettings', type: 'siteSettings', title: 'Site settings' },
-  { id: 'page.home', type: 'pageHome', title: 'Home' },
-  { id: 'page.honingServices', type: 'pageHoningServices', title: 'Honing services' },
-  { id: 'page.about', type: 'pageAbout', title: 'About' },
-  { id: 'page.contact', type: 'pageContact', title: 'Contact' },
-  { id: 'page.careers', type: 'pageCareers', title: 'Careers' },
-  { id: 'page.project', type: 'pageProject', title: 'Project pages (shared)' },
+  { id: 'page-home', type: 'pageHome', title: 'Home' },
+  { id: 'page-honingServices', type: 'pageHoningServices', title: 'Honing services' },
+  { id: 'page-about', type: 'pageAbout', title: 'About' },
+  { id: 'page-contact', type: 'pageContact', title: 'Contact' },
+  { id: 'page-careers', type: 'pageCareers', title: 'Careers' },
+  { id: 'page-project', type: 'pageProject', title: 'Project pages (shared)' },
 ] as const;
 
 export const singletonTypes = [siteSettings, pageHome, pageHoningServices, pageAbout, pageContact, pageCareers, pageProject];

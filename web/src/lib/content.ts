@@ -56,7 +56,7 @@ export async function getProject(slug: string): Promise<Project | undefined> {
 export async function getHomeProjects(): Promise<Project[]> {
   const all = await getProjects();
   const order = sanityEnabled
-    ? await q<string[]>(`*[_id == "page.home"][0].work.projects[]->slug.current`)
+    ? await q<string[]>(`*[_id == "page-home"][0].work.projects[]->slug.current`)
     : seed.homeProjectOrder;
   return (order ?? []).map((s) => all.find((p) => p.slug === s)).filter((p): p is Project => Boolean(p));
 }
@@ -84,5 +84,5 @@ export async function getJobs(): Promise<Job[]> {
 /* ---------- Page singletons ---------- */
 export async function getPage<K extends keyof Pages>(key: K): Promise<Pages[K]> {
   if (!sanityEnabled) return seed.pages[key];
-  return q<Pages[K]>(`*[_id == $id][0]`, { id: `page.${key}` });
+  return q<Pages[K]>(`*[_id == $id][0]`, { id: `page-${key}` });
 }

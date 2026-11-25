@@ -127,7 +127,7 @@ const pageTypes = { home: 'pageHome', honingServices: 'pageHoningServices', abou
 for (const [k, type] of Object.entries(pageTypes)) {
   const page = prep(seed.pages[k]);
   if (k === 'home') page.work.projects = seed.homeProjectOrder.map((s) => projectIdBySlug[s]).filter(Boolean).map(ref);
-  docs.push({ ...page, _id: `page.${k}`, _type: type });
+  docs.push({ ...page, _id: `page-${k}`, _type: type });
 }
 
 mkdirSync(dirname(outFile), { recursive: true });
