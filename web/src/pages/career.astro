@@ -5,7 +5,9 @@ import Icon from '../components/Icon.astro';
 import { getJobs, getPage, getSettings } from '../lib/content';
 
 const [page, settings, jobs] = await Promise.all([getPage('careers'), getSettings(), getJobs()]);
-const [img1, img2, img3, img4, img5] = page.images;
+const [introImg, ...rest] = page.images;
+const collage = rest.slice(0, 5);
+const applyImg = rest[5] ?? introImg;
 const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 const mailto = (subject: string) => `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -25,32 +27,30 @@ const jobSchema = jobs.map((j) => ({
 }));
 ---
 <Base seo={page.seo} schema={jobSchema}>
-  <div class="container careers">
-    <!-- Hero card -->
-    <section class="card card--dark hero" data-reveal>
-      <div class="bloom" style="right:-280px; top:-320px"></div>
-      <h1 class="t-display">{page.heading}</h1>
-      <p class="t-body-l hero__text">{page.intro}</p>
+  <div class="careers">
+    <!-- Hero (Figma: centred title + intro on white) -->
+    <section class="hero" data-reveal>
+      <h1 class="hero__title">{page.heading}</h1>
+      <p class="hero__text">{page.intro}</p>
     </section>
 
-    <!-- Split intro -->
+    <!-- Split intro: beige statement card + photo -->
     <section class="split">
       <div class="card statement" data-reveal>
-        <p class="t-h4">{page.statement}</p>
-        <p class="t-body-l muted">{page.statementSub}</p>
+        <p class="statement__sub">{page.statement}</p>
+        <p class="statement__big">{page.statementSub}</p>
       </div>
-      <Img src={img1} alt="Honing tools at CT Hone" class="split__img" width={1400} sizes="(max-width: 900px) 100vw, 50vw" />
+      <Img src={introImg} alt="Honing tools at CT Hone" class="split__img" width={1376} sizes="(max-width: 900px) 100vw, 50vw" />
     </section>
 
-    <!-- Headline with inline chips + collage -->
+    <!-- Headline with inline amber chips + 5-photo collage -->
     <section class="headline" aria-label="Why work here">
-      <p class="t-h1 headline__text" data-reveal>
-        CT Hone <span class="chip">1971</span> offers steady, skilled work for machinists ready to build a career
-        <span class="chip">± .00005″</span> in precision honing.
+      <p class="headline__text" data-reveal>
+        CT Hone <span class="chip">1971</span> offers steady, skilled work<br class="lg-br" /> for machinists ready to build<br class="lg-br" /> a career <span class="chip">± .00005″</span> in precision honing.
       </p>
       <div class="collage" data-reveal>
-        {[img2, img3, img4, img5, img1].map((src, i) => (
-          <Img src={src} alt="" class={`collage__img collage__img--${i + 1}`} width={800} sizes="30vw" />
+        {collage.map((src, i) => (
+          <Img src={src} alt="" class={`collage__img collage__img--${i + 1}`} width={i === 2 ? 800 : 600} sizes="30vw" />
         ))}
       </div>
     </section>
@@ -58,27 +58,27 @@ const jobSchema = jobs.map((j) => ({
     <!-- Open positions -->
     <section class="card openings" id="openings" aria-labelledby="open-heading">
       <div class="openings__head">
-        <p class="t-body-l muted">{page.openingsLead}</p>
-        <h2 id="open-heading" class="t-h2">Open positions</h2>
+        <p class="openings__lead">{page.openingsLead}</p>
+        <h2 id="open-heading" class="openings__title">Open positions</h2>
       </div>
 
       {jobs.length === 0 && (
-        <p class="t-body-l muted empty">No open roles right now. We are always glad to hear from experienced honing machinists. Send us your résumé.</p>
+        <p class="empty">No open roles right now. We are always glad to hear from experienced honing machinists. Send us your résumé.</p>
       )}
 
       <ul class="roles">
         {jobs.map((job, i) => (
           <li class="role" data-reveal>
             <div class="role__meta">
-              <span class="t-label muted">{pad(i + 1)}</span>
-              <ul class="tags">{job.tags.map((t) => <li class="tag t-caption">{t}</li>)}</ul>
+              <span class="role__index">{pad(i + 1)}</span>
+              <ul class="tags">{job.tags.map((t) => <li class="tag">{t}</li>)}</ul>
             </div>
             <div class="role__content">
               <div class="role__title">
-                <h3 class="t-h4">{job.title}</h3>
-                <button type="button" class="role__open t-body-s-strong" data-open={`job-${job.slug}`}>See the full role ↗</button>
+                <h3>{job.title}</h3>
+                <button type="button" class="role__open" data-open={`job-${job.slug}`}>See the full role ↗</button>
               </div>
-              <ul class="bullets t-body">
+              <ul class="bullets">
                 {job.highlights.map((h) => <li>{h}</li>)}
               </ul>
             </div>
@@ -119,89 +119,103 @@ const jobSchema = jobs.map((j) => ({
       </ul>
 
       <div class="openings__foot">
-        <a class="btn btn--primary" href={mailto('Résumé')}>Email your résumé</a>
-        <a class="t-body-s muted" href={mailto('Résumé')}>{settings.email}</a>
+        <a class="btn btn--dark" href={mailto('Résumé')}>Email your résumé</a>
+        <a class="openings__mail" href={mailto('Résumé')}>{settings.email}</a>
       </div>
     </section>
 
     <!-- Info for candidates -->
-    <section class="card apply" aria-labelledby="apply-heading">
+    <section class="apply" aria-labelledby="apply-heading">
       <div class="apply__lead">
-        <h2 id="apply-heading" class="t-h3">Before you apply</h2>
-        <p class="t-body-l muted">{page.beforeYouApply}</p>
+        <h2 id="apply-heading" class="apply__title">Before you apply</h2>
+        <p>{page.beforeYouApply}</p>
       </div>
-      <Img src={img5} alt="" class="apply__img" width={900} sizes="(max-width: 900px) 100vw, 33vw" />
+      <Img src={applyImg} alt="" class="apply__img" width={880} sizes="(max-width: 900px) 100vw, 440px" />
       <div class="apply__reach">
-        <div>
-          <p class="t-h5">Reach us</p>
-          <p class="t-body-s muted">{page.reachUs}</p>
+        <div class="apply__reach-head">
+          <p class="reach__title">Reach us</p>
+          <p>{page.reachUs}</p>
         </div>
-        <a class="reach" href={`mailto:${settings.email}`}><span class="t-caption muted">Email</span><span class="t-body-l">{settings.email}</span><span aria-hidden="true">↗</span></a>
-        <a class="reach" href={tel}><span class="t-caption muted">Phone</span><span class="t-body-l">{settings.phone}</span><span aria-hidden="true">↗</span></a>
+        <a class="reach" href={`mailto:${settings.email}`}><span class="reach__arrow" aria-hidden="true">↗</span><span class="reach__label">Email</span><span class="reach__value">{settings.email}</span></a>
+        <a class="reach" href={tel}><span class="reach__arrow" aria-hidden="true">↗</span><span class="reach__label">Phone</span><span class="reach__value">{settings.phone}</span></a>
       </div>
     </section>
   </div>
 </Base>
 
 <style>
-  .careers { display: grid; gap: 16px; padding-block: 16px clamp(64px, 8vw, 120px); max-width: calc(1408px + 32px); padding-inline: 16px; }
-  .card { position: relative; overflow: hidden; background: var(--surface-white); border: 1px solid var(--line-light); padding: clamp(28px, 5vw, 72px); }
-  .card--dark { background: var(--dark-800); color: var(--on-dark-primary); border-color: transparent; }
+  /* Figma "Careers — Charité layout": white page, 16px gutters, 2px-radius cards stacked 16px apart */
+  .careers { display: grid; gap: 16px; padding: 16px 16px clamp(48px, 6vw, 96px); max-width: 1440px; margin-inline: auto; }
+  .careers :global(img) { border-radius: 2px; }
+  .card { position: relative; border-radius: 2px; }
+  :global(body:has(.careers)) { background: #fff; }
 
-  .hero { display: grid; gap: 32px; min-height: 480px; align-content: end; }
-  .hero h1 { position: relative; }
-  .hero__text { position: relative; max-width: 620px; color: var(--on-dark-secondary); }
+  .hero { display: grid; gap: 28px; justify-items: center; text-align: center; padding: clamp(48px, 6.7vw, 96px) 16px; }
+  .hero__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 4.8vw, 4.25rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .hero__text { max-width: 560px; color: #374151; font-size: 1.125rem; line-height: 1.4; }
 
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .statement { display: grid; gap: 28px; align-content: space-between; }
-  :global(.split__img) { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+  .split { display: grid; grid-template-columns: 704fr 688fr; gap: 16px; }
+  .statement { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: clamp(360px, 43vw, 620px); padding: 40px 40px 48px; background: #e8e6e1; }
+  .statement__sub { max-width: 420px; color: #374151; font-size: 1rem; line-height: 1.3; }
+  .statement__big { max-width: 560px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1; letter-spacing: -0.01em; color: #111; }
+  :global(.split__img) { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
   @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
-  .headline { padding-block: clamp(48px, 7vw, 100px) 0; }
-  .headline__text { max-width: 1100px; margin-inline: auto; text-align: center; }
-  .chip {
-    display: inline-block; vertical-align: middle; padding: 0.05em 0.35em; margin-inline: 0.1em;
-    border: 1px solid var(--amber-500); color: var(--amber-700); background: var(--amber-tint-20);
-    font-size: 0.6em; line-height: 1.3; border-radius: 999px;
-  }
-  .collage { display: grid; grid-template-columns: 188fr 300fr 400fr 300fr 188fr; gap: 8px; align-items: center; margin-top: 56px; }
-  :global(.collage__img) { width: 100%; height: 460px; object-fit: cover; }
-  :global(.collage__img--3) { height: 560px; }
-  @media (max-width: 900px) {
+  .headline { display: grid; gap: clamp(48px, 6.7vw, 96px); padding-block: clamp(64px, 8.3vw, 120px); }
+  .headline__text { max-width: 1100px; margin-inline: auto; text-align: center; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 3.75vw, 3.375rem); line-height: 1.35; letter-spacing: -0.01em; color: #111; }
+  @media (max-width: 900px) { .lg-br { display: none; } }
+  .chip { display: inline-block; vertical-align: middle; padding: 0.15em 0.5em; margin-inline: 0.15em; background: var(--amber-500); color: #111; font-size: 0.6em; line-height: 1.28; border-radius: 2px; }
+  .collage { display: grid; grid-template-columns: 188fr 300fr 400fr 300fr 188fr; gap: 8px; align-items: center; }
+  :global(.collage__img) { width: 100%; height: clamp(200px, 32vw, 460px); object-fit: cover; }
+  :global(.collage__img--3) { height: clamp(260px, 39vw, 560px); }
+  @media (max-width: 700px) {
     .collage { grid-template-columns: 1fr 1fr; }
-    :global(.collage__img) { height: 220px; }
+    :global(.collage__img) { height: 200px; }
     :global(.collage__img--3) { grid-column: 1 / -1; height: 280px; order: -1; }
-    :global(.collage__img--5) { display: none; }
+    :global(.collage__img--1), :global(.collage__img--5) { display: none; }
   }
 
-  .openings__head { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; padding-bottom: 32px; border-bottom: 1px solid var(--line-strong); }
-  .openings__head p { max-width: 420px; }
-  .empty { padding-block: 32px; }
-  .role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding-block: 36px; border-bottom: 1px solid var(--line-strong); }
-  .role__meta { display: grid; gap: 16px; align-content: start; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { padding: 6px 10px; border: 1px solid var(--line-strong); color: var(--ink-600); }
-  .role__content { display: grid; gap: 20px; }
-  .role__title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .role__open { color: var(--amber-700); }
+  .openings { padding: clamp(32px, 5vw, 72px) clamp(20px, 3.3vw, 48px); background: #f2f4f6; }
+  .openings__head { display: grid; grid-template-columns: 380px 1fr; align-items: center; padding-bottom: 40px; }
+  .openings__lead { max-width: 241px; color: #374151; font-size: 1rem; line-height: 1.3; }
+  .openings__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.5rem, 4.8vw, 4.25rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .empty { padding-block: 32px; color: #374151; }
+  .role { display: grid; grid-template-columns: 380px 1fr; padding: 28px 0 32px; border-top: 1px solid var(--line-strong); }
+  .role__meta { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .role__index { font-size: 0.875rem; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; max-width: 300px; }
+  .tag { padding: 5px 10px; background: #fff; font-size: 0.75rem; color: #111; }
+  .role__content { display: grid; gap: 18px; align-content: start; }
+  .role__title { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .role__title h3 { font-size: 1.25rem; font-weight: 500; }
+  .role__open { color: #9a6228; font-size: 0.875rem; font-weight: 500; }
   .role__open:hover { text-decoration: underline; }
-  .bullets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; color: var(--ink-700); }
-  .bullets li { display: flex; gap: 12px; }
-  .bullets li::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 0.55em; background: var(--amber-500); }
-  .openings__foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 32px; }
+  .bullets { display: grid; gap: 10px; color: #374151; }
+  .bullets li { display: flex; align-items: center; gap: 12px; }
+  .bullets li::before { content: ""; flex: none; width: 5px; height: 5px; background: var(--amber-500); }
+  .openings__foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 24px 0 0 380px; }
+  .btn--dark { background: #181b22; color: #fff; border: 1px solid #181b22; }
+  .btn--dark:hover { background: transparent; color: #181b22; }
+  .openings__mail { font-size: 0.875rem; font-weight: 500; }
   @media (max-width: 900px) {
-    .openings__head, .role { grid-template-columns: 1fr; }
-    .bullets { grid-template-columns: 1fr; }
+    .openings__head, .role { grid-template-columns: 1fr; gap: 20px; }
+    .openings__foot { padding-left: 0; }
   }
 
-  .apply { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: stretch; }
-  .apply__lead { display: grid; gap: 20px; align-content: start; }
-  :global(.apply__img) { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
-  .apply__reach { display: grid; gap: 16px; align-content: start; }
-  .reach { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 18px 0; border-top: 1px solid var(--line-strong); }
-  .reach span:first-child { grid-column: 1 / -1; }
-  .reach:hover { color: var(--amber-700); }
-  @media (max-width: 900px) { .apply { grid-template-columns: 1fr; } }
+  .apply { display: grid; grid-template-columns: minmax(0, 388fr) minmax(0, 440fr) minmax(0, 388fr); gap: 48px; align-items: center; padding: 56px clamp(20px, 3.3vw, 48px); }
+  .apply__lead, .apply__reach-head { display: grid; gap: 20px; }
+  .apply__lead p, .apply__reach-head p { max-width: 340px; color: #374151; font-size: 1rem; line-height: 1.3; }
+  .apply__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.25rem, 3.75vw, 3.375rem); line-height: 1.05; }
+  :global(.apply__img) { width: 100%; aspect-ratio: 440 / 460; object-fit: cover; }
+  .apply__reach { display: grid; gap: 14px; }
+  .apply__reach-head { gap: 8px; margin-bottom: 6px; }
+  .apply__reach-head .reach__title { max-width: none; color: #111; font-family: var(--font-display); font-weight: 500; font-size: 2rem; line-height: 1.28; }
+  .reach { display: inline-flex; align-items: center; gap: 12px; font-size: 0.875rem; }
+  .reach__arrow { color: #9a6228; font-weight: 500; }
+  .reach__label { color: #4b5563; }
+  .reach__value { font-weight: 500; color: #111; }
+  .reach:hover .reach__value { color: var(--amber-700); }
+  @media (max-width: 900px) { .apply { grid-template-columns: 1fr; padding-inline: 0; } }
 
   /* Job dialog */
   .job { width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; background: transparent; color: var(--on-dark-primary); }

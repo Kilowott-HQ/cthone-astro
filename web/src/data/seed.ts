@@ -585,7 +585,8 @@ export const pages = {
     openingsLead: 'Join a family-owned shop and work alongside people who know the machines.',
     beforeYouApply: 'No forms or portals. Email your résumé or give us a call, and tell us about the machines you have run.',
     reachUs: 'We read every résumé. Call during shop hours to talk to someone on the floor.',
-    images: ['/img/industries-1.jpg', '/img/process.jpg', '/img/capabilities-gear.jpg', '/img/industries-2.jpg', '/img/hero-honing-machine.png'],
+    // Figma order: split-intro photo, collage 1-5 (3 = tall centre), before-you-apply photo.
+    images: ['/img/careers/intro.jpg', '/img/careers/collage-1.jpg', '/img/careers/collage-2.jpg', '/img/careers/collage-3.jpg', '/img/careers/collage-4.jpg', '/img/careers/collage-5.jpg', '/img/careers/apply.jpg'],
   },
 };
 
