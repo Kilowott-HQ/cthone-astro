@@ -48,7 +48,7 @@ missing job-sheet values fall back to Hardness → True position → Part length
 
 The RFQ form posts to `/api/quote` (a Vercel function), which sends it to **HubSpot** through the
 Forms API. Drawings (PDF/TIFF/JPG/STEP/DXF/DWG, up to 100 MB) are uploaded by the browser straight to
-**Vercel Blob** (`/api/upload` issues a short-lived token); HubSpot receives the file link.
+a **private** **Vercel Blob** store (`/api/upload` issues a short-lived upload token). HubSpot receives a link to `/api/drawing`, protected with an HMAC so only links we issued can download the file (key: `DRAWING_LINK_SECRET`, or the Blob token if unset).
 
 Each input goes to its own HubSpot contact property so leads can be filtered and reported on.
 Create these contact properties first, then add all of them to the HubSpot form:

@@ -9,7 +9,7 @@ import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 export const prerender = false;
 
 export const MAX_DRAWING_BYTES = 100 * 1024 * 1024;
-const EXT = /\.(pdf|tiff?|jpe?g|bmp|gif|png|step|stp|dxf|dwg)$/i;
+const EXT = /^rfq\/[\w.-]+\.(pdf|tiff?|jpe?g|bmp|gif|png|step|stp|dxf|dwg)$/i;
 
 export const POST: APIRoute = async ({ request }) => {
   const body = (await request.json().catch(() => null)) as HandleUploadBody | null;
@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request }) => {
             'application/dxf', 'image/vnd.dxf', 'application/acad', 'image/vnd.dwg', 'application/x-dwg',
           ],
           maximumSizeInBytes: MAX_DRAWING_BYTES,
-          addRandomSuffix: true, // unguessable URL — the link is only shared via HubSpot
+          addRandomSuffix: true, // store is PRIVATE: files are only reachable through /api/drawing links we issue
         };
       },
       // Not needed: the browser sends the final URL with the quote. (Vercel can't call back to localhost anyway.)

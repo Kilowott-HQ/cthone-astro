@@ -258,8 +258,8 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
         if (file) {
           if (btn) btn.textContent = "Uploading drawing…";
           const safe = file.name.replace(/[^\w.-]+/g, "_");
-          const blob = await upload(`rfq/${safe}`, file, { access: "public", handleUploadUrl: "/api/upload" });
-          data.drawingUrl = blob.url;
+          const blob = await upload(`rfq/${safe}`, file, { access: "private", handleUploadUrl: "/api/upload" });
+          data.drawingPath = blob.pathname;
           data.drawingName = file.name;
           if (btn) btn.textContent = "Sending…";
         }

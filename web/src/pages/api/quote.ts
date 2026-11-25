@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { toHubSpotPayload, type RfqInput } from '../../lib/hubspot';
+import { DRAWING_PATH, drawingLink } from '../../lib/drawing-link';
 
 /** On-demand route (Vercel function); every page is still prerendered. */
 export const prerender = false;
@@ -43,8 +44,9 @@ export function validate(f: Fields): string[] {
   if (!(f.material ?? '').trim() || max(f, 'material', 200)) bad.push('material');
   if (!(f.details ?? '').trim() || max(f, 'details', 5000)) bad.push('details');
   for (const k of ['company', 'quantity', 'finish', 'page', 'drawingName']) if (max(f, k, 300)) bad.push(k);
-  // Only accept drawing links from our own Vercel Blob store.
-  if (f.drawingUrl && !/^https:\/\/[a-z0-9-]+\.(public|private)\.blob\.vercel-storage\.com\//i.test(f.drawingUrl)) bad.push('drawingUrl');
+  // Only pathnames our private upload route produces; never a caller-supplied URL.
+  if (f.drawingPath && !DRAWING_PATH.test(f.drawingPath)) bad.push('drawingPath');
+  if (f.drawingUrl) bad.push('drawingUrl');
   return bad;
 }
 
@@ -60,8 +62,11 @@ async function submitToHubSpot(request: Request, f: Fields, ip: string | null): 
     console.error('quote: HUBSPOT_PORTAL_ID / HUBSPOT_FORM_GUID not set');
     return false;
   }
-  const site = env('SITE_URL') ?? new URL(request.url).origin;
-  const payload = toHubSpotPayload(f as unknown as RfqInput, {
+  // The address the visitor actually used (staging or live): HubSpot sees a real page, and
+  // drawing links point at the deployment that holds the link key.
+  const site = new URL(request.url).origin;
+  const input = { ...f, drawingUrl: f.drawingPath ? drawingLink(site, f.drawingPath) : undefined } as unknown as RfqInput;
+  const payload = toHubSpotPayload(input, {
     pageUri: f.page ? new URL(f.page, site).href : request.headers.get('referer') ?? site,
     pageName: f.pageName || 'Request a quote',
     hutk: hutkFrom(request),
