@@ -36,13 +36,14 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 </section>
 
 <style>
-  .rfq-section { background: var(--surface-light); scroll-margin-top: 80px; }
+  .rfq-section { background: var(--surface-light); scroll-margin-top: 80px; padding-block: clamp(56px, 7vw, 100px); }
   .rfq-section__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
   .rfq-section__copy { display: grid; gap: 40px; }
   .intro { display: grid; gap: 16px; max-width: 460px; }
   .assurances { display: grid; max-width: 460px; }
-  .assurances li { padding-block: 18px; border-top: 1px solid var(--line-strong); color: var(--ink-700); }
-  .assurances li:last-child { border-bottom: 1px solid var(--line-strong); }
+  .assurances { padding-top: 14px; }
+  .assurances li { padding-block: 22px 26px; color: var(--ink-700); }
+  .assurances li + li { border-top: 1px solid var(--line-strong); }
   .direct { display: grid; gap: 10px; }
   .direct a:hover { color: var(--amber-700); }
   @media (max-width: 900px) { .rfq-section__grid { grid-template-columns: 1fr; } }

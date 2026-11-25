@@ -5,6 +5,7 @@ import PhotoStats from '../components/PhotoStats.astro';
 import SpecGrid from '../components/SpecGrid.astro';
 import FigureRotator from '../components/FigureRotator.astro';
 import ToolSpin from '../components/ToolSpin.astro';
+import Icon from '../components/Icon.astro';
 import RfqSection from '../components/RfqSection.astro';
 import {
   getHomeProjects, getIndustries, getPage, getProcessSteps, getSettings, getTestimonials,
@@ -52,7 +53,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <ul class="facts t-body-s">
                 {p.facts.map((f) => <li>{f}</li>)}
               </ul>
-              <a class="link-arrow" href={p.link.href}>{p.link.label} <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href={p.link.href}>{p.link.label} <span aria-hidden="true"><Icon name="arrow" size={14} /></span></a>
             </article>
           ))}
         </div>
@@ -69,7 +70,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <a class="part" href={`/services/${p.slug}`}>
                   <span class="part__meta t-label"><span>{pad(i + 1)}</span>{p.sector}</span>
                   <span class="part__name t-body-l">{p.shortTitle}</span>
-                  <span class="part__arrow" aria-hidden="true">→</span>
+                  <span class="part__arrow" aria-hidden="true"><Icon name="arrow" size={14} /></span>
                 </a>
               </li>
             ))}
@@ -212,7 +213,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   :global(.why__jet) { position: absolute; top: 0; right: 0; width: min(36vw, 520px); opacity: 0.95; pointer-events: none; }
   .why__title { text-align: center; position: relative; }
   .pillars { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 8vw, 120px); margin-top: clamp(48px, 7vw, 96px); }
-  .pillar { display: grid; gap: 20px; align-content: start; }
+  .pillar { display: flex; flex-direction: column; gap: 20px; }
+  .pillar .link-arrow { margin-top: auto; align-self: flex-start; padding-top: 4px; }
+  .pillars { align-items: stretch; }
   .pillar__num {
     font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 6.3vw, 5.6rem); line-height: 1;
     color: transparent; -webkit-text-stroke: 1.5px var(--amber-500); opacity: 0.8; margin-bottom: 12px;
@@ -231,7 +234,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .part__meta { display: flex; gap: 14px; color: var(--on-dark-muted); }
   .part__name { color: var(--on-dark-primary); transition: color 0.25s; }
-  .part__arrow { position: absolute; right: 0; top: 50%; translate: 0 -50%; color: var(--on-dark-tertiary); transition: transform 0.3s var(--ease), color 0.25s; }
+  .part__arrow { display: flex; position: absolute; right: 0; top: 50%; translate: 0 -50%; color: rgb(242 244 246 / 0.5); transition: transform 0.3s var(--ease), color 0.25s; }
   .part:hover .part__name, .part:hover .part__arrow { color: var(--amber-500); }
   .part:hover .part__arrow { transform: translateX(4px); }
   :global(.work__img) { width: 100%; aspect-ratio: 1 / 0.97; object-fit: cover; }
@@ -288,8 +291,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (max-width: 900px) { .process__grid { grid-template-columns: 1fr; } }
 
   /* ENVELOPE */
+  .envelope { padding-bottom: clamp(48px, 5.5vw, 80px); }
   .envelope__wrap { position: relative; margin-top: 56px; }
-  :global(.envelope__spin) { position: absolute !important; right: -10px; top: -170px; width: 200px !important; z-index: 1; }
+  :global(.envelope__spin) { position: absolute !important; right: -10px; top: -170px; width: 200px !important; z-index: 1; rotate: 13.2deg; }
   .envelope__cta { display: flex; justify-content: center; margin-top: 24px; }
   @media (max-width: 700px) { :global(.envelope__spin) { width: 110px !important; top: -110px; } }
 </style>

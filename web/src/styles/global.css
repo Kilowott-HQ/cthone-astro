@@ -180,7 +180,7 @@ ul, ol { list-style: none; padding: 0; }
   display: inline-flex; align-items: center; gap: 8px;
   font-size: var(--fs-body-s); font-weight: 500;
 }
-.link-arrow span[aria-hidden] { transition: transform 0.3s var(--ease); }
+.link-arrow span[aria-hidden] { display: inline-flex; transition: transform 0.3s var(--ease); }
 .link-arrow:hover span[aria-hidden] { transform: translateX(4px); }
 
 :focus-visible { outline: 2px solid var(--amber-500); outline-offset: 3px; }

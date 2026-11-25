@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
 import PhotoStats from '../../components/PhotoStats.astro';
+import Icon from '../../components/Icon.astro';
 import RfqSection from '../../components/RfqSection.astro';
 import { getProjects, getSettings } from '../../lib/content';
 import { boreSchedule, eyebrow, jobSheet, statStrip } from '../../lib/project-fields';
@@ -125,7 +126,7 @@ const breadcrumb = {
                       <div><dt class="t-caption">{r.label}</dt><dd class="t-body-s">{r.value}</dd></div>
                     ))}
                   </dl>
-                  <span class="link-arrow">See more <span aria-hidden="true">→</span></span>
+                  <span class="link-arrow">See more <span aria-hidden="true"><Icon name="arrow" size={14} /></span></span>
                 </span>
               </a>
             </li>

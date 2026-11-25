@@ -78,10 +78,12 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
         </label>
       </div>
 
-      <label class="check">
-        <input type="checkbox" name="nda" value="yes" />
-        <span class="t-body-s">Request an NDA before sending</span>
-      </label>
+      {variant === "steps" && (
+        <label class="check">
+          <input type="checkbox" name="nda" value="yes" />
+          <span class="t-body-s">Request an NDA before sending</span>
+        </label>
+      )}
 
       {variant === 'steps'
         ? <button type="button" class="btn btn--primary btn--block" data-next>Continue</button>

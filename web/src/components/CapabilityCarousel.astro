@@ -4,6 +4,7 @@
  * (Figma component "Capabilities carousel", Step 1–7). Scroll-snap track + prev/next.
  * If a capability has its own image, the backdrop crossfades to it on hover/focus.
  */
+import Icon from './Icon.astro';
 import Img from './Img.astro';
 import { imageUrl } from '../lib/sanity';
 import type { Capability, ImageSource } from '../lib/types';
@@ -26,7 +27,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <li class="cap" tabindex="0" data-img={imageUrl(c.image, 2520)}>
         <span class="cap__meta t-label"><span>{pad(c.order)}</span>{c.group}</span>
         <span class="cap__name t-body-l">{c.name}</span>
-        <span class="cap__arrow" aria-hidden="true">→</span>
+        <span class="cap__arrow" aria-hidden="true"><Icon name="arrow" size={14} /></span>
         {c.description && <span class="cap__desc t-body-s">{c.description}</span>}
       </li>
     ))}
