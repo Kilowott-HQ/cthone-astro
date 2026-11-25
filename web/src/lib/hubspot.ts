@@ -10,7 +10,6 @@
  *   rfq_quantity      single-line text
  *   rfq_finish        single-line text
  *   rfq_drawing_url   single-line text (link to the uploaded drawing)
- *   rfq_nda           single checkbox ("true" when the visitor asked for an NDA)
  *
  * The page the request came from is sent as the submission's pageUri (HubSpot shows it on the
  * contact timeline), so it needs no property. Any property name can be overridden per portal
@@ -27,7 +26,6 @@ export interface RfqInput {
   details: string;
   drawingUrl?: string;
   drawingName?: string;
-  nda?: string;
   page?: string;
 }
 
@@ -59,7 +57,6 @@ export function toHubSpotPayload(i: RfqInput, ctx: HubSpotContext) {
     f(prop('QUANTITY', 'rfq_quantity'), i.quantity),
     f(prop('FINISH', 'rfq_finish'), i.finish),
     f(prop('DRAWING_URL', 'rfq_drawing_url'), i.drawingUrl),
-    f(prop('NDA', 'rfq_nda'), i.nda === 'yes' ? 'true' : ''),
   ].filter((x) => x.value !== ''); // empty optional fields are left out so HubSpot doesn't blank existing values
   return {
     fields,

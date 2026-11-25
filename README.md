@@ -62,7 +62,6 @@ Create these contact properties first, then add all of them to the HubSpot form:
 | Quantity | `rfq_quantity` | single-line text |
 | Finish | `rfq_finish` | single-line text |
 | Drawing (link) | `rfq_drawing_url` | single-line text |
-| NDA requested | `rfq_nda` | single checkbox |
 
 The page the request came from is sent as the submission page (shown on the contact timeline).
 Env vars (see `web/.env.example`): `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_GUID`, `BLOB_READ_WRITE_TOKEN`;

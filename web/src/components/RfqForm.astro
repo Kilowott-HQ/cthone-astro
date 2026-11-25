@@ -76,13 +76,6 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
         </label>
       </div>
 
-      {variant === "steps" && (
-        <label class="check">
-          <input type="checkbox" name="nda" value="yes" />
-          <span class="t-body-s">Request an NDA before sending</span>
-        </label>
-      )}
-
       {variant === 'steps'
         ? <button type="button" class="btn btn--primary btn--block" data-next>Continue</button>
         : <button type="submit" class="btn btn--primary btn--block">Send my request</button>}
@@ -161,8 +154,6 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
   .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .drop :global(svg) { color: var(--amber-700); }
 
-  .check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .check input { width: 18px; height: 18px; accent-color: var(--amber-500); }
 
   .rfq__steps-head { display: grid; gap: 12px; }
   .rfq__steps-head .t-label { display: flex; gap: 10px; color: var(--ink-600); }
