@@ -50,10 +50,23 @@ The RFQ form posts to `/api/quote` (a Vercel function), which sends it to **HubS
 Forms API. Drawings (PDF/TIFF/JPG/STEP/DXF/DWG, up to 100 MB) are uploaded by the browser straight to
 **Vercel Blob** (`/api/upload` issues a short-lived token); HubSpot receives the file link.
 
-The HubSpot form only needs standard contact fields: `firstname`, `lastname`, `email`, `phone`,
-`company`, `message`. Material, quantity, finish, drawing link, NDA flag and the page are written into
-`message`. Env vars (see `web/.env.example`): `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_GUID`,
-`BLOB_READ_WRITE_TOKEN`. Staging uses the agency test portal; swap to the client portal at launch and
+Each input goes to its own HubSpot contact property so leads can be filtered and reported on.
+Create these contact properties first, then add all of them to the HubSpot form:
+
+| Form input | Property | Type |
+|---|---|---|
+| Name | `firstname`, `lastname` | standard |
+| Email / Phone / Company | `email`, `phone`, `company` | standard |
+| Part / I.D. & tolerance details | `message` | standard |
+| Material | `rfq_material` | single-line text |
+| Quantity | `rfq_quantity` | single-line text |
+| Finish | `rfq_finish` | single-line text |
+| Drawing (link) | `rfq_drawing_url` | single-line text |
+| NDA requested | `rfq_nda` | single checkbox |
+
+The page the request came from is sent as the submission page (shown on the contact timeline).
+Env vars (see `web/.env.example`): `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_GUID`, `BLOB_READ_WRITE_TOKEN`;
+any property name can be overridden with `HUBSPOT_PROP_<KEY>` (e.g. `HUBSPOT_PROP_MATERIAL`). Staging uses the agency test portal; swap to the client portal at launch and
 register the site domain in HubSpot (tracking settings) or submissions are flagged as spam.
 
 Without JavaScript the form still posts (no drawing) and lands on `/thank-you`.
