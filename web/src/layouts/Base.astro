@@ -14,6 +14,8 @@ interface Props {
   noindex?: boolean;
 }
 const { seo, headerTheme = 'light', schema = [], noindex = false } = Astro.props;
+// Staging/UAT: PUBLIC_NOINDEX=1 hides every page from search engines (unset at launch).
+const hideSite = import.meta.env.PUBLIC_NOINDEX === '1';
 const settings = await getSettings();
 
 const site = Astro.site ?? new URL('https://www.cthone.com');
@@ -52,7 +54,7 @@ const org = {
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || hideSite) && <meta name="robots" content={hideSite ? 'noindex, nofollow' : 'noindex'} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
