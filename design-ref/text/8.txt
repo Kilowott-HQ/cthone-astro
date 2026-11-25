@@ -1,0 +1,162 @@
+﻿[FRAME] Project — Template (Aluminum Assembly for Aerospace)
+  [FRAME] Header — HEADER
+    [FRAME] Link → CT Hone
+      [FRAME] 680775289022e55cc760d56f_Logo%20white.svg
+    [FRAME] Nav
+      - Services
+      - Capabilities
+      - About us
+      - Contact us
+      - Careers
+      [FRAME] Link
+        - Request a quote
+  [FRAME] Section — HERO (project)
+    [FRAME] Copy
+      - Aluminum Assembly for Aerospace
+      - At CT Hone, Inc. one of our specialities is providing honing services for the aerospace industry. One of our clients approached us to vertical hone an aluminium swash plate, a component of a Flight Safety assembly. /  / We honed four holes, each of a different size, (.6300”, .6925”,. 7550”, 1.0050”) all meeting extremely tight tolerances of +.0007”. We also removed .003”/.004” of stock and as specified in the customer supplied operation sheet and 2D CAD drawing, to give the holes a material microfinish of 63.
+      [FRAME] Actions
+        [FRAME] Button — Request a quote
+          - Request a quote
+        [FRAME] Button — Contact us
+          - Contact us
+    [FRAME] Photo — {part photo} + stat strip
+  [FRAME] 02 — WHAT WE HELD (job sheet)
+    [ELLIPSE] Amber bloom
+    [FRAME] Frame 1984081271
+      [FRAME] Head
+        - Capable for all your needs
+      - At CT Hone, Inc., we specialize in providing precision I.D. honing services to customers in a variety of industries. Our state-of-the-art facility and equipment, as well as our skilled staff, gives us the ability to meet the most challenging honing requirements. Here are just a few examples of I.D. honing projects that we have completed for our customers.
+    [FRAME] Plates
+      [FRAME] Plate — Titanium link assembly
+        [RECTANGLE] Photo
+        [FRAME] Content
+          [FRAME] Frame 46
+            - AEROSPACE
+            - Steel Pitchlink for Aerospace
+          [FRAME] Specs
+            - An aerospace industry client approached CT Hone, Inc. to I.D hone 2 holes in a steel Pitchlink.
+          [FRAME] Link wrap
+            [FRAME] Link — See full case
+              - See more
+              - →
+      [FRAME] Plate — Titanium link assembly
+        [RECTANGLE] Photo
+        [FRAME] Content
+          [FRAME] Frame 46
+            - AEROSPACE
+            - Titanium Link Assembly for Aerospace
+          [FRAME] Specs
+            - CT Hone, Inc. used its Sunnen honing machines & tooling to vertically hone multiple I.D. holes on a link assembly.
+          [FRAME] Link wrap
+            [FRAME] Link — See full case
+              - See more
+              - →
+      [FRAME] Plate — Titanium link assembly
+        [RECTANGLE] Photo
+        [FRAME] Content
+          [FRAME] Frame 46
+            - AEROSPACE
+            - Support Assembly for Aerospace
+          [FRAME] Specs
+            - AT CT Hone, Inc. we are capable of honing intricate parts, requiring innovative thinking, to reach challenging areas.
+          [FRAME] Link wrap
+            [FRAME] Link — See full case
+              - See more
+              - →
+  [FRAME] 04 — HAVE A PART LIKE THIS (RFQ)
+    [FRAME] Head
+      [FRAME] Frame 72
+        - Have a part like this?
+        - Send the print for your aluminum part and we will quote it, same or next day. One-off prototypes through mid-volume production, with no minimum.
+      [FRAME] Direct contact
+        - PREFER TO TALK?
+        - 860.747.3884
+        - info@cthone.com
+    [FRAME] RFQ form
+      [FRAME] Fields
+        [FRAME] Field row
+          [FRAME] Field - NAME *
+            - NAME *
+            [FRAME] Value
+              - Your name
+            [RECTANGLE] rule
+          [FRAME] Field - COMPANY
+            - COMPANY
+            [FRAME] Value
+              - Company name
+            [RECTANGLE] rule
+        [FRAME] Field row
+          [FRAME] Field - EMAIL *
+            - EMAIL *
+            [FRAME] Value
+              - you@company.com
+            [RECTANGLE] rule
+          [FRAME] Field - PHONE
+            - PHONE
+            [FRAME] Value
+              - (000) 000-0000
+            [RECTANGLE] rule
+        [FRAME] Field row
+          [FRAME] Field - EMAIL *
+            - Material *
+            [FRAME] Value
+              - e.g. 17-4 stainless, Inconel
+            [RECTANGLE] rule
+          [FRAME] Field - PHONE
+            - Quantity
+            [FRAME] Value
+              - e.g. 1 prototype, 250 pcs
+            [RECTANGLE] rule
+        [FRAME] Field - PART DETAILS *
+          - Finish
+          [FRAME] Value
+            - Surface finish expected from our processing of the part
+          [RECTANGLE] rule
+        [FRAME] Field - PART DETAILS *
+          - Part / I.D. & tolerance details
+          [FRAME] Value
+            - Bore diameter, length, target tolerance and finish, and anything else we should know.
+          [RECTANGLE] rule
+        [FRAME] Drawing / print
+          - DRAWING / PRINT
+          [FRAME] Drop zone
+            - Upload your drawing
+            - Drag & drop or click - PDF, TIFF, JPG, BMP, GIF
+        [FRAME] Button - Send my request
+          - Send my request
+  [FRAME] 10 — FOOTER
+    [RECTANGLE] rule
+    [FRAME] Footer top
+      [FRAME] Identity
+        [FRAME] CT Hone logo
+        [FRAME] Container
+          [RECTANGLE] image 4
+          [FRAME] Container
+            - ISO Standard AS9003:2012
+      [FRAME] Link columns
+        [FRAME] Col — GET TO KNOW
+          - GET IN TOUCH
+          [FRAME] Frame 57
+            [FRAME] Contact
+              [FRAME] Frame 55
+                [FRAME] Frame
+                - 860.747.3884
+              [FRAME] Frame 56
+                [FRAME] Frame
+                - info@cthone.com
+            [FRAME] Social
+              [FRAME] Frame
+              [FRAME] Frame
+        [FRAME] Col — GET TO KNOW
+          - GET TO KNOW
+          - Honing services
+          - About us
+        [FRAME] Col — CONTACT
+          - CONTACT
+          - Contact us
+          - Request a quote
+          - Careers
+    [RECTANGLE] rule
+    [FRAME] Footer bottom
+      - CT Hone © 2026
+      - AS9003:2012 registered · Powered by Kilowott

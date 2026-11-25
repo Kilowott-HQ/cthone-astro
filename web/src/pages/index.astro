@@ -1,0 +1,295 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import PhotoStats from '../components/PhotoStats.astro';
+import SpecGrid from '../components/SpecGrid.astro';
+import FigureRotator from '../components/FigureRotator.astro';
+import ToolSpin from '../components/ToolSpin.astro';
+import RfqSection from '../components/RfqSection.astro';
+import {
+  getHomeProjects, getIndustries, getPage, getProcessSteps, getSettings, getTestimonials,
+} from '../lib/content';
+
+const [page, settings, projects, industries, testimonials, steps] = await Promise.all([
+  getPage('home'), getSettings(), getHomeProjects(), getIndustries(), getTestimonials(), getProcessSteps(),
+]);
+const featured = testimonials.find((t) => t.featured) ?? testimonials[0];
+const others = testimonials.filter((t) => t !== featured).slice(0, 3);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base seo={page.seo}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="reg t-body-s">
+          <img src="/img/as9003-badge.png" alt="" width="42" height="42" />
+          {settings.registration}
+        </p>
+        <h1 class="t-display hero__title">{page.hero.heading}</h1>
+        <p class="t-body-l muted hero__text">{page.hero.text}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={page.hero.primary.href}>{page.hero.primary.label}</a>
+          <a class="btn btn--outline" href={page.hero.secondary.href}>{page.hero.secondary.label}</a>
+        </div>
+      </div>
+      <PhotoStats image={page.hero.image} alt="Vertical honing machine at CT Hone" stats={page.hero.stats} class="hero__photo" eager />
+    </div>
+  </section>
+
+  <!-- WHY + WORK (one dark band) -->
+  <div class="section--dark dark-band">
+    <div class="bloom" style="left:-320px; top:-280px"></div>
+    <section class="section why" aria-labelledby="why-heading">
+      <Img src={page.why.image} alt="" class="why__jet" width={1300} sizes="40vw" />
+      <div class="container">
+        <h2 id="why-heading" class="t-h1 why__title" data-reveal>{page.why.heading}</h2>
+        <div class="pillars">
+          {page.why.pillars.map((p, i) => (
+            <article class="pillar" data-reveal style={`transition-delay:${i * 0.1}s`}>
+              <p class="pillar__num" aria-hidden="true">{pad(i + 1)}</p>
+              <h3 class="t-h4">{p.title}</h3>
+              <ul class="facts t-body-s">
+                {p.facts.map((f) => <li>{f}</li>)}
+              </ul>
+              <a class="link-arrow" href={p.link.href}>{p.link.label} <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <h2 id="work-heading" class="t-h2" data-reveal>{page.work.heading}</h2>
+        <div class="work__grid">
+          <ol class="parts">
+            {projects.map((p, i) => (
+              <li>
+                <a class="part" href={`/services/${p.slug}`}>
+                  <span class="part__meta t-label"><span>{pad(i + 1)}</span>{p.sector}</span>
+                  <span class="part__name t-body-l">{p.shortTitle}</span>
+                  <span class="part__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <Img src={page.work.image} alt="Gear bore being honed" class="work__img" width={1000} sizes="(max-width: 900px) 100vw, 35vw" />
+        </div>
+      </div>
+      <div class="bloom" style="right:-300px; bottom:-320px"></div>
+    </section>
+  </div>
+
+  <!-- INDUSTRIES -->
+  <section class="section industries" aria-labelledby="ind-heading">
+    <div class="container">
+      <div class="industries__split">
+        <div class="industries__copy" data-reveal>
+          <h2 id="ind-heading" class="t-h1">{page.industries.heading}</h2>
+          <p class="t-body-l muted">{page.industries.text}</p>
+          <ul class="chips">
+            {industries.filter((i) => i.onHome).map((i) => <li class="chip t-body-s">{i.name}</li>)}
+          </ul>
+          <a class="btn btn--outline" href={page.industries.link.href}>{page.industries.link.label}</a>
+        </div>
+        <FigureRotator figures={page.industries.figures} />
+      </div>
+      <div class="industries__photos" data-reveal>
+        {page.industries.images.map((src) => <Img src={src} alt="" width={1260} sizes="(max-width: 700px) 100vw, 50vw" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF + PROCESS -->
+  <div class="section--dark">
+    <section class="section proof" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="proof__head" data-reveal>
+          <h2 id="proof-heading" class="t-h2">{page.proof.heading}</h2>
+          <p class="muted">{page.proof.text}</p>
+        </div>
+
+        {featured && (
+          <figure class="featured" data-reveal>
+            <Img src={featured.photo} alt="" class="featured__photo" width={300} sizes="150px" />
+            <div class="featured__body">
+              <blockquote class="t-h4">“{featured.quote}”</blockquote>
+              <figcaption>
+                <span class="t-body-l">{featured.name}</span>
+                <span class="t-body-s muted">{featured.role}, {featured.company}</span>
+              </figcaption>
+            </div>
+            <div class="featured__stat">
+              <p class="t-caption muted">{page.proof.stat.label}</p>
+              <p class="featured__stat-value">{page.proof.stat.value}</p>
+            </div>
+          </figure>
+        )}
+
+        <div class="quotes">
+          {others.map((t) => (
+            <figure class="quote" data-reveal>
+              <blockquote class="t-body-l">“{t.quote}”</blockquote>
+              <figcaption>
+                <Img src={t.photo} alt="" class="quote__photo" width={88} sizes="44px" />
+                <span>
+                  <span class="t-body-strong">{t.name}</span>
+                  <span class="t-body-s muted">{t.role} · {t.company}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="process__head" data-reveal>
+          <h2 id="process-heading" class="t-h2">{page.process.heading}</h2>
+          <p class="muted t-body-l">{page.process.text}</p>
+        </div>
+        <div class="process__grid">
+          <Img src={page.process.image} alt="Honing tool in a bore" class="process__img" width={1640} sizes="(max-width: 900px) 100vw, 60vw" />
+          <div class="process__steps">
+            <ol>
+              {steps.map((s) => (
+                <li class="step" data-reveal>
+                  <span class="step__marker t-caption">{pad(s.order)}</span>
+                  <span>
+                    <span class="t-body-l step__title">{s.title}</span>
+                    <span class="t-body-s muted">{s.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <a class="btn btn--primary" href="#quote">{page.process.cta}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ENVELOPE -->
+  <section class="section envelope" id="specs" aria-labelledby="env-heading">
+    <div class="container">
+      <h2 id="env-heading" class="t-h2" data-reveal>{page.envelope.heading}</h2>
+      <div class="envelope__wrap" data-reveal>
+        <ToolSpin class="envelope__spin" />
+        <SpecGrid columns={page.envelope.columns}>
+          <div class="envelope__cta">
+            <a class="btn btn--outline" href={page.envelope.link.href}>{page.envelope.link.label}</a>
+          </div>
+        </SpecGrid>
+      </div>
+    </div>
+  </section>
+
+  <RfqSection settings={settings} />
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding-block: clamp(24px, 3vw, 46px) clamp(64px, 7vw, 100px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 66px); align-items: center; }
+  .hero__copy { display: grid; gap: 24px; justify-items: start; }
+  .reg { display: inline-flex; align-items: center; gap: 12px; }
+  .reg img { border: 1px solid var(--ink-900); padding: 2px; background: #fff; }
+  .hero__title { font-size: clamp(2.75rem, 5.6vw, 5rem); letter-spacing: -0.04em; }
+  .hero__text { max-width: 600px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .actions .btn { min-width: 180px; }
+  :global(.hero__photo) { aspect-ratio: 612 / 800; }
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    :global(.hero__photo) { aspect-ratio: 4 / 4.2; }
+  }
+
+  /* DARK BAND */
+  .dark-band { position: relative; }
+  .why { overflow: hidden; }
+  :global(.why__jet) { position: absolute; top: 0; right: 0; width: min(36vw, 520px); opacity: 0.95; pointer-events: none; }
+  .why__title { text-align: center; position: relative; }
+  .pillars { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 8vw, 120px); margin-top: clamp(48px, 7vw, 96px); }
+  .pillar { display: grid; gap: 20px; align-content: start; }
+  .pillar__num {
+    font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 6.3vw, 5.6rem); line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px var(--amber-500); opacity: 0.8; margin-bottom: 12px;
+  }
+  .facts li { padding-block: 16px; color: var(--on-dark-secondary); }
+  .facts li + li { border-top: 1px solid var(--on-dark-line); }
+  .facts li:first-child { padding-top: 0; }
+  @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } :global(.why__jet) { opacity: 0.35; } }
+
+  .work { padding-top: 0; }
+  .work__grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr); gap: 24px; margin-top: clamp(40px, 5vw, 72px); align-items: start; }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, auto); column-gap: 48px; }
+  .part {
+    position: relative; display: grid; gap: 14px; padding: 28px 40px 28px 0;
+    border-bottom: 1px solid var(--on-dark-line);
+  }
+  .part__meta { display: flex; gap: 14px; color: var(--on-dark-muted); }
+  .part__name { color: var(--on-dark-primary); transition: color 0.25s; }
+  .part__arrow { position: absolute; right: 0; top: 50%; translate: 0 -50%; color: var(--on-dark-tertiary); transition: transform 0.3s var(--ease), color 0.25s; }
+  .part:hover .part__name, .part:hover .part__arrow { color: var(--amber-500); }
+  .part:hover .part__arrow { transform: translateX(4px); }
+  :global(.work__img) { width: 100%; aspect-ratio: 1 / 0.97; object-fit: cover; }
+  @media (max-width: 900px) {
+    .work__grid { grid-template-columns: 1fr; }
+    .parts { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+  }
+
+  /* INDUSTRIES */
+  .industries__split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .industries__copy { display: grid; gap: 24px; justify-items: start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 12px 16px; border: 1px solid var(--line-strong); color: var(--ink-600); }
+  .industries__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: clamp(48px, 5vw, 64px); }
+  .industries__photos :global(img) { width: 100%; aspect-ratio: 630 / 620; object-fit: cover; }
+  @media (max-width: 900px) { .industries__split { grid-template-columns: 1fr; } }
+
+  /* PROOF */
+  .proof__head { display: grid; gap: 24px; max-width: 640px; }
+  .featured {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(200px, 0.6fr); gap: 24px 32px;
+    margin: clamp(40px, 5vw, 64px) 0 0; padding: 40px;
+    border: 1px solid var(--on-dark-line);
+    background: linear-gradient(90deg, var(--dark-900) 40%, rgb(224 162 74 / 0.18));
+  }
+  :global(.featured__photo) { width: 150px; aspect-ratio: 3 / 4; object-fit: cover; }
+  .featured__body { display: grid; align-content: space-between; gap: 24px; }
+  .featured blockquote { max-width: 480px; }
+  .featured figcaption, .quote figcaption span { display: grid; gap: 6px; }
+  .featured__stat { display: grid; align-content: center; gap: 12px; padding-left: 24px; border-left: 1px solid var(--on-dark-line); }
+  .featured__stat-value { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 4.4vw, 4rem); line-height: 1; color: var(--amber-500); }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 64px; }
+  .quote { margin: 0; display: grid; gap: 24px; align-content: start; }
+  .quote blockquote { color: var(--on-dark-secondary); font-size: var(--fs-body-l); }
+  .quote figcaption { display: flex; align-items: center; gap: 16px; }
+  :global(.quote__photo) { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  @media (max-width: 900px) {
+    .featured { grid-template-columns: 100px 1fr; padding: 24px; }
+    :global(.featured__photo) { width: 100px; }
+    .featured__stat { grid-column: 1 / -1; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--on-dark-line); }
+    .quotes { grid-template-columns: 1fr; }
+  }
+
+  /* PROCESS */
+  .process { padding-top: 0; }
+  .process__head { display: grid; gap: 20px; text-align: center; justify-items: center; }
+  .process__grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 56px; margin-top: 56px; align-items: start; }
+  :global(.process__img) { width: 100%; aspect-ratio: 818 / 468; object-fit: cover; }
+  .process__steps { display: grid; gap: 32px; justify-items: start; }
+  .process__steps ol { display: grid; gap: 36px; }
+  .step { display: grid; grid-template-columns: 42px 1fr; gap: 16px; }
+  .step > span:last-child { display: grid; gap: 10px; }
+  .step__marker { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--amber-500); background: rgb(224 162 74 / 0.08); letter-spacing: 0.1em; }
+  @media (max-width: 900px) { .process__grid { grid-template-columns: 1fr; } }
+
+  /* ENVELOPE */
+  .envelope__wrap { position: relative; margin-top: 56px; }
+  :global(.envelope__spin) { position: absolute !important; right: -10px; top: -170px; width: 200px !important; z-index: 1; }
+  .envelope__cta { display: flex; justify-content: center; margin-top: 24px; }
+  @media (max-width: 700px) { :global(.envelope__spin) { width: 110px !important; top: -110px; } }
+</style>

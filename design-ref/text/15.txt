@@ -1,0 +1,25 @@
+﻿[COMPONENT_SET] Honing tool spin
+  [COMPONENT] Frame=1
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5
+  [COMPONENT] Frame=2
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5
+  [COMPONENT] Frame=3
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5
+  [COMPONENT] Frame=4
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5
+  [COMPONENT] Frame=5
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5
+  [COMPONENT] Frame=6
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5
+  [COMPONENT] Frame=7
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5
+  [COMPONENT] Frame=8
+    [ELLIPSE] Ellipse 4
+    [ELLIPSE] Ellipse 5

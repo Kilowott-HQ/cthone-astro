@@ -1,0 +1,617 @@
+﻿[FRAME] Honing Services — Premium Redesign
+  [FRAME] Header — HEADER
+    [FRAME] Link → CT Hone
+      [FRAME] 680775289022e55cc760d56f_Logo%20white.svg
+    [FRAME] Nav
+      - Services
+      - Capabilities
+      - About us
+      - Contact us
+      - Careers
+      [FRAME] Link
+        - Request a quote
+  [FRAME] Section — HERO
+    [FRAME] Copy
+      - Precision honing services for diverse industries
+      - Expert I.D. honing: in line, vertical and horizontal, plus blind holes, off-set, key-ways, pipes, tubes, molds and much more.
+      [FRAME] Actions
+        [FRAME] Button — Request a quote
+          - Request a quote
+        [FRAME] Button — View specifications
+          - View specifications
+    [FRAME] Photo + stat strip
+      [FRAME] Border
+        [FRAME] VerticalBorder
+          - 4 µin
+          - Ra surface finish
+        [FRAME] VerticalBorder
+          - ± .00005″
+          - Tolerance held
+        [FRAME] VerticalBorder
+          - .060″–18″
+          - Bore diameter
+        [FRAME] Container
+          - 12′
+          - Maximum length
+  [FRAME] 03 — THE ENVELOPE (DATASHEET)
+    [FRAME] Head
+      - Eleven ways we hone
+      - Precision I.D. honing performed in line, vertical and horizontal, including blind holes, and fixturing built for complex geometries.
+    [INSTANCE] Capabilities carousel
+      [FRAME] Frame 67
+        [FRAME] Link
+          - →
+        [FRAME] Link
+          - →
+      [FRAME] Frame 66
+        [FRAME] Part — In-Line
+          [FRAME] Label
+            [FRAME] Meta
+              - 01
+              - ORIENTATION
+            - In-Line
+          - →
+        [FRAME] Part — Horizontal
+          [FRAME] Label
+            [FRAME] Meta
+              - 02
+              - ORIENTATION
+            - Horizontal
+          - →
+        [FRAME] Part — Vertical
+          [FRAME] Label
+            [FRAME] Meta
+              - 03
+              - ORIENTATION
+            - Vertical
+          - →
+        [FRAME] Part — Off-Set
+          [FRAME] Label
+            [FRAME] Meta
+              - 04
+              - GEOMETRY
+            - Off-Set
+          - →
+        [FRAME] Part — Key-Ways
+          [FRAME] Label
+            [FRAME] Meta
+              - 05
+              - GEOMETRY
+            - Key-Ways
+          - →
+        [FRAME] Part — Fixturing for Complex Geometries
+          [FRAME] Label
+            [FRAME] Meta
+              - 06
+              - GEOMETRY
+            - Fixturing for Complex Geo..
+          - →
+        [FRAME] Part — Pipes
+          [FRAME] Label
+            [FRAME] Meta
+              - 07
+              - PART TYPE
+            - Pipes
+          - →
+        [FRAME] Part — Tubes
+          [FRAME] Label
+            [FRAME] Meta
+              - 08
+              - PART TYPE
+            - Tubes
+          - →
+        [FRAME] Part — Blocks
+          [FRAME] Label
+            [FRAME] Meta
+              - 09
+              - PART TYPE
+            - Blocks
+          - →
+        [FRAME] Part — Molds
+          [FRAME] Label
+            [FRAME] Meta
+              - 10
+              - PART TYPE
+            - Molds
+          - →
+        [FRAME] Part — Experimental
+          [FRAME] Label
+            [FRAME] Meta
+              - 11
+              - PROGRAM
+            - Experimental
+          - →
+  [FRAME] 04 — MATERIALS
+    [FRAME] Split
+      [FRAME] Copy
+        - Materials we hone
+        - Alloy steels and aluminum through Inconel, Hastelloy and titanium, plus carbide, ceramic, graphite, plasma coatings and PTFE.
+      [FRAME] Figure
+        - 28
+        - MATERIALS HONED
+    [FRAME] Group — METALS
+      - METALS
+      [FRAME] Material grid
+        [INSTANCE] Material — Aluminum
+          [FRAME] Meta
+            - 01
+          [FRAME] Body
+            - Al
+            - Aluminum
+        [INSTANCE] Material — Beryllium
+          [FRAME] Meta
+            - 02
+          [FRAME] Body
+            - Be
+            - Beryllium
+        [INSTANCE] Material — Brass
+          [FRAME] Meta
+            - 03
+          [FRAME] Body
+            - CuZn
+            - Brass
+        [INSTANCE] Material — Bronze Alloys
+          [FRAME] Meta
+            - 04
+          [FRAME] Body
+            - CuSn
+            - Bronze Alloys
+        [INSTANCE] Material — Carbide
+          [FRAME] Meta
+            - 05
+          [FRAME] Body
+            - WC
+            - Carbide
+        [INSTANCE] Material — Carbon Steel
+          [FRAME] Meta
+            - 06
+          [FRAME] Body
+            - CS
+            - Carbon Steel
+        [INSTANCE] Material — Cast Iron
+          [FRAME] Meta
+            - 07
+          [FRAME] Body
+            - CI
+            - Cast Iron
+        [INSTANCE] Material — Cobalt
+          [FRAME] Meta
+            - 08
+          [FRAME] Body
+            - Co
+            - Cobalt
+        [INSTANCE] Material — Copper
+          [FRAME] Meta
+            - 09
+          [FRAME] Body
+            - Cu
+            - Copper
+        [INSTANCE] Material — Magnesium
+          [FRAME] Meta
+            - 10
+          [FRAME] Body
+            - Mg
+            - Magnesium
+        [INSTANCE] Material — Molybdenum
+          [FRAME] Meta
+            - 11
+          [FRAME] Body
+            - Mo
+            - Molybdenum
+        [INSTANCE] Material — Nickel
+          [FRAME] Meta
+            - 12
+          [FRAME] Body
+            - Ni
+            - Nickel
+        [INSTANCE] Material — Stainless Steel
+          [FRAME] Meta
+            - 13
+          [FRAME] Body
+            - SS
+            - Stainless Steel
+        [INSTANCE] Material — Titanium
+          [FRAME] Meta
+            - 14
+          [FRAME] Body
+            - Ti
+            - Titanium
+        [INSTANCE] Material — Tungsten
+          [FRAME] Meta
+            - 15
+          [FRAME] Body
+            - W
+            - Tungsten
+        [INSTANCE] Material — Zircaloy
+          [FRAME] Meta
+            - 16
+          [FRAME] Body
+            - Zr
+            - Zircaloy
+        [INSTANCE] Material — Hardened Steel
+          [FRAME] Meta
+            - 17
+          [FRAME] Body
+            - Hardened Steel
+        [INSTANCE] Material — Hastelloy
+          [FRAME] Meta
+            - 18
+          [FRAME] Body
+            - Hastelloy
+        [INSTANCE] Material — Alloy Steels
+          [FRAME] Meta
+            - 19
+          [FRAME] Body
+            - Alloy / Steels
+        [INSTANCE] Material — Monel
+          [FRAME] Meta
+            - 20
+          [FRAME] Body
+            - Monel
+        [INSTANCE] Material — Inconel
+          [FRAME] Meta
+            - 21
+          [FRAME] Body
+            - Inconel
+    [FRAME] Group — OTHER MATERIALS
+      - OTHER MATERIALS
+      [FRAME] Material grid
+        [INSTANCE] Material — Chrome Plating
+          [FRAME] Meta
+            - 22
+          [FRAME] Body
+            - Cr
+            - Chrome Plating
+        [INSTANCE] Material — Graphite
+          [FRAME] Meta
+            - 23
+          [FRAME] Body
+            - C
+            - Graphite
+        [INSTANCE] Material — Polytetrafluoroethylene
+          [FRAME] Meta
+            - 24
+          [FRAME] Body
+            - PTFE
+            - Polytetrafluoroethylene
+        [INSTANCE] Material — Ceramic
+          [FRAME] Meta
+            - 25
+          [FRAME] Body
+            - Ceramic
+        [INSTANCE] Material — Fibers
+          [FRAME] Meta
+            - 26
+          [FRAME] Body
+            - Fibers
+        [INSTANCE] Material — Plasma Coatings
+          [FRAME] Meta
+            - 27
+          [FRAME] Body
+            - Plasma Coatings
+        [INSTANCE] Material — Plastics
+          [FRAME] Meta
+            - 28
+          [FRAME] Body
+            - Plastics
+  [FRAME] 02 — CAPABILITIES
+    [ELLIPSE] Amber bloom
+    [FRAME] Head
+      - What we can hold
+    [FRAME] Spec grid
+      [FRAME] Col — DIMENSIONS
+        - DIMENSIONS
+        [FRAME] Spec — Diameter (I.D.)
+          - Diameter (I.D.)
+          [FRAME] Value
+            - .060″–18″
+        [FRAME] Spec — Maximum length
+          [RECTANGLE] rule
+          - Maximum length
+          [FRAME] Value
+            - Up to 12 ft
+      [FRAME] Col — PRECISION
+        - PRECISION
+        [FRAME] Spec — Tolerance
+          - Tolerance
+          [FRAME] Value
+            - ± .00005″
+            - fifty millionths
+        [FRAME] Spec — Surface finish
+          [RECTANGLE] rule
+          - Surface finish
+          [FRAME] Value
+            - 4 µin Ra
+            - material dependent
+      [FRAME] Col — SCOPE
+        - SCOPE
+        [FRAME] Spec — Volume
+          - Volume
+          [FRAME] Value
+            - 1 unit → mid volume
+        [FRAME] Spec — Materials
+          [RECTANGLE] rule
+          - Materials
+          [FRAME] Value
+            - 28 types
+      [FRAME] Col — TURNAROUND
+        - TURNAROUND
+        [FRAME] Spec — Standard lead
+          - Standard lead
+          [FRAME] Value
+            - [X–Y] business days
+        [FRAME] Spec — Rush service
+          [RECTANGLE] rule
+          - Rush service
+          [FRAME] Value
+            - 24 hr available
+    [FRAME] Frame 42
+      [ELLIPSE] Ellipse 4
+      [ELLIPSE] Ellipse 5
+  [FRAME] 05 — EQUIPMENT
+    [ELLIPSE] Amber bloom
+    [FRAME] Head
+      - Thirteen machines, five gages
+      - Ten horizontal and three vertical honing machines, one of them built in house for long parts. Inspection is carried out in a climate-controlled facility.
+    [FRAME] Col — HONING MACHINES
+      - HONING MACHINES
+      [FRAME] List
+        [FRAME] Frame 68
+          [FRAME] Row
+            [FRAME] Label
+              - Sunnen 1804/1805
+              - ×6
+            - HORIZONTAL
+          [FRAME] Row
+            [FRAME] Label
+              - Sunnen ML-3500
+              - ×1
+            - HORIZONTAL
+          [FRAME] Row
+            [FRAME] Label
+              - Sunnen HTA-4100
+              - ×1
+            - HORIZONTAL
+          [FRAME] Row
+            [FRAME] Label
+              - Sunnen HTE-1600WE
+              - ×1
+            - HORIZONTAL
+        [FRAME] Frame 69
+          [FRAME] Row
+            [FRAME] Label
+              - Custom long-bed
+              - ×1
+            - HORIZONTAL
+          [FRAME] Row
+            [FRAME] Label
+              - Sunnen CK-21
+              - ×1
+            - VERTICAL
+          [FRAME] Row
+            [FRAME] Label
+              - Sunnen CV-616
+              - ×1
+            - VERTICAL
+          [FRAME] Row
+            [FRAME] Label
+              - Sunnen SV-15
+              - ×1
+            - VERTICAL
+    [FRAME] Gaging
+      - GAGING  ·  5
+      [FRAME] Gage row
+        [FRAME] Gage — Bendix Profilometer
+          [FRAME] Vector — Bendix Profilometer
+          [FRAME] Body
+            - Bendix Profilometer
+            - .140″ and up
+        [FRAME] Gage — Diatest Gage
+          [FRAME] Vector — Diatest Gage
+          [FRAME] Body
+            - Diatest Gage
+            - .125″ – .875″
+        [FRAME] Gage — Federal Air Gage
+          [FRAME] Vector — Federal Air Gage
+          [FRAME] Body
+            - Federal Air Gage
+            - Range not listed
+        [FRAME] Gage — Sunnen Dial Bore Gages
+          [FRAME] Vector — Sunnen Dial Bore Gages
+          [FRAME] Body
+            - Sunnen Dial Bore Gages
+            - .495″ – 18″
+        [FRAME] Gage — Sunnen PG Gages
+          [FRAME] Vector — Sunnen PG Gages
+          [FRAME] Body
+            - Sunnen PG Gages
+            - .090″ – 3.750″
+  [FRAME] 07 — INDUSTRIES & APPLICATIONS
+    [FRAME] Frame 70
+      [FRAME] Head
+        - Where these parts go
+        - Twelve industries, from aerospace and military to medical, marine and oil & gas.
+      [FRAME] Industry grid
+        [FRAME] Industry — Aerospace
+          [FRAME] Top
+            [FRAME] Frame
+          - Aerospace
+        [FRAME] Industry — Agricultural
+          [FRAME] Top
+            [FRAME] Frame
+              [FRAME] Agricultural
+          - Agricultural
+        [FRAME] Industry — Automotive
+          [FRAME] Top
+            [FRAME] Frame
+          - Automotive
+        [FRAME] Industry — Commercial
+          [FRAME] Top
+            [FRAME] Frame
+          - Commercial
+        [FRAME] Industry — Electronic
+          [FRAME] Top
+            [FRAME] Frame
+              [FRAME] Electronic
+          - Electronic
+        [FRAME] Industry — Energy
+          [FRAME] Top
+            [FRAME] Frame
+              [FRAME] Energy
+          - Energy
+        [FRAME] Industry — Machine Tool
+          [FRAME] Top
+            [FRAME] Frame
+          - Machine Tool
+        [FRAME] Industry — Marine
+          [FRAME] Top
+            [FRAME] Frame
+          - Marine
+        [FRAME] Industry — Medical
+          [FRAME] Top
+            [FRAME] Frame
+          - Medical
+        [FRAME] Industry — Military
+          [FRAME] Top
+            [FRAME] Frame
+          - Military
+        [FRAME] Industry — Motorcycle
+          [FRAME] Top
+            [FRAME] Frame
+              [FRAME] Motorcycle
+          - Motorcycle
+        [FRAME] Industry — Oil & Gas
+          [FRAME] Top
+            [FRAME] Frame
+          - Oil & Gas
+    [FRAME] Photo + stat strip
+  [FRAME] 06 — STANDARDS & IN HOUSE
+    [FRAME] Head
+      - Registered & approved 
+      - One registration, three customer approvals, and the secondary operations that keep a job in one shop.
+    [FRAME] Approvals grid
+      [FRAME] Approval — AS9003
+        [FRAME] Top
+          [FRAME] Icon — AS9003
+            [FRAME] Frame
+        [FRAME] Body
+          - AS9003
+          - Registered
+      [FRAME] Approval — ASQR-01
+        [FRAME] Top
+          [FRAME] Icon — ASQR-01
+            [FRAME] Frame
+        [FRAME] Body
+          - ASQR-01
+          - UTC
+      [FRAME] Approval — RPS20.17
+        [FRAME] Top
+          [FRAME] Icon — RPS20.17
+            [FRAME] Frame
+        [FRAME] Body
+          - RPS20.17
+          - Goodrich Aerostructures
+      [FRAME] Approval — S1000
+        [FRAME] Top
+          [FRAME] Icon — S1000
+            [FRAME] Frame
+        [FRAME] Body
+          - S1000
+          - General Electric
+  [FRAME] 04 — HAVE A PART LIKE THIS (RFQ)
+    [FRAME] Head
+      [FRAME] Frame 72
+        - Have a part like this?
+        - Send the print for your aluminum part and we will quote it, same or next day. One-off prototypes through mid-volume production, with no minimum.
+      [FRAME] Direct contact
+        - PREFER TO TALK?
+        - 860.747.3884
+        - info@cthone.com
+    [FRAME] RFQ form
+      [FRAME] Fields
+        [FRAME] Field row
+          [FRAME] Field - NAME *
+            - NAME *
+            [FRAME] Value
+              - Your name
+            [RECTANGLE] rule
+          [FRAME] Field - COMPANY
+            - COMPANY
+            [FRAME] Value
+              - Company name
+            [RECTANGLE] rule
+        [FRAME] Field row
+          [FRAME] Field - EMAIL *
+            - EMAIL *
+            [FRAME] Value
+              - you@company.com
+            [RECTANGLE] rule
+          [FRAME] Field - PHONE
+            - PHONE
+            [FRAME] Value
+              - (000) 000-0000
+            [RECTANGLE] rule
+        [FRAME] Field row
+          [FRAME] Field - EMAIL *
+            - Material *
+            [FRAME] Value
+              - e.g. 17-4 stainless, Inconel
+            [RECTANGLE] rule
+          [FRAME] Field - PHONE
+            - Quantity
+            [FRAME] Value
+              - e.g. 1 prototype, 250 pcs
+            [RECTANGLE] rule
+        [FRAME] Field - PART DETAILS *
+          - Finish
+          [FRAME] Value
+            - Surface finish expected from our processing of the part
+          [RECTANGLE] rule
+        [FRAME] Field - PART DETAILS *
+          - Part / I.D. & tolerance details
+          [FRAME] Value
+            - Bore diameter, length, target tolerance and finish, and anything else we should know.
+          [RECTANGLE] rule
+        [FRAME] Drawing / print
+          - DRAWING / PRINT
+          [FRAME] Drop zone
+            - Upload your drawing
+            - Drag & drop or click - PDF, TIFF, JPG, BMP, GIF
+        [FRAME] Button - Send my request
+          - Send my request
+  [FRAME] 10 — FOOTER
+    [RECTANGLE] rule
+    [FRAME] Footer top
+      [FRAME] Identity
+        [FRAME] CT Hone logo
+        [FRAME] Container
+          [RECTANGLE] image 4
+          [FRAME] Container
+            - ISO Standard AS9003:2012
+      [FRAME] Link columns
+        [FRAME] Col — GET TO KNOW
+          - GET IN TOUCH
+          [FRAME] Frame 57
+            [FRAME] Contact
+              [FRAME] Frame 55
+                [FRAME] Frame
+                - 860.747.3884
+              [FRAME] Frame 56
+                [FRAME] Frame
+                - info@cthone.com
+            [FRAME] Social
+              [FRAME] Frame
+              [FRAME] Frame
+        [FRAME] Col — GET TO KNOW
+          - GET TO KNOW
+          - Honing services
+          - About us
+        [FRAME] Col — CONTACT
+          - CONTACT
+          - Contact us
+          - Request a quote
+          - Careers
+    [RECTANGLE] rule
+    [FRAME] Footer bottom
+      - CT Hone © 2026
+      - AS9003:2012 registered · Powered by Kilowott

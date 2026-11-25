@@ -1,0 +1,49 @@
+---
+import RfqForm from './RfqForm.astro';
+import type { SiteSettings } from '../lib/types';
+
+interface Props {
+  settings: SiteSettings;
+  heading?: string;
+  text?: string;
+  assurances?: string[];
+  variant?: 'full' | 'steps';
+  material?: string;
+}
+const { settings, heading = settings.rfq.heading, text = settings.rfq.intro, assurances = settings.rfq.assurances, variant = 'full', material } = Astro.props;
+const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
+---
+<section class="section rfq-section" id="quote" aria-labelledby="quote-heading">
+  <div class="container rfq-section__grid">
+    <div class="rfq-section__copy" data-reveal>
+      <div class="intro">
+        <h2 id="quote-heading" class="t-h2">{heading}</h2>
+        <p class="muted t-body">{text}</p>
+      </div>
+      {assurances.length > 0 && (
+        <ul class="assurances">
+          {assurances.map((a) => <li class="t-body-s">{a}</li>)}
+        </ul>
+      )}
+      <div class="direct">
+        <p class="t-label muted">Prefer to talk?</p>
+        <a href={tel} class="t-h4">{settings.phone}</a>
+        <a href={`mailto:${settings.email}`} class="t-body-s">{settings.email}</a>
+      </div>
+    </div>
+    <RfqForm settings={settings} variant={variant} material={material} />
+  </div>
+</section>
+
+<style>
+  .rfq-section { background: var(--surface-light); scroll-margin-top: 80px; }
+  .rfq-section__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .rfq-section__copy { display: grid; gap: 40px; }
+  .intro { display: grid; gap: 16px; max-width: 460px; }
+  .assurances { display: grid; max-width: 460px; }
+  .assurances li { padding-block: 18px; border-top: 1px solid var(--line-strong); color: var(--ink-700); }
+  .assurances li:last-child { border-bottom: 1px solid var(--line-strong); }
+  .direct { display: grid; gap: 10px; }
+  .direct a:hover { color: var(--amber-700); }
+  @media (max-width: 900px) { .rfq-section__grid { grid-template-columns: 1fr; } }
+</style>

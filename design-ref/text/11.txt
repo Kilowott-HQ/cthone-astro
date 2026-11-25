@@ -1,0 +1,173 @@
+﻿[FRAME]  
+  [FRAME] Header — HEADER
+    [FRAME] Link → CT Hone
+      [FRAME] 680775289022e55cc760d56f_Logo%20white.svg
+    [FRAME] Nav
+      - Services
+      - Capabilities
+      - About us
+      - Contact us
+      - Careers
+      [FRAME] Link
+        - Request a quote
+  [FRAME] Section — HERO (contact)
+    [FRAME] Copy
+      - CONTACT
+      - Speak directly with the team behind CT Hone
+      - Got a question or want to explore how we can help? Reach out. Our team is ready to assist, no strings attached.
+    [FRAME] Frame 74
+      [FRAME] Paper datasheet — channels
+        [FRAME] Row — EMAIL
+          [FRAME] Key
+            - EMAIL
+          - info@cthone.com
+        [FRAME] Row — PHONE
+          [FRAME] Key
+            - PHONE
+          - 860.747.3884
+        [FRAME] Row — HOURS
+          [FRAME] Key
+            - Monday – Friday
+          - 7:00 a.m. – 5:00 p.m.
+        [FRAME] Row — PHYSICAL ADDRESS
+          [FRAME] Key
+            - PHYSICAL ADDRESS
+          - 9 Grace Avenue Plainville, CT 06062
+        [FRAME] Row — MAILING ADDRESS
+          [FRAME] Key
+            - MAILING ADDRESS
+          - P.O. Box 254 Urbana, OH 43078
+      [FRAME] RFQ form
+        [FRAME] Fields
+          [FRAME] Field row
+            [FRAME] Field - NAME *
+              - NAME *
+              [FRAME] Value
+                - Your name
+              [RECTANGLE] rule
+            [FRAME] Field - COMPANY
+              - COMPANY
+              [FRAME] Value
+                - Company name
+              [RECTANGLE] rule
+          [FRAME] Field row
+            [FRAME] Field - EMAIL *
+              - EMAIL *
+              [FRAME] Value
+                - you@company.com
+              [RECTANGLE] rule
+            [FRAME] Field - PHONE
+              - PHONE
+              [FRAME] Value
+                - (000) 000-0000
+              [RECTANGLE] rule
+          [FRAME] Field row
+            [FRAME] Field - EMAIL *
+              - Material *
+              [FRAME] Value
+                - e.g. 17-4 stainless, Inconel
+              [RECTANGLE] rule
+            [FRAME] Field - PHONE
+              - Quantity
+              [FRAME] Value
+                - e.g. 1 prototype, 250 pcs
+              [RECTANGLE] rule
+          [FRAME] Field - PART DETAILS *
+            - Finish
+            [FRAME] Value
+              - Surface finish expected from our processing of the part
+            [RECTANGLE] rule
+          [FRAME] Field - PART DETAILS *
+            - Part / I.D. & tolerance details
+            [FRAME] Value
+              - Bore diameter, length, target tolerance and finish, and anything else we should know.
+            [RECTANGLE] rule
+          [FRAME] Drawing / print
+            - DRAWING / PRINT
+            [FRAME] Drop zone
+              - Upload your drawing
+              - Drag & drop or click - PDF, TIFF, JPG, BMP, GIF
+          [FRAME] Button - Send my request
+            - Send my request
+  [FRAME] 02 — WHO TO ASK (directory)
+    [ELLIPSE] Amber bloom
+    [FRAME] Head
+      - Who to ask
+    [FRAME] Directory — 4 contacts
+      [FRAME] Frame 1984081261
+        [FRAME] Frame 1984081259
+          [FRAME] Contact — GENERAL MANAGER
+            - GENERAL MANAGER
+            [FRAME] Name
+              - Name
+              [FRAME] Value
+                - Ema Hysenllari
+            [FRAME] Reach
+              - Email · direct line
+              [FRAME] Value
+                - ema@cthone.com / 860.736.4338
+          [FRAME] Contact — GENERAL MANAGER
+            - LOGISTICS MANAGER
+            [FRAME] Name
+              - Name
+              [FRAME] Value
+                - Jessica Lepage
+            [FRAME] Reach
+              - Email · direct line
+              [FRAME] Value
+                - jess@cthone.com / 860.747.3884
+        [RECTANGLE] rule
+        [FRAME] Frame 1984081261
+          [FRAME] Contact — GENERAL MANAGER
+            - Quotes and questions
+            [FRAME] Reach
+              - Email
+              [FRAME] Value
+                - info@cthone.com
+          [FRAME] Contact — GENERAL MANAGER
+            - Invoices and credit
+            [FRAME] Reach
+              - Email
+              [FRAME] Value
+                - accounting@cthone.com
+      [FRAME] Frame 1984081258
+        [RECTANGLE] MAP 1
+        [FRAME] Frame 1984081256
+          - Open in Maps
+          [FRAME] bx:link-external
+  [FRAME] 10 — FOOTER
+    [RECTANGLE] rule
+    [FRAME] Footer top
+      [FRAME] Identity
+        [FRAME] CT Hone logo
+        [FRAME] Container
+          [RECTANGLE] image 4
+          [FRAME] Container
+            - ISO Standard AS9003:2012
+      [FRAME] Link columns
+        [FRAME] Col — GET TO KNOW
+          - GET IN TOUCH
+          [FRAME] Frame 57
+            [FRAME] Contact
+              [FRAME] Frame 55
+                [FRAME] Frame
+                - 860.747.3884
+              [FRAME] Frame 56
+                [FRAME] Frame
+                - info@cthone.com
+            [FRAME] Social
+              [FRAME] Frame
+              [FRAME] Frame
+        [FRAME] Col — GET TO KNOW
+          - GET TO KNOW
+          - Honing services
+          - About us
+        [FRAME] Col — CONTACT
+          - CONTACT
+          - Contact us
+          - Request a quote
+          - Careers
+    [RECTANGLE] rule
+    [FRAME] Footer bottom
+      - CT Hone © 2026
+      - AS9003:2012 registered · Powered by Kilowott

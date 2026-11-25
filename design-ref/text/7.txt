@@ -1,0 +1,23 @@
+﻿[COMPONENT_SET] Material tile
+  [COMPONENT] Type=Symbol, State=Default
+    [FRAME] Meta
+      - 01
+    [FRAME] Body
+      - Al
+      - Aluminum
+  [COMPONENT] Type=Symbol, State=Hover
+    [FRAME] Meta
+      - 01
+    [FRAME] Body
+      - Al
+      - Aluminum
+  [COMPONENT] Type=Name, State=Default
+    [FRAME] Meta
+      - 01
+    [FRAME] Body
+      - Aluminum
+  [COMPONENT] Type=Name, State=Hover
+    [FRAME] Meta
+      - 01
+    [FRAME] Body
+      - Aluminum

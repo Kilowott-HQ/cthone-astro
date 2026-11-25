@@ -1,0 +1,109 @@
+---
+/**
+ * "Eleven ways we hone" — photo with a scrolling row of capability cards over it
+ * (Figma component "Capabilities carousel", Step 1–7). Scroll-snap track + prev/next.
+ * If a capability has its own image, the backdrop crossfades to it on hover/focus.
+ */
+import Img from './Img.astro';
+import { imageUrl } from '../lib/sanity';
+import type { Capability, ImageSource } from '../lib/types';
+
+interface Props { items: Capability[]; image: ImageSource }
+const { items, image } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class="carousel" data-carousel>
+  <Img src={image} alt="Honing a bore by hand" class="carousel__bg" width={2520} sizes="(max-width: 1440px) 100vw, 1260px" />
+  <div class="carousel__shade" aria-hidden="true"></div>
+
+  <div class="carousel__nav">
+    <button type="button" class="carousel__btn" data-prev aria-label="Previous capabilities" disabled>←</button>
+    <button type="button" class="carousel__btn" data-next aria-label="Next capabilities">→</button>
+  </div>
+
+  <ul class="carousel__track" data-track aria-label="Honing capabilities">
+    {items.map((c) => (
+      <li class="cap" tabindex="0" data-img={imageUrl(c.image, 2520)}>
+        <span class="cap__meta t-label"><span>{pad(c.order)}</span>{c.group}</span>
+        <span class="cap__name t-body-l">{c.name}</span>
+        <span class="cap__arrow" aria-hidden="true">→</span>
+        {c.description && <span class="cap__desc t-body-s">{c.description}</span>}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .carousel { position: relative; aspect-ratio: 1260 / 500; min-height: 420px; overflow: hidden; background: var(--dark-900); display: grid; align-content: end; }
+  :global(.carousel__bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s var(--ease); }
+  .carousel__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(12 14 17 / 0.65)); }
+
+  .carousel__nav { position: relative; display: flex; justify-content: flex-end; gap: 8px; padding: 0 40px 16px; }
+  .carousel__btn {
+    width: 54px; height: 50px; display: grid; place-items: center;
+    border: 1px solid var(--amber-500); color: var(--amber-500); background: rgb(12 14 17 / 0.35);
+    backdrop-filter: blur(8px); transition: background-color 0.2s, opacity 0.2s;
+  }
+  .carousel__btn:hover:not(:disabled) { background: var(--amber-tint-30); }
+  .carousel__btn:disabled { opacity: 0.35; cursor: default; }
+
+  .carousel__track {
+    position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 230px; gap: 16px;
+    padding: 0 40px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 40px;
+    scrollbar-width: none;
+  }
+  .carousel__track::-webkit-scrollbar { display: none; }
+
+  .cap {
+    position: relative; scroll-snap-align: start;
+    display: grid; gap: 14px; align-content: start; min-height: 102px;
+    padding: 24px 48px 24px 24px;
+    background: rgb(12 14 17 / 0.45); backdrop-filter: blur(10px);
+    border: 1px solid var(--on-dark-line-strong); color: var(--on-dark-primary);
+    cursor: default; transition: background-color 0.3s var(--ease), border-color 0.3s;
+  }
+  .cap:hover, .cap:focus-visible { background: rgb(224 162 74 / 0.22); border-color: var(--amber-500); outline: none; }
+  .cap__meta { display: flex; gap: 12px; color: var(--on-dark-secondary); }
+  .cap__arrow { position: absolute; right: 24px; top: 50%; translate: 0 -50%; }
+  .cap__desc { color: var(--on-dark-secondary); }
+
+  @media (max-width: 700px) {
+    .carousel { aspect-ratio: auto; min-height: 460px; }
+    .carousel__nav { padding-inline: 16px; }
+    .carousel__track { grid-auto-columns: 75%; padding: 0 16px 16px; scroll-padding-inline: 16px; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const bg = root.querySelector<HTMLImageElement>('.carousel__bg');
+    const defaultSrc = bg?.currentSrc || bg?.src;
+
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('.cap');
+      return card ? card.offsetWidth + 16 : 240;
+    };
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // Optional per-capability backdrop.
+    track.querySelectorAll<HTMLElement>('.cap').forEach((cap) => {
+      const src = cap.dataset.img;
+      if (!src || !bg) return;
+      const show = (s: string) => { bg.style.opacity = '0'; setTimeout(() => { bg.srcset = ''; bg.src = s; bg.style.opacity = '1'; }, 250); };
+      cap.addEventListener('mouseenter', () => show(src));
+      cap.addEventListener('focus', () => show(src));
+      cap.addEventListener('mouseleave', () => defaultSrc && show(defaultSrc));
+    });
+  });
+</script>

@@ -1,0 +1,162 @@
+﻿[FRAME] Careers — Charité layout (direction B)
+  [FRAME] Header — HEADER
+    [FRAME] Link → CT Hone
+      [FRAME] 680775289022e55cc760d56f_Logo%20white.svg
+    [FRAME] Nav
+      - Services
+      - Capabilities
+      - About us
+      - Contact us
+      - Careers
+      [FRAME] Link
+        - Request a quote
+  [FRAME] Body
+    [FRAME] Hero card
+      - Careers at CT Hone
+      - CT Hone is a family-owned honing shop in Plainville, Connecticut. We have held tight tolerances on aerospace bores since 1971, and we train the people who hold them.
+    [FRAME] Split intro
+      [FRAME] Statement card
+        - Over 50 years of tight-tolerance I.D. honing, done by people who know the machines. One building, one craft, and a team that stays.
+        - We value our employees not only for their experience, knowledge and skills, but also for their enthusiasm.
+      [FRAME] Photo
+    [FRAME] Headline + collage
+      [FRAME] Headline (inline chips)
+        [FRAME] Line
+          - CT Hone
+          [FRAME] Inline chip · 1971
+            - 1971
+          - offers steady, skilled work
+        [FRAME] Line
+          - for machinists ready to build
+        [FRAME] Line
+          - a career
+          [FRAME] Inline chip · ± .00005″
+            - ± .00005″
+          - in precision honing.
+      [FRAME] Photo collage
+        [FRAME] Photo 1
+        [FRAME] Photo 2
+        [FRAME] Photo 5
+        [FRAME] Photo 4
+        [FRAME] Photo 6
+    [FRAME] Open positions card
+      [FRAME] Card head
+        [FRAME] Lead
+          - Join a family-owned shop and work alongside people who know the machines.
+        - Open positions
+      [FRAME] Row 01
+        [FRAME] Index + tags
+          - 01
+          [FRAME] Tags
+            [FRAME] Tag
+              - Full-time
+            [FRAME] Tag
+              - Machining
+            [FRAME] Tag
+              - Sunnen
+            [FRAME] Tag
+              - Plainville, CT
+        [FRAME] Content
+          [FRAME] Title row
+            - Honing Machine Operator
+            - See the full role ↗
+          [FRAME] List
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - Full-time, on site in Plainville, CT
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - 2+ years in a machine shop
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - Experience on Sunnen honing machines
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - High school diploma or equivalent
+      [FRAME] Row 4
+        [FRAME] Index + tags
+          - 02
+          [FRAME] Tags
+            [FRAME] Tag
+              - Full-time
+            [FRAME] Tag
+              - Machining
+            [FRAME] Tag
+              - Sunnen
+            [FRAME] Tag
+              - Plainville, CT
+        [FRAME] Content
+          [FRAME] Title row
+            - Project Manager
+            - See the full role ↗
+          [FRAME] List
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - Full-time, on site in Plainville, CT
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - 2+ years in a machine shop
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - Experience on Sunnen honing machines
+            [FRAME] Item
+              [RECTANGLE] Bullet
+              - High school diploma or equivalent
+      [FRAME] Card foot
+        [FRAME] Button · Email your résumé
+          - Email your résumé
+        - info@cthone.com
+    [FRAME] Info for candidates card
+      [FRAME] Lead
+        - Before you apply
+        - No forms or portals. Email your résumé or give us a call, and tell us about the machines you have run.
+      [FRAME] Photo
+      [FRAME] Reach us
+        [FRAME] Frame 1984081267
+          - Reach us
+          - We read every résumé. Call during shop hours to talk to someone on the floor.
+        [FRAME] gap
+        [FRAME] Item · Email
+          - ↗
+          - Email
+          - info@cthone.com
+        [FRAME] Item · Phone
+          - ↗
+          - Phone
+          - 860.747.3884
+  [FRAME] 10 — FOOTER
+    [RECTANGLE] rule
+    [FRAME] Footer top
+      [FRAME] Identity
+        [FRAME] CT Hone logo
+        [FRAME] Container
+          [RECTANGLE] image 4
+          [FRAME] Container
+            - ISO Standard AS9003:2012
+      [FRAME] Link columns
+        [FRAME] Col — GET TO KNOW
+          - GET IN TOUCH
+          [FRAME] Frame 57
+            [FRAME] Contact
+              [FRAME] Frame 55
+                [FRAME] Frame
+                - 860.747.3884
+              [FRAME] Frame 56
+                [FRAME] Frame
+                - info@cthone.com
+            [FRAME] Social
+              [FRAME] Frame
+              [FRAME] Frame
+        [FRAME] Col — GET TO KNOW
+          - GET TO KNOW
+          - Honing services
+          - About us
+        [FRAME] Col — CONTACT
+          - CONTACT
+          - Contact us
+          - Request a quote
+          - Careers
+    [RECTANGLE] rule
+    [FRAME] Footer bottom
+      - CT Hone © 2026
+      - AS9003:2012 registered · Powered by Kilowott

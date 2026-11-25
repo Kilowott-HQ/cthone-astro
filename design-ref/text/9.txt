@@ -1,0 +1,165 @@
+﻿[FRAME] Project template — field spec (annotation, not a page)
+  - TEMPLATE · 12 PROJECT PAGES
+  - Project page: how each slot fills
+  - One layout serves all twelve /services/{part}-for-{sector} pages. Every value comes from the live page; where a page is missing a field, the fallback rule applies. Never show an empty cell or a dash.
+  [FRAME] Table — Slots
+    - SLOTS
+    [FRAME] Head
+      - SLOT
+      - FIELD
+      - RULE
+    [FRAME] Row
+      - Eyebrow
+      - {nn} · {SECTOR} · {CLASS}
+      - Index 01–12. CLASS only when the page names one (Flight Safety, Level 2 Flight Safety); otherwise drop it and its dot.
+    [FRAME] Row
+      - H1
+      - {Part} for {Sector}
+      - Keep the live page title verbatim. It matches the URL.
+    [FRAME] Row
+      - Lead
+      - One sentence
+      - Bore count + method + part + tolerance held. No new claims.
+    [FRAME] Row
+      - Photo
+      - Part photo
+      - Required. Until supplied, use the paper slot marked PART PHOTO · TO SUPPLY. Never borrow another part’s photo.
+    [FRAME] Row
+      - Stat strip
+      - 4 figures
+      - Tolerance · Microfinish · Bores honed · then the first of: Stock removed → True position → Part length.
+    [FRAME] Row
+      - Job sheet
+      - 8 cells, 4 columns
+      - Part / Assembly · Method / Stock removed · Tolerance / Microfinish · Material / Bores honed. A missing cell takes the next unused of: Hardness, True position, Part length, Equipment, Working from.
+    [FRAME] Row
+      - Bore schedule
+      - 1–4 columns
+      - One column per honed I.D., labelled “Bore A · finished I.D.”. For multi-part sets, label by part (“Plunger · finished I.D.”). Unused columns are removed, not left blank.
+    [FRAME] Row
+      - Other projects
+      - 3 plates
+      - Taken from the live “View other projects” list. Rows fixed to Bores / Tolerance / Finish / Material.
+    [FRAME] Row
+      - RFQ sub
+      - {material}
+      - “Send the print for your {material} part…”. The rest of the form is shared.
+  [FRAME] Table — Data — all twelve pages, from the live site
+    - DATA · ALL TWELVE PAGES, FROM THE LIVE SITE
+    [FRAME] Head
+      - PAGE
+      - SECTOR · MATERIAL
+      - CLASS / NOTES
+      - BORES (FINISHED I.D.)
+      - TOL.
+      - FINISH
+      - STOCK
+      - FLAGS
+    [FRAME] Row
+      - 01 Aluminum Assembly
+      - Aero · Aluminum
+      - Flight Safety · vertical
+      - 4 · .6300 / .6925 / .7550 / 1.0050″
+      - +.0007″
+      - 63 µin
+      - .003–.004″
+      - n/a
+    [FRAME] Row
+      - 02 Steel Vertical Hinge
+      - Aero · 4340 steel, HRC 39–43
+      - Level 2 Flight Safety · vertical · Sunnen
+      - 3 · .7184 / .9997 / 5.2497″
+      - +.0005″
+      - 16 & 63 µin
+      - n/a
+      - Two finishes: stat reads “16 / 63 µin”
+    [FRAME] Row
+      - 03 Titanium Link Assembly
+      - Aero · Titanium
+      - Flight Safety · vertical · Sunnen · 2D CAD
+      - 4 · 1.0618 / 1.2619 / 1.3749 / 2.6885″
+      - +.0005″
+      - 63 µin
+      - n/a
+      - n/a
+    [FRAME] Row
+      - 04 Steel Piston Shock Strut
+      - Aero · ?
+      - n/a
+      - n/a
+      - n/a
+      - n/a
+      - n/a
+      - Live copy describes an AMS 4201 aluminum bellcrank. No real content.
+    [FRAME] Row
+      - 05 Support Assembly
+      - Aero · Aluminum
+      - 18″ long · Federal Air Gage
+      - 1 · .375″
+      - ± .0005″
+      - 30 µin
+      - .003–.004″
+      - Has a customer quote: candidate for a pull quote
+    [FRAME] Row
+      - 06 Steel Pitchlink
+      - Aero · VAR 4340 steel
+      - Length “15,750″”
+      - 2 · .81355 / 1.56355″
+      - ± .0005″
+      - 63 µin
+      - n/a
+      - Length typo (15.750″?); ′ used for ″
+    [FRAME] Row
+      - 07 Bracket
+      - Aero · Steel and titanium
+      - 11.540″ long · Sunnen
+      - 1 · .7750″
+      - n/a
+      - 63 µin
+      - n/a
+      - No tolerance stated
+    [FRAME] Row
+      - 08 Aluminum Bellcrank
+      - Aero · Aluminum
+      - n/a
+      - 4 · same as 01
+      - +.0007″
+      - 63 µin
+      - .003–.004″
+      - Copy duplicates 01. Real data likely on 04: AMS 4201, .8122 / .7770 / .6872″, ± .0001″, TP .007″, 32 µin
+    [FRAME] Row
+      - 09 Mount
+      - Aero · Titanium
+      - TP .006″ · Sunnen
+      - 1 · 1.19110″
+      - ± .0005″
+      - 16 µin
+      - n/a
+      - n/a
+    [FRAME] Row
+      - 10 Plunger Housing & Sleeve Set
+      - Aero · 440C, HRC 56–60
+      - Two parts · Sunnen
+      - 2 · plunger .2509 / sleeve .8512″
+      - ± .0001″
+      - 8 µin
+      - n/a
+      - Bore labels by part
+    [FRAME] Row
+      - 11 Long Steel Sleeve
+      - Comm · 4130 steel
+      - 147″ long · O.D. 3.500″ · horizontal
+      - 1 · 2.750″
+      - ± .001″
+      - 63 µin
+      - .025–.030″
+      - n/a
+    [FRAME] Row
+      - 12 Long Steel Tube
+      - Comm · Steel
+      - 70″ long · from 19.5″ · horizontal custom-long
+      - 1 · 18″
+      - ± .002″
+      - 32 µin
+      - .010″
+      - n/a

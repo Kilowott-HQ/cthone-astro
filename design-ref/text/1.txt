@@ -1,0 +1,462 @@
+﻿[FRAME] Homepage
+  [FRAME] Section - HERO
+    [FRAME] Header - HEADER
+      [FRAME] Container
+        [FRAME] Frame 21
+          [FRAME] Link → CT Hone
+            [FRAME] 680775289022e55cc760d56f_Logo%20white.svg
+        [FRAME] Container
+          [FRAME] Container
+            [FRAME] Container
+          [FRAME] Container
+            - Services
+            [FRAME] Container
+              [FRAME] Link
+                - Capabilities
+          - About us
+          - Contact us
+          - Careers
+          [FRAME] Link
+            - Request a quote
+    [FRAME] Frame 30
+      [FRAME] Frame 22
+        [FRAME] Container
+          [FRAME] Container
+            [RECTANGLE] image 4
+            [FRAME] Container
+              - ISO Standard AS9003:2012
+          - Tight tolerance honing, one part or ten thousand.
+          [FRAME] Container
+            - CT Hone Inc. provides custom tight tolerance honing services from single piece applications to production runs
+          [FRAME] Container
+            [FRAME] Link
+              - Request a quote
+            [FRAME] Link
+              - See our work
+      [FRAME] Frame 23
+        [FRAME] Border
+          [FRAME] VerticalBorder
+            - [X–Y] days
+            - Business-day lead
+          [FRAME] VerticalBorder
+            - 24 hr
+            - Rush service
+          [FRAME] VerticalBorder
+            - 1 unit
+            - Minimum order
+          [FRAME] Container
+            - .060″–18″
+            - I.D. range, to 12′ long
+  [FRAME] Frame 35
+    [ELLIPSE] Ellipse 3
+    [FRAME] 03 — WHY CT HONE
+      [FRAME] Frame 31
+        [GROUP] Mask group
+          [RECTANGLE] Rectangle 1
+        [RECTANGLE] Rectangle 2
+      - Why partner with CT Hone
+      [FRAME] Pillars
+        [FRAME] Pillar 01
+          - 01
+          [RECTANGLE] gap
+          [FRAME] Frame 32
+            - Can we do your part?
+            [FRAME] Facts
+              [FRAME] Fact
+                - Bore .060″ to 18″, to 12 ft long
+              [FRAME] Fact
+                [RECTANGLE] rule
+                - Tolerance to .00005″
+              [FRAME] Fact
+                [RECTANGLE] rule
+                - Steel, stainless, aluminum, titanium, exotics
+              [FRAME] Fact
+                [RECTANGLE] rule
+                - One piece to full production
+          [FRAME] Link — See full specs
+            - See full specs
+            - →
+        [FRAME] Pillar 02
+          - 02
+          [RECTANGLE] gap
+          [FRAME] Frame 33
+            - Can you trust us?
+            [FRAME] Facts
+              [FRAME] Fact
+                - AS9003:2012 registered
+              [FRAME] Fact
+                [RECTANGLE] rule
+                - 50+ years, family owned and operated
+              [FRAME] Fact
+                [RECTANGLE] rule
+                - Approved to GE S1000, Goodrich RPS20.17, UTC ASQR-01
+          [FRAME] Link — About CT Hone
+            - About CT Hone
+            - →
+        [FRAME] Pillar 03
+          - 03
+          [RECTANGLE] gap
+          [FRAME] Frame 34
+            - How we work with you
+            [FRAME] Facts
+              [FRAME] Fact
+                - Same or next-day quotes
+              [FRAME] Fact
+                [RECTANGLE] rule
+                - Fast turnaround, 24 hr rush
+              [FRAME] Fact
+                [RECTANGLE] rule
+                - No minimum, prototype or volume
+          [FRAME] Link — See our process
+            - See our process
+            - →
+    [FRAME] 03 — WHY CT HONE
+      [ELLIPSE] Ellipse 2
+      [FRAME] Frame 38
+        - Capable for all your needs
+      [FRAME] Pillars
+        [FRAME] Frame 36
+          [FRAME] Part — Aluminum Assembly
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 01
+                  - AEROSPACE
+                - Aluminum Assembly
+              - →
+          [FRAME] Part — Long Steel Tube
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 02
+                  - COMMERCIAL
+                - Long Steel Tube
+              - →
+          [FRAME] Part — Support Assembly
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 03
+                  - AEROSPACE
+                - Support Assembly
+              - →
+          [FRAME] Part — Aluminum Bellcrank
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 04
+                  - AEROSPACE
+                - Aluminum Bellcrank
+              - →
+        [FRAME] Frame 37
+          [FRAME] Part — Long Steel Sleeve
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 05
+                  - COMMERCIAL
+                - Long Steel Sleeve
+              - →
+          [FRAME] Part — Steel Piston Shock Strut
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 06
+                  - AEROSPACE
+                - Steel Piston Shock Strut
+              - →
+          [FRAME] Part — Bracket
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 07
+                  - AEROSPACE
+                - Bracket
+              - →
+          [FRAME] Part — Plunger Housing & Sleeve Set
+            [FRAME] Body
+              [FRAME] Label
+                [FRAME] Meta
+                  - 08
+                  - AEROSPACE
+                - Plunger Housing & Sleeve Set
+              - →
+        [FRAME] Pillar 02
+  [FRAME] 06 — INDUSTRIES SERVED
+    [FRAME] Frame 40
+      [FRAME] Body
+        [FRAME] Split
+          [FRAME] Copy
+            - Industries served
+            - CT Hone, Inc. provides precision I.D. honing services for a wide variety of industries. We are a family owned and operated company, with more than 50 years of experience in I.D. precision honing.
+            [FRAME] Sectors
+              [FRAME] Sector — Aerospace
+                - Aerospace
+              [FRAME] Sector — Automotive
+                - Automotive
+              [FRAME] Sector — Commercial
+                - Commercial
+              [FRAME] Sector — Defense
+                - Defense
+              [FRAME] Sector — Manufacturing
+                - Manufacturing
+              [FRAME] Sector — Marine
+                - Marine
+              [FRAME] Sector — Medical
+                - Medical
+              [FRAME] Sector — Oil & Gas
+                - Oil & Gas
+            [FRAME] Link
+              - Learn more
+          [INSTANCE] Component 1
+            [FRAME] Figure
+              - .00005″
+              [FRAME] Frame 41
+                [FRAME] Caption
+                  - TOLERANCES UP TO
+            [FRAME] Figure
+              - X-63
+              [FRAME] Frame 41
+                [FRAME] Caption
+                  - Microfinish
+            [FRAME] Figure
+              - Custom 
+              [FRAME] Frame 41
+                [FRAME] Caption
+                  - approach
+    [FRAME] Photography — full bleed
+      [RECTANGLE] Photo
+      [RECTANGLE] Photo
+  [FRAME] Frame 48
+    [FRAME] 10 — PROOF
+      [FRAME] Head
+        - What our customers say
+        - Trusted by OEMs and machine shops across aerospace, defense, and energy for tight-tolerance I.D. honing.
+      [FRAME] Frame 49
+        [ELLIPSE] Ellipse 3
+        [FRAME] Frame 52
+          [RECTANGLE] Rectangle 3
+          [FRAME] Frame 50
+            - “Precision ID honing, a legacy of excellence, a work of art.”
+            [FRAME] Who
+              - John Harry Lawrence 
+              - CEO & President, Aerospace Inc.
+        [RECTANGLE] rule
+        [FRAME] Frame 51
+          - Rush service - Delivered in 
+          - 24hr
+      [FRAME] Testimonials
+        [FRAME] Testimonial — John Doe
+          [FRAME] Body
+            - “Quoted same day, parts back ahead of schedule, and every bore was dead-on spec.” / 
+            [FRAME] Attribution
+              [ELLIPSE] Portrait
+              [FRAME] Who
+                - John Doe
+                - Quality Manager ·  Aerospace Co.
+        [FRAME] Testimonial — Jane Smith
+          [FRAME] Body
+            - “We send them the jobs other shops won’t touch. Exotics, deep bores, single prototypes.”
+            [FRAME] Attribution
+              [ELLIPSE] Portrait
+              [FRAME] Who
+                - Jane Smith
+                - Buyer ·  Machine Shop
+        [FRAME] Testimonial — Meghan Lee
+          [FRAME] Body
+            - “Fifty years of know-how shows. Fair pricing, and the AS9003 paperwork is always in order.”
+            [FRAME] Attribution
+              [ELLIPSE] Portrait
+              [FRAME] Who
+                - Meghan Lee
+                - Operations Lead · Defense & Energy Mfg.
+    [FRAME] 11 — PROCESS
+      [FRAME] Head
+        - Print to parts, four steps
+        - From drawing to finished part.
+      [FRAME] Frame 53
+        [RECTANGLE] image 7
+        [FRAME] Steps
+          [FRAME] Step 01
+            [FRAME] Marker 01
+              - 01
+            [FRAME] Text
+              - Send your print
+              - Upload PDF, TIFF or JPG, or email it over.
+          [FRAME] Step 02
+            [FRAME] Marker 02
+              - 02
+            [FRAME] Text
+              - We respond
+              - Same or next-day, from a real person.
+          [FRAME] Step 03
+            [FRAME] Marker 03
+              - 03
+            [FRAME] Text
+              - We quote it
+              - One-off prototype or production run.
+          [FRAME] Step 04
+            [FRAME] Marker 04
+              - 04
+            [FRAME] Text
+              - Parts back
+              - Fast turnaround, 24 hr rush available.
+          [FRAME] Button — Start with step one
+            - Start with step one
+  [FRAME] 04 — THE ENVELOPE (DATASHEET)
+    - Can we do your part?
+    [FRAME] Specifications
+      [FRAME] Spec grid
+        [FRAME] Col — DIMENSIONS
+          - DIMENSIONS
+          [FRAME] Spec — Bore diameter (I.D.)
+            - Bore diameter (I.D.)
+            - .060″ – 18″
+          [FRAME] Spec — Part length
+            [RECTANGLE] rule
+            - Part length
+            - Up to 12 ft
+        [FRAME] Col — PRECISION
+          - PRECISION
+          [FRAME] Spec — Tolerance
+            - Tolerance
+            [FRAME] Frame 43
+              - ± .00005″
+              - fifty millionths
+          [FRAME] Spec — Surface finish
+            [RECTANGLE] rule
+            - Surface finish
+            [FRAME] Frame 44
+              - 4 µin Ra
+              - material dependent
+        [FRAME] Col — SCOPE
+          - SCOPE
+          [FRAME] Spec — Materials
+            - Materials
+            - Steel, Al, Ti
+          [FRAME] Spec — Volume
+            [RECTANGLE] rule
+            - Volume
+            - 1 pc → production
+        [FRAME] Col — TURNAROUND
+          - TURNAROUND
+          [FRAME] Spec — Standard lead
+            - Standard lead
+            - [X–Y] business days
+          [FRAME] Spec — Rush service
+            [RECTANGLE] rule
+            - Rush service
+            - 24 hr available
+      [FRAME] Link
+        - View full spec sheet
+    [FRAME] Frame 42
+      [ELLIPSE] Ellipse 4
+      [ELLIPSE] Ellipse 5
+  [FRAME] 12 - REQUEST A QUOTE
+    [FRAME] Split
+      [FRAME] Copy
+        [FRAME] Frame 54
+          - Request a quote
+          - Send us your print and we'll quote it. Single prototypes to full production runs - tell us the part and we'll get back to you fast.
+        [FRAME] Assurances
+          [FRAME] Point 01
+            [FRAME] Body
+              - Same / next-day response from a real person on our team.
+          [FRAME] Point 02
+            [RECTANGLE] rule
+          [FRAME] Point 03
+            [RECTANGLE] rule
+            [FRAME] Body
+              - No minimum. We quote one-off prototypes and production volume alike.
+        [FRAME] Direct contact
+          - PREFER TO TALK?
+          - 860.747.3884
+          - info@cthone.com
+      [FRAME] RFQ form
+        [FRAME] Fields
+          [FRAME] Field row
+            [FRAME] Field - NAME *
+              - NAME *
+              [FRAME] Value
+                - Your name
+              [RECTANGLE] rule
+            [FRAME] Field - COMPANY
+              - COMPANY
+              [FRAME] Value
+                - Company name
+              [RECTANGLE] rule
+          [FRAME] Field row
+            [FRAME] Field - EMAIL *
+              - EMAIL *
+              [FRAME] Value
+                - you@company.com
+              [RECTANGLE] rule
+            [FRAME] Field - PHONE
+              - PHONE
+              [FRAME] Value
+                - (000) 000-0000
+              [RECTANGLE] rule
+          [FRAME] Field row
+            [FRAME] Field - EMAIL *
+              - Material *
+              [FRAME] Value
+                - e.g. 17-4 stainless, Inconel
+              [RECTANGLE] rule
+            [FRAME] Field - PHONE
+              - Quantity
+              [FRAME] Value
+                - e.g. 1 prototype, 250 pcs
+              [RECTANGLE] rule
+          [FRAME] Field - PART DETAILS *
+            - Finish
+            [FRAME] Value
+              - Surface finish expected from our processing of the part
+            [RECTANGLE] rule
+          [FRAME] Field - PART DETAILS *
+            - Part / I.D. & tolerance details
+            [FRAME] Value
+              - Bore diameter, length, target tolerance and finish, and anything else we should know.
+            [RECTANGLE] rule
+          [FRAME] Drawing / print
+            - DRAWING / PRINT
+            [FRAME] Drop zone
+              - Upload your drawing
+              - Drag & drop or click - PDF, TIFF, JPG, BMP, GIF
+          [FRAME] Button - Send my request
+            - Send my request
+  [FRAME] 10 — FOOTER
+    [RECTANGLE] rule
+    [FRAME] Footer top
+      [FRAME] Identity
+        [FRAME] CT Hone logo
+        [FRAME] Container
+          [RECTANGLE] image 4
+          [FRAME] Container
+            - ISO Standard AS9003:2012
+      [FRAME] Link columns
+        [FRAME] Col — GET TO KNOW
+          - GET IN TOUCH
+          [FRAME] Frame 57
+            [FRAME] Contact
+              [FRAME] Frame 55
+                [FRAME] Frame
+                - 860.747.3884
+              [FRAME] Frame 56
+                [FRAME] Frame
+                - info@cthone.com
+            [FRAME] Social
+              [FRAME] Frame
+              [FRAME] Frame
+        [FRAME] Col — GET TO KNOW
+          - GET TO KNOW
+          - Honing services
+          - About us
+        [FRAME] Col — CONTACT
+          - CONTACT
+          - Contact us
+          - Request a quote
+          - Careers
+    [RECTANGLE] rule
+    [FRAME] Footer bottom
+      - CT Hone © 2026
+      - AS9003:2012 registered · Powered by Kilowott

@@ -1,0 +1,7 @@
+﻿[FRAME] Values
+  [FRAME] Value — 01
+    - Expertise you trust.
+  [FRAME] Value — 02
+    - Reliable. Proven. Precise.
+  [FRAME] Value — 03
+    - Value without compromise.

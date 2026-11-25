@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import FigureRotator from '../components/FigureRotator.astro';
+import RfqSection from '../components/RfqSection.astro';
+import { getPage, getSettings } from '../lib/content';
+
+const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
+const dots = Array.from({ length: 16 }, (_, i) => i);
+---
+<Base seo={page.seo} headerTheme="dark">
+  <!-- PHILOSOPHY (dark) -->
+  <section class="section section--dark philosophy">
+    <div class="bloom" style="left:-260px; top:-240px"></div>
+    <div class="bloom" style="right:-300px; bottom:-200px"></div>
+    <div class="container">
+      <h1 class="t-display philosophy__title" data-reveal>{page.hero.heading}</h1>
+      <div class="philosophy__wide" data-reveal>
+        <Img src={page.hero.image} alt="CT Hone honing floor" class="philosophy__img" width={2520} eager sizes="(max-width: 1440px) 100vw, 1260px" />
+        <div class="philosophy__lead">
+          <p class="t-body-l">{page.hero.text}</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#quote">Request a quote</a>
+            <a class="btn btn--outline" href="/contact">Contact us</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="gm" data-reveal>
+        <blockquote class="t-h3">“{page.quote.text}”</blockquote>
+        <figcaption>
+          <Img src={page.quote.photo} alt="" class="gm__photo" width={500} sizes="250px" />
+          <span>
+            <span class="t-body-l">{page.quote.name}</span>
+            <span class="t-body-s muted">{page.quote.role}</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section story" aria-labelledby="story-heading">
+    <div class="container story__grid">
+      <div class="story__copy" data-reveal>
+        <h2 id="story-heading" class="t-h2">{page.story.heading}</h2>
+        {page.story.paragraphs.map((p) => <p class="t-body-l muted">{p}</p>)}
+      </div>
+      <FigureRotator figures={page.story.figures} />
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values" aria-label="Our values">
+    <div class="container">
+      <ol class="values__list">
+        {page.values.map((v, i) => (
+          <li class="value" data-reveal style={`transition-delay:${i * 0.1}s`}>
+            <span class="t-label amber">{String(i + 1).padStart(2, '0')}</span>
+            <span class="t-h4">{v}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section class="section registration" aria-labelledby="reg-heading">
+    <div class="container reg__grid">
+      <div class="reg__art" aria-hidden="true">
+        {dots.map((i) => <span style={`--i:${i}`}></span>)}
+        <img src="/img/as9003-badge.png" alt="" width="84" height="84" />
+      </div>
+      <div class="reg__copy" data-reveal>
+        <h2 id="reg-heading" class="t-h2">{page.registration.heading}</h2>
+        <ul class="docs">
+          {settings.documents.map((d) => (
+            <li class="doc">
+              <Icon name="doc" size={28} />
+              <span class="doc__body">
+                <span class="t-body-l">{d.title}</span>
+                <span class="t-caption muted">{d.meta}</span>
+              </span>
+              {d.file && <a class="btn btn--outline" href={d.file} target="_blank" rel="noopener">Preview</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <RfqSection settings={settings} />
+</Base>
+
+<style>
+  /* PHILOSOPHY */
+  .philosophy { padding-top: clamp(40px, 5vw, 72px); }
+  .philosophy__title { position: relative; max-width: 900px; font-size: clamp(2.75rem, 6vw, 5.5rem); }
+  .philosophy__wide { position: relative; margin-top: 48px; }
+  :global(.philosophy__img) { width: 100%; aspect-ratio: 1260 / 500; object-fit: cover; }
+  .philosophy__lead {
+    position: absolute; left: 32px; bottom: 32px; right: 32px; max-width: 690px;
+    display: grid; gap: 20px; padding: 28px;
+    background: rgb(12 14 17 / 0.55); backdrop-filter: blur(14px); border: 1px solid var(--on-dark-line);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions .btn { min-width: 160px; }
+  .gm { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 48px; align-items: end; margin: clamp(64px, 8vw, 120px) 0 0; }
+  .gm blockquote { color: var(--on-dark-primary); }
+  .gm figcaption { display: contents; }
+  .gm figcaption > span { grid-column: 1; grid-row: 2; display: grid; gap: 6px; }
+  :global(.gm__photo) { grid-column: 2; grid-row: 1 / span 2; width: 250px; aspect-ratio: 250 / 280; object-fit: cover; }
+  @media (max-width: 800px) {
+    .philosophy__lead { position: static; max-width: none; margin-top: 1px; }
+    :global(.philosophy__img) { aspect-ratio: 4 / 3; }
+    .gm { grid-template-columns: 1fr; }
+    :global(.gm__photo) { grid-column: 1; grid-row: auto; width: 160px; }
+    .gm figcaption > span { grid-row: auto; }
+  }
+
+  /* STORY */
+  .story__grid { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .story__copy { display: grid; gap: 18px; }
+  .story__copy h2 { margin-bottom: 8px; }
+  @media (max-width: 900px) { .story__grid { grid-template-columns: 1fr; } }
+
+  /* VALUES */
+  .values__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .value { display: grid; gap: 40px; padding: 40px 32px 48px 0; }
+  .value + .value { padding-left: 32px; border-left: 1px solid var(--line-strong); }
+  @media (max-width: 800px) {
+    .values__list { grid-template-columns: 1fr; }
+    .value + .value { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-strong); }
+  }
+
+  /* REGISTRATION */
+  .reg__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 64px; align-items: center; }
+  .reg__art { position: relative; aspect-ratio: 1; max-width: 420px; display: grid; place-items: center; }
+  .reg__art span {
+    position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; border-radius: 50%;
+    border: 1px solid var(--amber-500);
+    transform: rotate(calc(var(--i) * 22.5deg)) translateY(-170px);
+    animation: orbit 24s linear infinite;
+  }
+  .reg__art img { position: relative; width: 120px; height: 120px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line-strong); }
+  @keyframes orbit { to { transform: rotate(calc(var(--i) * 22.5deg + 360deg)) translateY(-170px); } }
+  .reg__copy { display: grid; gap: 40px; }
+  .docs { display: grid; }
+  .doc { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding-block: 24px; border-top: 1px solid var(--line-strong); }
+  .doc:last-child { border-bottom: 1px solid var(--line-strong); }
+  .doc :global(svg) { color: var(--amber-700); }
+  .doc__body { display: grid; gap: 6px; }
+  @media (max-width: 900px) {
+    .reg__grid { grid-template-columns: 1fr; }
+    .reg__art { max-width: 260px; margin-inline: auto; }
+    .reg__art span { transform: rotate(calc(var(--i) * 22.5deg)) translateY(-110px); animation: none; }
+  }
+</style>

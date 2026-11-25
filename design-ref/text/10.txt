@@ -1,0 +1,84 @@
+﻿[FRAME] RFQ form — two-step states (project template)
+  [COMPONENT_SET] Component 3
+    [COMPONENT] Property 1=RFQ form — step 2
+      [FRAME] Fields
+        [FRAME] Step header
+          [FRAME] Label
+            - 1 / 2
+            - YOUR PART
+          [FRAME] Progress
+            [RECTANGLE] seg 1
+            [RECTANGLE] seg 2
+        [FRAME] Field - PART DETAILS *
+          - PART DETAILS *
+          [FRAME] Value
+            - Bore diameter, length, target tolerance and finish, and anything else we should know.
+          [RECTANGLE] rule
+        [FRAME] Drawing / print
+          - DRAWING / PRINT
+          [FRAME] Drop zone
+            - Upload your drawing - Drag & drop or click 
+            [FRAME] Frame 1984081268
+              - PDF, TIFF, JPG, BMP, GIF, STEP, DXF or DWG
+              - maximum file size: 100mb
+        [FRAME] Consent
+          [RECTANGLE] Checkbox
+          - Request an NDA before sending
+        [FRAME] Button - Continue
+          - Send enquiry
+    [COMPONENT] Property 1=RFQ form — step 2
+      [FRAME] Fields
+        [FRAME] Step header
+          [FRAME] Label
+            - 2 / 2
+            - WHERE TO SEND THE QUOTE
+          [FRAME] Progress
+            [RECTANGLE] seg 1
+            [RECTANGLE] seg 2
+        [FRAME] Your part — summary
+          [FRAME] Summary text
+            - YOUR PART
+            - Aluminum, 4 bores .630–1.005″, +.0007″, 63 µin…
+            - swash-plate-rev-C.pdf · 1.2 MB
+          - Edit
+        [FRAME] Field row
+          [FRAME] Field - NAME *
+            - NAME *
+            [FRAME] Value
+              - Your name
+            [RECTANGLE] rule
+          [FRAME] Field - COMPANY
+            - COMPANY
+            [FRAME] Value
+              - Company name
+            [RECTANGLE] rule
+        [FRAME] Field row
+          [FRAME] Field - EMAIL *
+            - EMAIL *
+            [FRAME] Value
+              - you@company.com
+            [RECTANGLE] rule
+          [FRAME] Field - PHONE
+            - PHONE *
+            [FRAME] Value
+              - (000) 000-0000
+            [RECTANGLE] rule
+        [FRAME] Button - Send my request
+          - Send my request
+        [FRAME] Footer — back + reassurance
+          - ← Back
+          - Quoted the same or next business day.
+    [COMPONENT] Property 1=RFQ form — sent
+      [FRAME] Fields
+        [FRAME] Step header
+          [FRAME] Label
+            - ✓
+            - REQUEST SENT
+          [FRAME] Progress
+            [RECTANGLE] seg 1
+            [RECTANGLE] seg 2
+        - We have your part.
+        - Expect a quote the same or next business day. A copy of your request is on its way to your inbox.
+        [FRAME] Direct contact
+          - NEED IT FASTER?
+          - 860.747.3884

@@ -1,0 +1,589 @@
+﻿[COMPONENT_SET] Capabilities carousel
+  [COMPONENT] Step=1
+    [FRAME] Frame 67
+      [FRAME] Link
+        - →
+      [FRAME] Link
+        - →
+    [FRAME] Frame 66
+      [FRAME] Part — In-Line
+        [FRAME] Label
+          [FRAME] Meta
+            - 01
+            - ORIENTATION
+          - In-Line
+        - →
+      [FRAME] Part — Horizontal
+        [FRAME] Label
+          [FRAME] Meta
+            - 02
+            - ORIENTATION
+          - Horizontal
+        - →
+      [FRAME] Part — Vertical
+        [FRAME] Label
+          [FRAME] Meta
+            - 03
+            - ORIENTATION
+          - Vertical
+        - →
+      [FRAME] Part — Off-Set
+        [FRAME] Label
+          [FRAME] Meta
+            - 04
+            - GEOMETRY
+          - Off-Set
+        - →
+      [FRAME] Part — Key-Ways
+        [FRAME] Label
+          [FRAME] Meta
+            - 05
+            - GEOMETRY
+          - Key-Ways
+        - →
+      [FRAME] Part — Fixturing for Complex Geometries
+        [FRAME] Label
+          [FRAME] Meta
+            - 06
+            - GEOMETRY
+          - Fixturing for Complex Geo..
+        - →
+      [FRAME] Part — Pipes
+        [FRAME] Label
+          [FRAME] Meta
+            - 07
+            - PART TYPE
+          - Pipes
+        - →
+      [FRAME] Part — Tubes
+        [FRAME] Label
+          [FRAME] Meta
+            - 08
+            - PART TYPE
+          - Tubes
+        - →
+      [FRAME] Part — Blocks
+        [FRAME] Label
+          [FRAME] Meta
+            - 09
+            - PART TYPE
+          - Blocks
+        - →
+      [FRAME] Part — Molds
+        [FRAME] Label
+          [FRAME] Meta
+            - 10
+            - PART TYPE
+          - Molds
+        - →
+      [FRAME] Part — Experimental
+        [FRAME] Label
+          [FRAME] Meta
+            - 11
+            - PROGRAM
+          - Experimental
+        - →
+  [COMPONENT] Step=2
+    [FRAME] Frame 67
+      [FRAME] Link
+        - →
+      [FRAME] Link
+        - →
+    [FRAME] Frame 66
+      [FRAME] Part — In-Line
+        [FRAME] Label
+          [FRAME] Meta
+            - 01
+            - ORIENTATION
+          - In-Line
+        - →
+      [FRAME] Part — Horizontal
+        [FRAME] Label
+          [FRAME] Meta
+            - 02
+            - ORIENTATION
+          - Horizontal
+        - →
+      [FRAME] Part — Vertical
+        [FRAME] Label
+          [FRAME] Meta
+            - 03
+            - ORIENTATION
+          - Vertical
+        - →
+      [FRAME] Part — Off-Set
+        [FRAME] Label
+          [FRAME] Meta
+            - 04
+            - GEOMETRY
+          - Off-Set
+        - →
+      [FRAME] Part — Key-Ways
+        [FRAME] Label
+          [FRAME] Meta
+            - 05
+            - GEOMETRY
+          - Key-Ways
+        - →
+      [FRAME] Part — Fixturing for Complex Geometries
+        [FRAME] Label
+          [FRAME] Meta
+            - 06
+            - GEOMETRY
+          - Fixturing for Complex Geo..
+        - →
+      [FRAME] Part — Pipes
+        [FRAME] Label
+          [FRAME] Meta
+            - 07
+            - PART TYPE
+          - Pipes
+        - →
+      [FRAME] Part — Tubes
+        [FRAME] Label
+          [FRAME] Meta
+            - 08
+            - PART TYPE
+          - Tubes
+        - →
+      [FRAME] Part — Blocks
+        [FRAME] Label
+          [FRAME] Meta
+            - 09
+            - PART TYPE
+          - Blocks
+        - →
+      [FRAME] Part — Molds
+        [FRAME] Label
+          [FRAME] Meta
+            - 10
+            - PART TYPE
+          - Molds
+        - →
+      [FRAME] Part — Experimental
+        [FRAME] Label
+          [FRAME] Meta
+            - 11
+            - PROGRAM
+          - Experimental
+        - →
+  [COMPONENT] Step=3
+    [FRAME] Frame 67
+      [FRAME] Link
+        - →
+      [FRAME] Link
+        - →
+    [FRAME] Frame 66
+      [FRAME] Part — In-Line
+        [FRAME] Label
+          [FRAME] Meta
+            - 01
+            - ORIENTATION
+          - In-Line
+        - →
+      [FRAME] Part — Horizontal
+        [FRAME] Label
+          [FRAME] Meta
+            - 02
+            - ORIENTATION
+          - Horizontal
+        - →
+      [FRAME] Part — Vertical
+        [FRAME] Label
+          [FRAME] Meta
+            - 03
+            - ORIENTATION
+          - Vertical
+        - →
+      [FRAME] Part — Off-Set
+        [FRAME] Label
+          [FRAME] Meta
+            - 04
+            - GEOMETRY
+          - Off-Set
+        - →
+      [FRAME] Part — Key-Ways
+        [FRAME] Label
+          [FRAME] Meta
+            - 05
+            - GEOMETRY
+          - Key-Ways
+        - →
+      [FRAME] Part — Fixturing for Complex Geometries
+        [FRAME] Label
+          [FRAME] Meta
+            - 06
+            - GEOMETRY
+          - Fixturing for Complex Geo..
+        - →
+      [FRAME] Part — Pipes
+        [FRAME] Label
+          [FRAME] Meta
+            - 07
+            - PART TYPE
+          - Pipes
+        - →
+      [FRAME] Part — Tubes
+        [FRAME] Label
+          [FRAME] Meta
+            - 08
+            - PART TYPE
+          - Tubes
+        - →
+      [FRAME] Part — Blocks
+        [FRAME] Label
+          [FRAME] Meta
+            - 09
+            - PART TYPE
+          - Blocks
+        - →
+      [FRAME] Part — Molds
+        [FRAME] Label
+          [FRAME] Meta
+            - 10
+            - PART TYPE
+          - Molds
+        - →
+      [FRAME] Part — Experimental
+        [FRAME] Label
+          [FRAME] Meta
+            - 11
+            - PROGRAM
+          - Experimental
+        - →
+  [COMPONENT] Step=4
+    [FRAME] Frame 67
+      [FRAME] Link
+        - →
+      [FRAME] Link
+        - →
+    [FRAME] Frame 66
+      [FRAME] Part — In-Line
+        [FRAME] Label
+          [FRAME] Meta
+            - 01
+            - ORIENTATION
+          - In-Line
+        - →
+      [FRAME] Part — Horizontal
+        [FRAME] Label
+          [FRAME] Meta
+            - 02
+            - ORIENTATION
+          - Horizontal
+        - →
+      [FRAME] Part — Vertical
+        [FRAME] Label
+          [FRAME] Meta
+            - 03
+            - ORIENTATION
+          - Vertical
+        - →
+      [FRAME] Part — Off-Set
+        [FRAME] Label
+          [FRAME] Meta
+            - 04
+            - GEOMETRY
+          - Off-Set
+        - →
+      [FRAME] Part — Key-Ways
+        [FRAME] Label
+          [FRAME] Meta
+            - 05
+            - GEOMETRY
+          - Key-Ways
+        - →
+      [FRAME] Part — Fixturing for Complex Geometries
+        [FRAME] Label
+          [FRAME] Meta
+            - 06
+            - GEOMETRY
+          - Fixturing for Complex Geo..
+        - →
+      [FRAME] Part — Pipes
+        [FRAME] Label
+          [FRAME] Meta
+            - 07
+            - PART TYPE
+          - Pipes
+        - →
+      [FRAME] Part — Tubes
+        [FRAME] Label
+          [FRAME] Meta
+            - 08
+            - PART TYPE
+          - Tubes
+        - →
+      [FRAME] Part — Blocks
+        [FRAME] Label
+          [FRAME] Meta
+            - 09
+            - PART TYPE
+          - Blocks
+        - →
+      [FRAME] Part — Molds
+        [FRAME] Label
+          [FRAME] Meta
+            - 10
+            - PART TYPE
+          - Molds
+        - →
+      [FRAME] Part — Experimental
+        [FRAME] Label
+          [FRAME] Meta
+            - 11
+            - PROGRAM
+          - Experimental
+        - →
+  [COMPONENT] Step=5
+    [FRAME] Frame 67
+      [FRAME] Link
+        - →
+      [FRAME] Link
+        - →
+    [FRAME] Frame 66
+      [FRAME] Part — In-Line
+        [FRAME] Label
+          [FRAME] Meta
+            - 01
+            - ORIENTATION
+          - In-Line
+        - →
+      [FRAME] Part — Horizontal
+        [FRAME] Label
+          [FRAME] Meta
+            - 02
+            - ORIENTATION
+          - Horizontal
+        - →
+      [FRAME] Part — Vertical
+        [FRAME] Label
+          [FRAME] Meta
+            - 03
+            - ORIENTATION
+          - Vertical
+        - →
+      [FRAME] Part — Off-Set
+        [FRAME] Label
+          [FRAME] Meta
+            - 04
+            - GEOMETRY
+          - Off-Set
+        - →
+      [FRAME] Part — Key-Ways
+        [FRAME] Label
+          [FRAME] Meta
+            - 05
+            - GEOMETRY
+          - Key-Ways
+        - →
+      [FRAME] Part — Fixturing for Complex Geometries
+        [FRAME] Label
+          [FRAME] Meta
+            - 06
+            - GEOMETRY
+          - Fixturing for Complex Geo..
+        - →
+      [FRAME] Part — Pipes
+        [FRAME] Label
+          [FRAME] Meta
+            - 07
+            - PART TYPE
+          - Pipes
+        - →
+      [FRAME] Part — Tubes
+        [FRAME] Label
+          [FRAME] Meta
+            - 08
+            - PART TYPE
+          - Tubes
+        - →
+      [FRAME] Part — Blocks
+        [FRAME] Label
+          [FRAME] Meta
+            - 09
+            - PART TYPE
+          - Blocks
+        - →
+      [FRAME] Part — Molds
+        [FRAME] Label
+          [FRAME] Meta
+            - 10
+            - PART TYPE
+          - Molds
+        - →
+      [FRAME] Part — Experimental
+        [FRAME] Label
+          [FRAME] Meta
+            - 11
+            - PROGRAM
+          - Experimental
+        - →
+  [COMPONENT] Step=6
+    [FRAME] Frame 67
+      [FRAME] Link
+        - →
+      [FRAME] Link
+        - →
+    [FRAME] Frame 66
+      [FRAME] Part — In-Line
+        [FRAME] Label
+          [FRAME] Meta
+            - 01
+            - ORIENTATION
+          - In-Line
+        - →
+      [FRAME] Part — Horizontal
+        [FRAME] Label
+          [FRAME] Meta
+            - 02
+            - ORIENTATION
+          - Horizontal
+        - →
+      [FRAME] Part — Vertical
+        [FRAME] Label
+          [FRAME] Meta
+            - 03
+            - ORIENTATION
+          - Vertical
+        - →
+      [FRAME] Part — Off-Set
+        [FRAME] Label
+          [FRAME] Meta
+            - 04
+            - GEOMETRY
+          - Off-Set
+        - →
+      [FRAME] Part — Key-Ways
+        [FRAME] Label
+          [FRAME] Meta
+            - 05
+            - GEOMETRY
+          - Key-Ways
+        - →
+      [FRAME] Part — Fixturing for Complex Geometries
+        [FRAME] Label
+          [FRAME] Meta
+            - 06
+            - GEOMETRY
+          - Fixturing for Complex Geo..
+        - →
+      [FRAME] Part — Pipes
+        [FRAME] Label
+          [FRAME] Meta
+            - 07
+            - PART TYPE
+          - Pipes
+        - →
+      [FRAME] Part — Tubes
+        [FRAME] Label
+          [FRAME] Meta
+            - 08
+            - PART TYPE
+          - Tubes
+        - →
+      [FRAME] Part — Blocks
+        [FRAME] Label
+          [FRAME] Meta
+            - 09
+            - PART TYPE
+          - Blocks
+        - →
+      [FRAME] Part — Molds
+        [FRAME] Label
+          [FRAME] Meta
+            - 10
+            - PART TYPE
+          - Molds
+        - →
+      [FRAME] Part — Experimental
+        [FRAME] Label
+          [FRAME] Meta
+            - 11
+            - PROGRAM
+          - Experimental
+        - →
+  [COMPONENT] Step=7
+    [FRAME] Frame 67
+      [FRAME] Link
+        - →
+      [FRAME] Link
+        - →
+    [FRAME] Frame 66
+      [FRAME] Part — In-Line
+        [FRAME] Label
+          [FRAME] Meta
+            - 01
+            - ORIENTATION
+          - In-Line
+        - →
+      [FRAME] Part — Horizontal
+        [FRAME] Label
+          [FRAME] Meta
+            - 02
+            - ORIENTATION
+          - Horizontal
+        - →
+      [FRAME] Part — Vertical
+        [FRAME] Label
+          [FRAME] Meta
+            - 03
+            - ORIENTATION
+          - Vertical
+        - →
+      [FRAME] Part — Off-Set
+        [FRAME] Label
+          [FRAME] Meta
+            - 04
+            - GEOMETRY
+          - Off-Set
+        - →
+      [FRAME] Part — Key-Ways
+        [FRAME] Label
+          [FRAME] Meta
+            - 05
+            - GEOMETRY
+          - Key-Ways
+        - →
+      [FRAME] Part — Fixturing for Complex Geometries
+        [FRAME] Label
+          [FRAME] Meta
+            - 06
+            - GEOMETRY
+          - Fixturing for Complex Geo..
+        - →
+      [FRAME] Part — Pipes
+        [FRAME] Label
+          [FRAME] Meta
+            - 07
+            - PART TYPE
+          - Pipes
+        - →
+      [FRAME] Part — Tubes
+        [FRAME] Label
+          [FRAME] Meta
+            - 08
+            - PART TYPE
+          - Tubes
+        - →
+      [FRAME] Part — Blocks
+        [FRAME] Label
+          [FRAME] Meta
+            - 09
+            - PART TYPE
+          - Blocks
+        - →
+      [FRAME] Part — Molds
+        [FRAME] Label
+          [FRAME] Meta
+            - 10
+            - PART TYPE
+          - Molds
+        - →
+      [FRAME] Part — Experimental
+        [FRAME] Label
+          [FRAME] Meta
+            - 11
+            - PROGRAM
+          - Experimental
+        - →

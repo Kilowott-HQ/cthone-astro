@@ -1,0 +1,11 @@
+{
+  "name": "ct-hone",
+  "private": true,
+  "workspaces": ["web", "studio"],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "studio": "npm run dev -w studio",
+    "seed:export": "node web/scripts/export-seed.mjs"
+  }
+}

@@ -1,0 +1,44 @@
+---
+/** Four-column datasheet ("The envelope"). Paper on light sections, hairlines on dark. */
+import type { SpecColumn } from '../lib/types';
+
+interface Props { columns: SpecColumn[]; tone?: 'paper' | 'dark'; class?: string }
+const { columns, tone = 'paper', class: cls } = Astro.props;
+---
+<div class:list={['spec', `spec--${tone}`, cls]}>
+  <div class="spec__grid">
+    {columns.map((col) => (
+      <div class="spec__col">
+        <p class="t-label spec__heading">{col.heading}</p>
+        {col.items.map((item) => (
+          <div class="spec__item">
+            <p class="t-caption spec__label">{item.label}</p>
+            <p class="spec__value">
+              <span class:list={['t-h6', { amber: item.accent }]}>{item.value}</span>
+              {item.note && <span class="t-caption spec__note">{item.note}</span>}
+            </p>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <slot />
+</div>
+
+<style>
+  .spec { position: relative; }
+  .spec--paper { background: var(--paper-200); padding: clamp(28px, 5vw, 76px); }
+  .spec__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .spec__heading { color: var(--ink-600); margin-bottom: 36px; }
+  .spec--dark .spec__heading { color: var(--on-dark-muted); }
+  .spec__item { display: grid; gap: 12px; padding-block: 0 28px; }
+  .spec__item + .spec__item { padding-top: 18px; border-top: 1px solid var(--line-paper); }
+  .spec--dark .spec__item + .spec__item { border-color: var(--on-dark-line); }
+  .spec__label { color: var(--ink-600); }
+  .spec--dark .spec__label { color: var(--on-dark-tertiary); }
+  .spec__value { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .spec__note { color: var(--ink-500); }
+  .spec--dark .spec__note { color: var(--on-dark-muted); }
+  @media (max-width: 900px) { .spec__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .spec__grid { grid-template-columns: 1fr; } }
+</style>

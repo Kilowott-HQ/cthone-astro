@@ -1,0 +1,49 @@
+﻿[COMPONENT_SET] Component 1
+  [COMPONENT] Property 1=1
+    [FRAME] Figure
+      - .00005″
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - TOLERANCES UP TO
+    [FRAME] Figure
+      - X-63
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - Microfinish
+    [FRAME] Figure
+      - Custom 
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - approach
+  [COMPONENT] Property 1=2
+    [FRAME] Figure
+      - .00005″
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - TOLERANCES UP TO
+    [FRAME] Figure
+      - X-63
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - Microfinish
+    [FRAME] Figure
+      - Custom 
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - approach
+  [COMPONENT] Property 1=3
+    [FRAME] Figure
+      - .00005″
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - TOLERANCES UP TO
+    [FRAME] Figure
+      - X-63
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - Microfinish
+    [FRAME] Figure
+      - Custom 
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - approach

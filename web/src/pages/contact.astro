@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import RfqForm from '../components/RfqForm.astro';
+import { getContacts, getPage, getSettings } from '../lib/content';
+
+const [page, settings, contacts] = await Promise.all([getPage('contact'), getSettings(), getContacts()]);
+const tel = (p: string) => `tel:+1${p.replace(/\D/g, '')}`;
+const people = contacts.filter((c) => c.name);
+const inboxes = contacts.filter((c) => !c.name);
+
+const channels = [
+  { key: 'Email', value: settings.email, href: `mailto:${settings.email}` },
+  { key: 'Phone', value: settings.phone, href: tel(settings.phone) },
+  { key: settings.hours.days, value: settings.hours.time },
+  { key: 'Physical address', value: settings.address, href: settings.mapsUrl },
+  { key: 'Mailing address', value: settings.mailingAddress },
+];
+---
+<Base seo={page.seo}>
+  <section class="section contact-hero" id="quote">
+    <div class="container">
+      <div class="intro" data-reveal>
+        <p class="t-label amber">{page.eyebrow}</p>
+        <h1 class="t-h1">{page.heading}</h1>
+        <p class="t-body-l muted">{page.text}</p>
+      </div>
+
+      <div class="contact-grid">
+        <dl class="channels" data-reveal>
+          {channels.map((c) => (
+            <div class="channel">
+              <dt class="t-label muted">{c.key}</dt>
+              <dd class="t-body-l">
+                {c.href ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.value}</a> : c.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <RfqForm settings={settings} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark directory" aria-labelledby="dir-heading">
+    <div class="bloom" style="left:-280px; bottom:-300px"></div>
+    <div class="container">
+      <h2 id="dir-heading" class="t-h2" data-reveal>{page.directoryHeading}</h2>
+      <div class="directory__grid">
+        <div class="people" data-reveal>
+          <div class="people__row">
+            {people.map((c) => (
+              <div class="person">
+                <p class="t-label amber">{c.role}</p>
+                <div class="kv"><span class="t-caption muted">Name</span><span class="t-body-l">{c.name}</span></div>
+                <div class="kv">
+                  <span class="t-caption muted">Email · direct line</span>
+                  <span class="t-body-s">
+                    <a href={`mailto:${c.email}`}>{c.email}</a>
+                    {c.phone && <> / <a href={tel(c.phone)}>{c.phone}</a></>}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="people__row">
+            {inboxes.map((c) => (
+              <div class="person">
+                <p class="t-label amber">{c.role}</p>
+                <div class="kv"><span class="t-caption muted">Email</span><a class="t-body-l" href={`mailto:${c.email}`}>{c.email}</a></div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="map" data-reveal>
+          <iframe
+            class="map__frame"
+            title={`Map: ${settings.address}`}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(settings.address)}&z=15&output=embed`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <a class="map__label t-body-s-strong" href={settings.mapsUrl} target="_blank" rel="noopener">Open in Maps <Icon name="external" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-hero { padding-top: clamp(32px, 4vw, 64px); scroll-margin-top: 80px; }
+  .intro { display: grid; gap: 20px; max-width: 760px; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 64px); margin-top: 56px; align-items: start; }
+  .channels { background: var(--paper-200); padding: 8px 32px; }
+  .channel { display: grid; gap: 10px; padding-block: 24px; }
+  .channel + .channel { border-top: 1px solid var(--line-paper); }
+  .channel dd { margin: 0; }
+  .channel a:hover { color: var(--amber-700); }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .directory__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 56px; align-items: start; }
+  .people { display: grid; gap: 40px; }
+  .people__row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .people__row + .people__row { padding-top: 40px; border-top: 1px solid var(--on-dark-line); }
+  .person { display: grid; gap: 18px; align-content: start; }
+  .kv { display: grid; gap: 6px; }
+  .person a:hover { color: var(--amber-500); }
+  .map { position: relative; display: block; border: 1px solid var(--on-dark-line); background: var(--dark-900); min-height: 320px; }
+  .map__frame { display: block; width: 100%; aspect-ratio: 715 / 470; border: 0; filter: grayscale(1) contrast(1.05); }
+  .map__label { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--surface-white); color: var(--ink-900); }
+  @media (max-width: 900px) {
+    .directory__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .people__row { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,275 @@
+---
+/**
+ * Request-for-quote form.
+ * - variant "full": single step (Home, Services, About, Contact)
+ * - variant "steps": two steps + summary (project pages), per Figma "RFQ form — two-step states"
+ *
+ * Submits to Netlify Forms (multipart, file upload supported). Both variants post the
+ * same field set to the same form name so Netlify registers one schema.
+ */
+import Icon from './Icon.astro';
+import type { SiteSettings } from '../lib/types';
+
+interface Props {
+  settings: SiteSettings;
+  variant?: 'full' | 'steps';
+  material?: string;
+  context?: string;
+}
+const { settings, variant = 'full', material = '', context = '' } = Astro.props;
+const uid = `rfq-${Math.random().toString(36).slice(2, 8)}`;
+const accept = '.pdf,.tif,.tiff,.jpg,.jpeg,.bmp,.gif,.step,.stp,.dxf,.dwg';
+const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
+---
+<div class:list={['rfq', `rfq--${variant}`]} data-rfq={variant}>
+  <form
+    name="rfq"
+    method="POST"
+    enctype="multipart/form-data"
+    data-netlify="true"
+    netlify-honeypot="company_url"
+    action="/thank-you"
+    class="rfq__form"
+    novalidate
+  >
+    <input type="hidden" name="form-name" value="rfq" />
+    <input type="hidden" name="page" value={context || Astro.url.pathname} />
+    <p class="visually-hidden"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off" /></label></p>
+
+    {variant === 'steps' && (
+      <div class="rfq__steps-head" aria-live="polite">
+        <p class="t-label"><span data-step-count>1 / 2</span> <span data-step-title>Your part</span></p>
+        <div class="rfq__progress"><span class="is-on"></span><span data-seg2></span></div>
+      </div>
+    )}
+
+    <!-- STEP 1 (or whole form when variant = full) -->
+    <fieldset class="rfq__step" data-step="1">
+      <legend class="visually-hidden">Your part</legend>
+      {variant === 'full' && (
+        <>
+          <div class="row">
+            <label class="field"><span class="t-label">Name *</span><input name="name" required autocomplete="name" placeholder="Your name" /></label>
+            <label class="field"><span class="t-label">Company</span><input name="company" autocomplete="organization" placeholder="Company name" /></label>
+          </div>
+          <div class="row">
+            <label class="field"><span class="t-label">Email *</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com" /></label>
+            <label class="field"><span class="t-label">Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="(000) 000-0000" /></label>
+          </div>
+        </>
+      )}
+      <div class="row">
+        <label class="field"><span class="t-label">Material *</span><input name="material" required value={material} placeholder="e.g. 17-4 stainless, Inconel" /></label>
+        <label class="field"><span class="t-label">Quantity</span><input name="quantity" placeholder="e.g. 1 prototype, 250 pcs" /></label>
+      </div>
+      <label class="field"><span class="t-label">Finish</span><input name="finish" placeholder="Surface finish expected from our processing of the part" /></label>
+      <label class="field">
+        <span class="t-label">Part / I.D. &amp; tolerance details *</span>
+        <textarea name="details" rows="3" required placeholder="Bore diameter, length, target tolerance and finish, and anything else we should know."></textarea>
+      </label>
+
+      <div class="field">
+        <span class="t-label" id={`${uid}-drop`}>Drawing / print</span>
+        <label class="drop" data-drop>
+          <input type="file" name="drawing" accept={accept} aria-labelledby={`${uid}-drop`} data-file />
+          <Icon name="upload" size={20} />
+          <span class="drop__title t-body-s-strong" data-file-name>Upload your drawing</span>
+          <span class="t-caption muted">Drag &amp; drop or click · PDF, TIFF, JPG, BMP, GIF, STEP, DXF or DWG · max 8 MB</span>
+        </label>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="nda" value="yes" />
+        <span class="t-body-s">Request an NDA before sending</span>
+      </label>
+
+      {variant === 'steps'
+        ? <button type="button" class="btn btn--primary btn--block" data-next>Continue</button>
+        : <button type="submit" class="btn btn--primary btn--block">Send my request</button>}
+    </fieldset>
+
+    {variant === 'steps' && (
+      <fieldset class="rfq__step" data-step="2" hidden>
+        <legend class="visually-hidden">Where to send the quote</legend>
+        <div class="summary">
+          <div>
+            <p class="t-label muted">Your part</p>
+            <p class="t-body-s summary__text" data-summary></p>
+            <p class="t-caption muted" data-summary-file></p>
+          </div>
+          <button type="button" class="summary__edit t-body-s-strong" data-back>Edit</button>
+        </div>
+        <div class="row">
+          <label class="field"><span class="t-label">Name *</span><input name="name" required autocomplete="name" placeholder="Your name" /></label>
+          <label class="field"><span class="t-label">Company</span><input name="company" autocomplete="organization" placeholder="Company name" /></label>
+        </div>
+        <div class="row">
+          <label class="field"><span class="t-label">Email *</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com" /></label>
+          <label class="field"><span class="t-label">Phone *</span><input name="phone" type="tel" required autocomplete="tel" placeholder="(000) 000-0000" /></label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Send my request</button>
+        <div class="rfq__foot t-body-s">
+          <button type="button" data-back>← Back</button>
+          <span class="muted">Quoted the same or next business day.</span>
+        </div>
+      </fieldset>
+    )}
+
+    <p class="rfq__error t-body-s" role="alert" data-error hidden></p>
+  </form>
+
+  <div class="rfq__sent" data-sent hidden tabindex="-1">
+    <div class="rfq__steps-head">
+      <p class="t-label"><span class="amber">✓</span> Request sent</p>
+      <div class="rfq__progress"><span class="is-on"></span><span class="is-on"></span></div>
+    </div>
+    <p class="t-h4">{settings.rfq.successHeading}</p>
+    <p class="muted">{settings.rfq.successText}</p>
+    <div class="direct">
+      <p class="t-label muted">Need it faster?</p>
+      <a href={tel} class="t-h5">{settings.phone}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .rfq { background: var(--surface-white); color: var(--ink-900); padding: clamp(24px, 3.5vw, 48px); border: 1px solid var(--line-light); }
+  .rfq__form, .rfq__step { display: grid; gap: 28px; }
+  .rfq__step { border: 0; padding: 0; min-width: 0; }
+  .rfq__step[hidden] { display: none; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  .field { display: grid; gap: 10px; }
+  .field .t-label { color: var(--ink-600); }
+  .field input, .field textarea {
+    width: 100%; border: 0; border-bottom: 1px solid var(--line-strong);
+    padding: 6px 0 12px; background: transparent; font-size: var(--fs-body-s);
+    border-radius: 0; resize: vertical; transition: border-color 0.2s;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-400); }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--amber-500); }
+  .field input[aria-invalid='true'], .field textarea[aria-invalid='true'] { border-color: #c2410c; }
+
+  .drop {
+    position: relative; display: grid; justify-items: center; gap: 6px; text-align: center;
+    padding: 28px 16px; border: 1px dashed var(--line-strong); background: var(--surface-light);
+    cursor: pointer; transition: border-color 0.2s, background-color 0.2s;
+  }
+  .drop:hover, .drop.is-over { border-color: var(--amber-500); background: var(--paper-100); }
+  .drop.has-file { border-style: solid; border-color: var(--amber-500); }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .drop :global(svg) { color: var(--amber-700); }
+
+  .check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--amber-500); }
+
+  .rfq__steps-head { display: grid; gap: 12px; }
+  .rfq__steps-head .t-label { display: flex; gap: 10px; color: var(--ink-600); }
+  .rfq__progress { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rfq__progress span { height: 3px; background: var(--line-light); transition: background-color 0.3s; }
+  .rfq__progress span.is-on { background: var(--amber-500); }
+
+  .summary { display: flex; justify-content: space-between; gap: 16px; padding: 16px; background: var(--surface-light); border: 1px solid var(--line-light); }
+  .summary__text { margin-block: 6px 4px; }
+  .summary__edit { color: var(--amber-700); align-self: start; }
+  .rfq__foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .rfq__foot button { font-weight: 500; }
+
+  .rfq__error { color: #c2410c; }
+  .rfq__sent { display: grid; gap: 20px; }
+  .rfq__sent[hidden] { display: none; }
+  .direct { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line-light); }
+</style>
+
+<script>
+  const MAX_BYTES = 8 * 1024 * 1024; // Netlify Forms per-file limit
+
+  document.querySelectorAll<HTMLElement>('[data-rfq]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const steps = root.dataset.rfq === 'steps';
+    const fileInput = form.querySelector<HTMLInputElement>('[data-file]')!;
+    const drop = form.querySelector<HTMLElement>('[data-drop]')!;
+    const fileName = form.querySelector<HTMLElement>('[data-file-name]')!;
+    const errorEl = form.querySelector<HTMLElement>('[data-error]')!;
+    const sent = root.querySelector<HTMLElement>('[data-sent]')!;
+
+    const showError = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = !msg; };
+
+    /* ---- file drop ---- */
+    const onFile = () => {
+      const f = fileInput.files?.[0];
+      if (f && f.size > MAX_BYTES) {
+        showError(`That file is ${(f.size / 1048576).toFixed(1)} MB. Files over 8 MB: please email them to us instead.`);
+        fileInput.value = '';
+      } else showError('');
+      const ok = fileInput.files?.[0];
+      drop.classList.toggle('has-file', Boolean(ok));
+      fileName.textContent = ok ? `${ok.name} · ${(ok.size / 1048576).toFixed(1)} MB` : 'Upload your drawing';
+    };
+    fileInput.addEventListener('change', onFile);
+    ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, () => drop.classList.add('is-over')));
+    ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+
+    /* ---- validation ---- */
+    const validate = (scope: HTMLElement) => {
+      let first: HTMLInputElement | HTMLTextAreaElement | null = null;
+      scope.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((el) => {
+        const bad = !el.checkValidity();
+        el.setAttribute('aria-invalid', String(bad));
+        if (bad && !first) first = el;
+      });
+      if (first) { (first as HTMLElement).focus(); showError('Please fill in the required fields.'); return false; }
+      showError('');
+      return true;
+    };
+
+    /* ---- two-step flow ---- */
+    if (steps) {
+      const s1 = form.querySelector<HTMLElement>('[data-step="1"]')!;
+      const s2 = form.querySelector<HTMLElement>('[data-step="2"]')!;
+      const count = form.querySelector<HTMLElement>('[data-step-count]')!;
+      const title = form.querySelector<HTMLElement>('[data-step-title]')!;
+      const seg2 = form.querySelector<HTMLElement>('[data-seg2]')!;
+      const go = (n: 1 | 2) => {
+        s1.hidden = n !== 1; s2.hidden = n !== 2;
+        count.textContent = `${n} / 2`;
+        title.textContent = n === 1 ? 'Your part' : 'Where to send the quote';
+        seg2.classList.toggle('is-on', n === 2);
+        (n === 1 ? s1 : s2).querySelector<HTMLElement>('input, textarea')?.focus();
+      };
+      form.querySelector('[data-next]')!.addEventListener('click', () => {
+        if (!validate(s1)) return;
+        const fd = new FormData(form);
+        const parts = [fd.get('material'), fd.get('quantity'), fd.get('finish'), fd.get('details')]
+          .map((v) => String(v ?? '').trim()).filter(Boolean);
+        const summary = parts.join(', ');
+        form.querySelector('[data-summary]')!.textContent = summary.length > 120 ? summary.slice(0, 117) + '…' : summary;
+        const f = fileInput.files?.[0];
+        form.querySelector('[data-summary-file]')!.textContent = f ? `${f.name} · ${(f.size / 1048576).toFixed(1)} MB` : 'No drawing attached';
+        go(2);
+      });
+      form.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => go(1)));
+    }
+
+    /* ---- submit (AJAX to Netlify; falls back to normal POST without JS) ---- */
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate(form)) return;
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]:not([hidden])');
+      const label = btn?.textContent;
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      try {
+        const res = await fetch('/', { method: 'POST', body: new FormData(form) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+      } catch {
+        showError('Oops! Something went wrong while submitting the form. Please try again or email us.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = label ?? 'Send my request'; }
+      }
+    });
+  });
+</script>

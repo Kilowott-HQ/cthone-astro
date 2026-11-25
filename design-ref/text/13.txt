@@ -1,0 +1,73 @@
+﻿[FRAME] 02 — OPEN ROLE (dark)
+  [ELLIPSE] Amber bloom
+  [FRAME] Head
+    [FRAME] Meta pair
+      - FULL-TIME · PLAINVILLE, CT
+    - Honing Machine Operator
+  [FRAME] Role summary — 4 columns
+    [FRAME] Col — EXPERIENCE
+      - EXPERIENCE
+      [FRAME] Spec — Machine shop
+        [FRAME] Frame 1984081263
+          - Machine shop
+          [FRAME] Value
+            - 2+ years
+      [RECTANGLE] rule
+      [FRAME] Spec — Equipment
+        - Equipment
+        [FRAME] Value
+          - Sunnen honing machines
+    [FRAME] Col — PAY
+      - PAY
+      [FRAME] Spec — Compensation
+        [FRAME] Frame 1984081264
+          - Compensation
+          [FRAME] Value
+            - According to skill level
+      [RECTANGLE] rule
+      [FRAME] Spec — Schedule
+        - Schedule
+        [FRAME] Value
+          - Full-time
+    [FRAME] Col — BENEFITS
+      - BENEFITS
+      [FRAME] Spec — Health
+        [FRAME] Frame 1984081265
+          - Health
+          [FRAME] Value
+            - Medical coverage
+      [RECTANGLE] rule
+      [FRAME] Spec — Retirement · time off
+        - Retirement · time off
+        [FRAME] Value
+          - 401(k) · Vacation
+    [FRAME] Col — EDUCATION
+      - EDUCATION
+      [FRAME] Spec — Minimum
+        [FRAME] Frame 1984081266
+          - Minimum
+          [FRAME] Value
+            - High school diploma
+  [FRAME] What you will do — hairline stack
+    - WHAT YOU WILL DO
+    [FRAME] Frame 1984081262
+      [FRAME] Row 1
+        - 01
+        - Read blueprints and interpret their specifications
+      [FRAME] Row 2
+        - 02
+        - Operate honing machinery to precise tolerances
+      [FRAME] Row 3
+        - 03
+        - Take quality measurements with precision instruments
+      [FRAME] Row 4
+        - 04
+        - Identify materials and handle procurement
+      [FRAME] Row 5
+        - 05
+        - Follow detailed instructions accurately
+  [FRAME] Card foot
+    [FRAME] Button · Email your résumé
+      - Email your résumé
+    - info@cthone.com
+  [FRAME] Frame

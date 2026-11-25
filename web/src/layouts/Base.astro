@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSettings } from '../lib/content';
+import { imageUrl } from '../lib/sanity';
+import type { ImageSource, Seo } from '../lib/types';
+
+interface Props {
+  seo: Seo;
+  headerTheme?: 'light' | 'dark';
+  /** Extra JSON-LD objects for this page */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { seo, headerTheme = 'light', schema = [], noindex = false } = Astro.props;
+const settings = await getSettings();
+
+const site = Astro.site ?? new URL('https://www.cthone.com');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogSrc: ImageSource = seo.ogImage ?? '/img/hero-honing-machine.png';
+const ogImage = new URL(imageUrl(ogSrc, 1200) ?? '/img/hero-honing-machine.png', site).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.origin}/#business`,
+  name: 'CT Hone, Inc.',
+  url: site.origin,
+  logo: new URL('/img/logo.svg', site).href,
+  image: ogImage,
+  telephone: `+1-${settings.phone.replace(/\./g, '-')}`,
+  email: settings.email,
+  foundingDate: '1971',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '9 Grace Avenue',
+    addressLocality: 'Plainville',
+    addressRegion: 'CT',
+    postalCode: '06062',
+    addressCountry: 'US',
+  },
+  openingHours: 'Mo-Fr 07:00-17:00',
+  sameAs: settings.socials.map((s) => s.href),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CT Hone" />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header settings={settings} theme={headerTheme} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer settings={settings} />
+
+    <script>
+      // Reveal-on-scroll for [data-reveal] (styles in global.css).
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          }),
+          { rootMargin: '0px 0px -10% 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute; left: 16px; top: -60px; z-index: 100;
+    padding: 10px 16px; background: var(--amber-500); color: var(--ink-900); font-weight: 500;
+  }
+  .skip-link:focus { top: 16px; }
+</style>

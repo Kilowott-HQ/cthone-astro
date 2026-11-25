@@ -1,0 +1,49 @@
+﻿[COMPONENT_SET] Component 2
+  [COMPONENT] Property 1=1
+    [FRAME] Figure
+      - Expertise 
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - you trust
+    [FRAME] Figure
+      - X-63
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - Microfinish
+    [FRAME] Figure
+      - Custom 
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - approach
+  [COMPONENT] Property 1=2
+    [FRAME] Figure
+      - .00005″
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - TOLERANCES UP TO
+    [FRAME] Figure
+      - Reliable
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - Proven. Precise.
+    [FRAME] Figure
+      - Custom 
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - approach
+  [COMPONENT] Property 1=3
+    [FRAME] Figure
+      - .00005″
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - TOLERANCES UP TO
+    [FRAME] Figure
+      - X-63
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - Microfinish
+    [FRAME] Figure
+      - Value
+      [FRAME] Frame 41
+        [FRAME] Caption
+          - without compromise.

@@ -1,0 +1,51 @@
+---
+/**
+ * Large amber figure that cycles through values (Figma "Component 1/2", 3 states).
+ * One item is `.is-active` at a time; without JS (or with reduced motion) the first stays visible.
+ */
+interface Props { figures: { value: string; label: string }[]; class?: string; interval?: number }
+const { figures, class: cls, interval = 3000 } = Astro.props;
+---
+<div class:list={['figrot', cls]} data-figrot data-interval={interval}>
+  {figures.map((f, i) => (
+    <div class:list={['figrot__item', { 'is-active': i === 0 }]} aria-hidden={i > 0 ? 'true' : undefined}>
+      <p class="figrot__value">{f.value}</p>
+      <p class="t-label figrot__label">{f.label}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .figrot { display: grid; text-align: center; }
+  .figrot__item {
+    grid-area: 1 / 1; display: grid; gap: 12px; align-content: center;
+    opacity: 0; transform: translateY(12px); visibility: hidden;
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), visibility 0s 0.6s;
+  }
+  .figrot__item.is-active { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  .figrot__value {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(3.5rem, 8.3vw, 7.5rem); line-height: 1; letter-spacing: -0.04em;
+    color: var(--amber-500); white-space: nowrap;
+  }
+  .figrot__label { color: var(--ink-600); }
+  :global(.section--dark) .figrot__label { color: var(--on-dark-tertiary); }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.querySelectorAll<HTMLElement>('[data-figrot]').forEach((root) => {
+      const items = [...root.querySelectorAll<HTMLElement>('.figrot__item')];
+      if (items.length < 2) return;
+      let i = 0;
+      setInterval(() => {
+        items[i].classList.remove('is-active');
+        items[i].setAttribute('aria-hidden', 'true');
+        i = (i + 1) % items.length;
+        items[i].classList.add('is-active');
+        items[i].removeAttribute('aria-hidden');
+      }, Number(root.dataset.interval) || 3000);
+    });
+  }
+</script>
