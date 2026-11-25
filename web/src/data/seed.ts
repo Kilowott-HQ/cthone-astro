@@ -499,7 +499,7 @@ export const pages = {
     capabilities: {
       heading: 'Eleven ways we hone',
       text: 'Precision I.D. honing performed in line, vertical and horizontal, including blind holes, and fixturing built for complex geometries.',
-      image: '/img/process.jpg',
+      image: '/img/services-capabilities.jpg',
     },
     materials: {
       heading: 'Materials we hone',
