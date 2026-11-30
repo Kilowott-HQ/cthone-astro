@@ -131,13 +131,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="quotes">
           {others.map((t) => (
             <figure class="quote" data-reveal>
-              <blockquote class="t-body-l">“{t.quote}”</blockquote>
+              <blockquote>“{t.quote}”</blockquote>
               <figcaption>
-                <Img src={t.photo} alt="" class="quote__photo" width={88} sizes="44px" />
-                <span>
-                  <span class="t-body-strong">{t.name}</span>
-                  <span class="t-body-s muted">{t.role} · {t.company}</span>
-                </span>
+                <span class="quote__role">{t.role}</span>
+                <span class="quote__company">{t.company}</span>
               </figcaption>
             </figure>
           ))}
@@ -266,11 +263,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .featured figcaption, .quote figcaption span { display: grid; gap: 6px; }
   .featured__stat { display: grid; align-content: center; gap: 12px; padding-left: 24px; border-left: 1px solid var(--on-dark-line); }
   .featured__stat-value { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 4.4vw, 4rem); line-height: 1; color: var(--amber-500); }
-  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 64px; }
-  .quote { margin: 0; display: grid; gap: 24px; align-content: start; }
-  .quote blockquote { color: var(--on-dark-secondary); font-size: var(--fs-body-l); }
-  .quote figcaption { display: flex; align-items: center; gap: 16px; }
-  :global(.quote__photo) { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px; align-items: stretch; }
+  .quote {
+    margin: 0; padding: 24px; display: grid; grid-template-rows: 1fr auto; gap: 24px;
+    background: var(--paper-200); color: var(--ink-900);
+    border: 1px solid var(--ink-900); border-top-width: 3px;
+  }
+  .quote blockquote { margin: 0; font-style: italic; font-size: var(--fs-body-l); line-height: 1.4; color: var(--ink-600); }
+  .quote figcaption { display: grid; gap: 6px; }
+  .quote__role { font-weight: 700; color: var(--ink-900); }
+  .quote__company { font-size: var(--fs-body-s, 0.875rem); color: var(--ink-900); }
   @media (max-width: 900px) {
     .featured { grid-template-columns: 100px 1fr; padding: 24px; }
     :global(.featured__photo) { width: 100px; }
