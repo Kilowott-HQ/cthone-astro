@@ -111,6 +111,11 @@ const isActive = (href: string) => {
   .site-header__toggle { display: none; width: 44px; height: 44px; place-items: center; }
 
   @media (max-width: 1024px) {
+    /* backdrop-filter makes the header the containing block for the fixed menu panel, collapsing it to
+       0 height (only the first link showed). Drop the blur at phone/tablet width; use a solid fill. */
+    .site-header--light, .site-header--dark { backdrop-filter: none; }
+    .site-header--light { background: var(--surface-light); }
+    .site-header--dark { background: var(--dark-900); }
     .site-header__toggle { display: grid; }
     .site-nav {
       position: fixed; inset: 80px 0 0 0;
