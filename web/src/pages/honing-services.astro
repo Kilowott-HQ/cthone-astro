@@ -239,7 +239,7 @@ const serviceSchema = {
   .materials__head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
   .count { text-align: right; display: grid; gap: 8px; }
   .count__value { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.5rem, 6vw, 5.25rem); line-height: 1; color: var(--amber-500); }
-  .mat-group { display: grid; gap: 14px; }
+  .mat-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .mat-group + .mat-group { margin-top: 40px; }
   .mat-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line-light); border-left: 1px solid var(--line-light); }
   .mat {
@@ -257,7 +257,14 @@ const serviceSchema = {
   .mat__name { color: var(--ink-500); }
   .mat__fullname { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h6); line-height: 1.1; }
   @media (max-width: 1100px) { .mat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-  @media (max-width: 700px) { .mat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mat { min-height: 104px; padding: 12px; } }
+  @media (max-width: 700px) {
+    .mat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mat { min-height: 104px; padding: 12px; min-width: 0; }
+    .mat__body { min-width: 0; }
+    .mat__symbol { font-size: 1.375rem; overflow-wrap: anywhere; }
+    .mat__name { overflow-wrap: anywhere; }
+    .mat__fullname { font-size: 1rem; overflow-wrap: anywhere; }
+  }
 
   /* SPECS */
   .dark-band { position: relative; }

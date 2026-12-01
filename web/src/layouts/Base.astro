@@ -14,8 +14,6 @@ interface Props {
   noindex?: boolean;
 }
 const { seo, headerTheme = 'light', schema = [], noindex = false } = Astro.props;
-// Staging/UAT: PUBLIC_NOINDEX=1 hides every page from search engines (unset at launch).
-const hideSite = import.meta.env.PUBLIC_NOINDEX === '1';
 // Google Tag Manager (the live Webflow site uses GTM-N66BJMPD). Leave unset on staging so test traffic stays out of analytics.
 const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
 const settings = await getSettings();
@@ -56,7 +54,7 @@ const org = {
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={canonical} />
-    {(noindex || hideSite) && <meta name="robots" content={hideSite ? 'noindex, nofollow' : 'noindex'} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />

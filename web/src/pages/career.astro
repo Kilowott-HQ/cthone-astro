@@ -35,28 +35,28 @@ const jobSchema = jobs.map((j) => ({
     <!-- Hero (Figma: centred title + intro on white) -->
     <section class="hero" data-reveal>
       <h1 class="hero__title">{page.heading}</h1>
-      <p class="hero__text">{page.intro}</p>
+      {page.intro && <p class="hero__text">{page.intro}</p>}
     </section>
 
     <!-- Split intro: beige statement card + photo -->
     <section class="split">
-      <div class="card statement" data-reveal>
-        <p class="statement__sub">{page.statement}</p>
-        <p class="statement__big">{page.statementSub}</p>
+      <div class:list={['card statement', { 'statement--solo': !page.statement }]} data-reveal>
+        {page.statement && <p class="statement__sub">{page.statement}</p>}
+        {page.statementSub && <p class="statement__big">{page.statementSub}</p>}
       </div>
       <Img src={introImg} alt="Honing tools at CT Hone" class="split__img" width={1376} sizes="(max-width: 900px) 100vw, 50vw" />
     </section>
 
     <!-- Headline with inline amber chips + 5-photo collage -->
     <section class="headline" aria-label="Why work here">
-      <p class="headline__text" data-reveal>
+      {page.headline && <p class="headline__text" data-reveal>
         {headline.map((line, li) => (
           <>
             {li > 0 && <br class="lg-br" />}
             {line.map((part) => (part.chip ? <span class="chip">{part.text}</span> : part.text))}
           </>
         ))}
-      </p>
+      </p>}
       <div class="collage" data-reveal>
         {collage.map((src, i) => (
           <Img src={src} alt="" class={`collage__img collage__img--${i + 1}`} width={i === 2 ? 800 : 600} sizes="30vw" />
@@ -67,7 +67,7 @@ const jobSchema = jobs.map((j) => ({
     <!-- Open positions -->
     <section class="card openings" id="openings" aria-labelledby="open-heading">
       <div class="openings__head">
-        <p class="openings__lead">{page.openingsLead}</p>
+        {page.openingsLead ? <p class="openings__lead">{page.openingsLead}</p> : <span class="openings__lead" aria-hidden="true"></span>}
         <h2 id="open-heading" class="openings__title">Open positions</h2>
       </div>
 
@@ -138,16 +138,18 @@ const jobSchema = jobs.map((j) => ({
     </section>
 
     <!-- Info for candidates -->
-    <section class="apply" aria-labelledby="apply-heading">
-      <div class="apply__lead">
-        <h2 id="apply-heading" class="apply__title">Before you apply</h2>
-        <p>{page.beforeYouApply}</p>
-      </div>
+    <section class:list={['apply', { 'apply--solo': !page.beforeYouApply }]} aria-label="Contact">
+      {page.beforeYouApply && (
+        <div class="apply__lead">
+          <h2 id="apply-heading" class="apply__title">Before you apply</h2>
+          <p>{page.beforeYouApply}</p>
+        </div>
+      )}
       <Img src={applyImg} alt="" class="apply__img" width={880} sizes="(max-width: 900px) 100vw, 440px" />
       <div class="apply__reach">
         <div class="apply__reach-head">
           <p class="reach__title">Reach us</p>
-          <p>{page.reachUs}</p>
+          {page.reachUs && <p>{page.reachUs}</p>}
         </div>
         <a class="reach" href={`mailto:${settings.email}`}><span class="reach__arrow" aria-hidden="true">↗</span><span class="reach__label">Email</span><span class="reach__value">{settings.email}</span></a>
         <a class="reach" href={tel}><span class="reach__arrow" aria-hidden="true">↗</span><span class="reach__label">Phone</span><span class="reach__value">{settings.phone}</span></a>
@@ -171,6 +173,7 @@ const jobSchema = jobs.map((j) => ({
 
   .split { display: grid; grid-template-columns: 704fr 688fr; gap: 16px; }
   .statement { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: clamp(360px, 43vw, 620px); padding: 40px 40px 48px; background: #e8e6e1; }
+  .statement--solo { justify-content: flex-end; }
   .statement__sub { max-width: 420px; color: #374151; font-size: 1rem; line-height: 1.3; }
   .statement__big { max-width: 560px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1; letter-spacing: -0.01em; color: #111; }
   :global(.split__img) { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
@@ -231,7 +234,8 @@ const jobSchema = jobs.map((j) => ({
   .reach__label { color: #4b5563; }
   .reach__value { font-weight: 500; color: #111; }
   .reach:hover .reach__value { color: var(--amber-700); }
-  @media (max-width: 900px) { .apply { grid-template-columns: 1fr; padding-inline: 0; } }
+  .apply--solo { grid-template-columns: minmax(0, 440fr) minmax(0, 388fr); justify-content: center; }
+  @media (max-width: 900px) { .apply, .apply--solo { grid-template-columns: 1fr; padding-inline: 0; } .openings__lead:empty { display: none; } }
 
   /* Job dialog */
   .job { width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; background: transparent; color: var(--on-dark-primary); }

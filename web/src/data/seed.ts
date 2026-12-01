@@ -48,7 +48,7 @@ export const siteSettings: SiteSettings = {
     ],
     successHeading: 'We have your part.',
     successText:
-      'Expect a quote the same or next business day.',
+      'Same or next-day response.',
   },
   documents: [
     { title: 'Certificate of Registration AS9003', meta: '04 OCT 2026 → 03 OCT 2029', file: '/docs/as9003-certificate.pdf' },
@@ -435,7 +435,7 @@ export const pages = {
     relatedText: 'At CT Hone, Inc., we specialize in providing precision I.D. honing services to customers in a variety of industries. Our state-of-the-art facility and equipment, as well as our skilled staff, gives us the ability to meet the most challenging honing requirements. Here are just a few examples of I.D. honing projects that we have completed for our customers.',
     rfqHeading: 'Have a part like this?',
     // {material} is replaced with the project's material (e.g. "aluminum"), or "part" if none.
-    rfqText: 'Send the print for your {material} part and we will quote it, same or next day. One-off prototypes through mid-volume production, with no minimum.',
+    rfqText: 'Send the print for your {material} part and we will respond same or next day. One-off prototypes through mid-volume production, with no minimum.',
   },
 
   home: {
@@ -461,7 +461,7 @@ export const pages = {
       pillars: [
         { title: 'Can we do your part?', facts: ['Bore .060″ to 18″, to 12 ft long', 'Tolerance to .00005″', 'Steel, stainless, aluminum, titanium, exotics', 'One piece to full production'], link: { label: 'See full specs', href: '/honing-services#specs' } },
         { title: 'Can you trust us?', facts: ['AS9003:2012 registered', '50+ years, family owned and operated', 'Approved to GE S1000, Goodrich RPS20.17, UTC ASQR-01'], link: { label: 'About CT Hone', href: '/about' } },
-        { title: 'How we work with you', facts: ['Same or next-day quotes', 'Fast turnaround, 24 hr rush', 'No minimum, prototype or volume'], link: { label: 'See our process', href: '#process' } },
+        { title: 'How we work with you', facts: ['Same or next-day response', 'Rush Services Available, 24 Hour Service', 'No minimum, prototype or volume'], link: { label: 'See our process', href: '#process' } },
       ],
     },
     work: { heading: 'Capable for all your needs', image: '/img/services-hero.jpg' },
@@ -479,7 +479,7 @@ export const pages = {
     proof: {
       heading: 'What our customers say',
       text: 'Trusted by OEMs and machine shops across aerospace, defense, and energy for tight-tolerance I.D. honing.',
-      stat: { label: 'Rush service - Delivered in', value: '24hr' },
+      stat: { label: 'Rush Services Available', value: '24 Hour Service' },
     },
     process: { heading: 'Print to parts, four steps', text: 'From drawing to finished part.', image: '/img/process.jpg', cta: 'Start with step one' },
     envelope: { ...envelope, link: { label: 'View full spec sheet', href: '/honing-services#specs' } },
@@ -550,7 +550,7 @@ export const pages = {
     },
     rfq: {
       heading: 'Have a part like this?',
-      text: 'Send the print for your part and we will quote it, same or next day. One-off prototypes through mid-volume production, with no minimum.',
+      text: 'Send the print for your part and we will respond same or next day. One-off prototypes through mid-volume production, with no minimum.',
     },
   },
 
@@ -593,7 +593,7 @@ export const pages = {
   contact: {
     seo: {
       title: 'Contact CT Hone | Plainville, CT',
-      description: 'Speak directly with the team behind CT Hone. Quotes the same or next business day.',
+      description: 'Speak directly with the team behind CT Hone. Same or next-day response.',
     },
     eyebrow: 'Contact',
     heading: 'Speak directly with the team behind CT Hone',
@@ -605,17 +605,18 @@ export const pages = {
   careers: {
     seo: {
       title: 'Careers at CT Hone | Honing Jobs in Plainville, CT',
-      description: 'Steady, skilled work for machinists ready to build a career in precision honing.',
+      description: 'Family owned and operated since inception in 1971, CT Hone, Inc. has been in business for over 50 years. See current positions.',
     },
     heading: 'Careers at CT Hone',
-    intro: 'CT Hone is a family-owned honing shop in Plainville, Connecticut. We have held tight tolerances on aerospace bores since 1971, and we train the people who hold them.',
-    statement: 'Over 50 years of tight-tolerance I.D. honing, done by people who know the machines. One building, one craft, and a team that stays.',
-    statementSub: 'We value our employees not only for their experience, knowledge and skills, but also for their enthusiasm.',
-    openingsLead: 'Join a family-owned shop and work alongside people who know the machines.',
-    beforeYouApply: 'No forms or portals. Email your résumé or give us a call, and tell us about the machines you have run.',
-    reachUs: 'We read every résumé. Call during shop hours to talk to someone on the floor.',
+    // Careers copy is limited to wording verified on the live Webflow site; blank = not shown.
+    intro: 'Family owned and operated since inception in 1971, CT Hone, Inc. has been in business for over 50 years.',
+    statement: '',
+    statementSub: 'We recognize that our team is our greatest asset, and we are committed to attracting, developing and retaining top talent in the honing services, while creating a supportive workplace culture.',
+    openingsLead: '',
+    beforeYouApply: '',
+    reachUs: '',
     // [text] = amber chip, / = line break on desktop.
-    headline: 'CT Hone [1971] offers steady, skilled work / for machinists ready to build / a career [± .00005″] in precision honing.',
+    headline: '',
     // Figma order: split-intro photo, collage 1-5 (3 = tall centre), before-you-apply photo.
     images: ['/img/careers/intro.jpg', '/img/careers/collage-1.jpg', '/img/careers/collage-2.jpg', '/img/services-capabilities.jpg', '/img/careers/collage-4.jpg', '/img/careers/collage-5.jpg', '/img/careers/apply.jpg'],
   },

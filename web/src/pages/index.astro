@@ -301,5 +301,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .envelope__wrap { position: relative; margin-top: 56px; }
   :global(.envelope__spin) { position: absolute !important; right: -10px; top: -170px; width: 200px !important; z-index: 1; rotate: 13.2deg; }
   .envelope__cta { display: flex; justify-content: center; margin-top: 24px; }
+  @media (max-width: 1100px) { :global(.envelope__spin) { right: 24px; } }
   @media (max-width: 700px) { :global(.envelope__spin) { width: 110px !important; top: -110px; } }
 </style>
