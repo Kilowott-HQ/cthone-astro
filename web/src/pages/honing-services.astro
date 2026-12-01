@@ -164,6 +164,31 @@ const serviceSchema = {
     </div>
   </section>
 
+  <!-- INTENDED APPLICATIONS + SECONDARY SERVICES -->
+  {(page.applications?.items?.length || page.secondary?.items?.length) && (
+    <section class="section apps" id="applications" aria-labelledby="apps-heading">
+      <div class="container">
+        {page.applications?.items?.length > 0 && (
+          <div data-reveal>
+            <h2 id="apps-heading" class="t-h2">{page.applications.heading}</h2>
+            <ul class="apps__grid">
+              {page.applications.items.map((a) => <li class="apps__item t-body-s-strong">{a}</li>)}
+            </ul>
+          </div>
+        )}
+        {page.secondary?.items?.length > 0 && (
+          <div class="secondary" data-reveal>
+            <h2 class="t-h3">{page.secondary.heading}</h2>
+            <ul class="secondary__list">
+              {page.secondary.items.map((s) => <li class="t-h4">{s}</li>)}
+            </ul>
+            {page.secondary.note && <p class="t-body-l muted">{page.secondary.note}</p>}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
   <!-- APPROVALS -->
   <section class="section approvals" aria-labelledby="ap-heading">
     <div class="container">
@@ -270,6 +295,15 @@ const serviceSchema = {
     .industries__grid { grid-template-columns: 1fr; }
     .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+
+  /* INTENDED APPLICATIONS + SECONDARY SERVICES */
+  .apps { padding-top: 0; }
+  .apps__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 40px; border-top: 1px solid var(--line-light); border-left: 1px solid var(--line-light); }
+  .apps__item { padding: 20px 18px; background: var(--paper-100); border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); color: #111; }
+  .secondary { display: grid; gap: 16px; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line-strong); }
+  .secondary__list { display: flex; flex-wrap: wrap; gap: 8px 40px; }
+  @media (max-width: 1100px) { .apps__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .apps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* APPROVALS */
   .approvals { padding-top: 0; }

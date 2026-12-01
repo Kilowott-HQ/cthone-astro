@@ -69,6 +69,8 @@ export const pageHoningServices = defineType({
     obj('specs', 'What we can hold', [heading, arr('columns', 'Columns', 'specColumn')]),
     obj('equipment', 'Equipment', [heading, text]),
     obj('industries', 'Industries', [heading, text, img('image', 'Photo')]),
+    obj('applications', 'Intended applications', [heading, strList('items', 'Applications')]),
+    obj('secondary', 'Secondary services', [heading, strList('items', 'Services'), txt('note', 'Note', 2)]),
     obj('approvals', 'Approvals', [heading, text]),
     obj('rfq', 'Quote section', [heading, text]),
   ],
@@ -80,7 +82,7 @@ export const pageAbout = defineType({
   fields: [
     seoF, hero(false),
     obj('quote', 'Leadership quote', [txt('text', 'Quote'), str('name'), str('role'), img('photo', 'Portrait')]),
-    obj('story', 'Story', [heading, strList('paragraphs', 'Paragraphs'), arr('figures', 'Rotating figures', 'figure')]),
+    obj('story', 'Story', [heading, strList('paragraphs', 'Paragraphs'), str('valuesHeading', 'Core values heading'), strList('values', 'Core values'), arr('figures', 'Rotating figures', 'figure')]),
     obj('registration', 'Registration', [heading]),
   ],
   preview: { prepare: () => ({ title: 'About page' }) },

@@ -44,6 +44,12 @@ const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
       <div class="story__copy" data-reveal>
         <h2 id="story-heading" class="t-h2">{page.story.heading}</h2>
         {page.story.paragraphs.map((p) => <p class="t-body-l muted">{p}</p>)}
+        {page.story.values?.length > 0 && (
+          <div class="values">
+            <p class="t-label muted">{page.story.valuesHeading}</p>
+            <ul>{page.story.values.map((v) => <li class="t-body-l">{v}</li>)}</ul>
+          </div>
+        )}
       </div>
       <FigureRotator figures={page.story.figures} />
     </div>
@@ -109,6 +115,8 @@ const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
   .story__grid { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: clamp(40px, 7vw, 100px); align-items: center; }
   .story__copy { display: grid; gap: 16px; }
   .story__copy h2 { margin-bottom: 8px; }
+  .values { display: grid; gap: 8px; margin-top: 16px; }
+  .values ul { display: grid; gap: 4px; color: #111; }
   @media (max-width: 900px) { .story__grid { grid-template-columns: 1fr; } }
 
   /* REGISTRATION (Figma 05 — faded tool drawing + document cards) */

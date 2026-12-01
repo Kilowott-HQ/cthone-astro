@@ -531,6 +531,20 @@ export const pages = {
       text: 'Twelve industries, from aerospace and military to medical, marine and oil & gas.',
       image: '/img/services-industries.jpg',
     },
+    // Text from the live Webflow Honing Services page ("Intended Applications", "Secondary Services").
+    applications: {
+      heading: 'Intended applications',
+      items: [
+        'Aircraft Components', 'Boilers', 'Bushings', 'Construction Equipment', 'Engine Components',
+        'Gears', 'Helicopter Components', 'Hydraulic Components', 'Medical', 'Machine Components',
+        'Motorcycle', 'Rod Ends', 'Spindles', 'Turbine Components', 'Valves',
+      ],
+    },
+    secondary: {
+      heading: 'Secondary services',
+      items: ['Grinding', 'Inspection'],
+      note: 'All inspection is carried out in our climate controlled facility.',
+    },
     approvals: {
       heading: 'Registered & approved',
       text: 'One registration, three customer approvals, and the secondary operations that keep a job in one shop.',
@@ -563,7 +577,11 @@ export const pages = {
         'CT Hone, Inc. was established in 1971 and has operated for more than fifty years. We provide I.D. honing services for aerospace, automotive, commercial, defense, manufacturing, marine, medical and oil & gas applications, from a climate-controlled facility.',
         'The business is in a growth phase, investing in people and equipment. Our team is our greatest asset, and we are committed to attracting and retaining talent while creating a supportive workplace culture.',
         'We are upgrading our equipment and technology to increase efficiency and meet rising demand.',
+        // From the live Webflow About page.
+        'We are located at 9 Grace Avenue in Plainville, CT and can provide I.D. honing services to companies in the United States, Canada and Mexico.',
       ],
+      valuesHeading: 'Our core values',
+      values: ['Expertise you trust.', 'Reliable. Proven. Precise.', 'Value without compromise.'],
       figures: [
         { value: 'Expertise', label: 'you trust' },
         { value: 'X-63', label: 'Microfinish' },
