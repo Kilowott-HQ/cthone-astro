@@ -36,7 +36,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </div>
 
 <style>
-  .carousel { position: relative; aspect-ratio: 1260 / 500; min-height: 420px; overflow: hidden; border-radius: 2px; background: var(--dark-900); display: grid; align-content: end; }
+  .carousel { position: relative; aspect-ratio: 1260 / 500; min-height: 420px; overflow: hidden; border-radius: 2px; background: var(--dark-900); display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; align-content: end; }
   :global(.carousel__bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s var(--ease); }
   .carousel__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(12 14 17 / 0.65)); }
 

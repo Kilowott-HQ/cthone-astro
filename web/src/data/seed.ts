@@ -48,7 +48,7 @@ export const siteSettings: SiteSettings = {
     ],
     successHeading: 'We have your part.',
     successText:
-      'Expect a quote the same or next business day. A copy of your request is on its way to your inbox.',
+      'Expect a quote the same or next business day.',
   },
   documents: [
     { title: 'Certificate of Registration AS9003', meta: '04 OCT 2026 → 03 OCT 2029', file: '/docs/as9003-certificate.pdf' },
@@ -425,7 +425,7 @@ const envelope = {
     { heading: 'Dimensions', items: [{ label: 'Bore diameter (I.D.)', value: '.060″ – 18″' }, { label: 'Part length', value: 'Up to 12 ft' }] },
     { heading: 'Precision', items: [{ label: 'Tolerance', value: '± .00005″', note: 'fifty millionths' }, { label: 'Surface finish', value: '4 µin Ra', note: 'material dependent' }] },
     { heading: 'Scope', items: [{ label: 'Materials', value: 'Steel, Al, Ti' }, { label: 'Volume', value: '1 pc → production' }] },
-    { heading: 'Turnaround', items: [{ label: 'Standard lead', value: '5–7 business days', accent: true }, { label: 'Rush service', value: '24 hr available' }] },
+    { heading: 'Turnaround', items: [{ label: 'Rush service', value: '24 hr available' }] },
   ],
 };
 
@@ -450,7 +450,6 @@ export const pages = {
       primary: { label: 'Request a quote', href: '#quote' },
       secondary: { label: 'See our work', href: '#work' },
       stats: [
-        { value: '5–7 days', label: 'Business-day lead', accent: true },
         { value: '24 hr', label: 'Rush service' },
         { value: '1 unit', label: 'Minimum order' },
         { value: '.060″–18″', label: 'I.D. range, to 12′ long' },
@@ -465,7 +464,7 @@ export const pages = {
         { title: 'How we work with you', facts: ['Same or next-day quotes', 'Fast turnaround, 24 hr rush', 'No minimum, prototype or volume'], link: { label: 'See our process', href: '#process' } },
       ],
     },
-    work: { heading: 'Capable for all your needs', image: '/img/capabilities-gear.jpg' },
+    work: { heading: 'Capable for all your needs', image: '/img/services-hero.jpg' },
     industries: {
       heading: 'Industries served',
       text: 'CT Hone, Inc. provides precision I.D. honing services for a wide variety of industries. We are a family owned and operated company, with more than 50 years of experience in I.D. precision honing.',
@@ -519,7 +518,7 @@ export const pages = {
         { heading: 'Dimensions', items: [{ label: 'Diameter (I.D.)', value: '.060″–18″' }, { label: 'Maximum length', value: 'Up to 12 ft' }] },
         { heading: 'Precision', items: [{ label: 'Tolerance', value: '± .00005″', note: 'fifty millionths' }, { label: 'Surface finish', value: '4 µin Ra', note: 'material dependent' }] },
         { heading: 'Scope', items: [{ label: 'Volume', value: '1 unit → mid volume' }, { label: 'Materials', value: '28 types' }] },
-        { heading: 'Turnaround', items: [{ label: 'Standard lead', value: '5–7 business days', accent: true }, { label: 'Rush service', value: '24 hr available' }] },
+        { heading: 'Turnaround', items: [{ label: 'Rush service', value: '24 hr available' }] },
       ],
     },
     equipment: {
@@ -529,7 +528,7 @@ export const pages = {
     industries: {
       heading: 'Where these parts go',
       text: 'Twelve industries, from aerospace and military to medical, marine and oil & gas.',
-      image: '/img/services-industries.jpg',
+      image: '/img/projects/titanium-link-assembly.jpg',
     },
     // Text from the live Webflow Honing Services page ("Intended Applications", "Secondary Services").
     applications: {
@@ -618,7 +617,7 @@ export const pages = {
     // [text] = amber chip, / = line break on desktop.
     headline: 'CT Hone [1971] offers steady, skilled work / for machinists ready to build / a career [± .00005″] in precision honing.',
     // Figma order: split-intro photo, collage 1-5 (3 = tall centre), before-you-apply photo.
-    images: ['/img/careers/intro.jpg', '/img/careers/collage-1.jpg', '/img/careers/collage-2.jpg', '/img/careers/collage-3.jpg', '/img/careers/collage-4.jpg', '/img/careers/collage-5.jpg', '/img/careers/apply.jpg'],
+    images: ['/img/careers/intro.jpg', '/img/careers/collage-1.jpg', '/img/careers/collage-2.jpg', '/img/services-capabilities.jpg', '/img/careers/collage-4.jpg', '/img/careers/collage-5.jpg', '/img/careers/apply.jpg'],
   },
 };
 

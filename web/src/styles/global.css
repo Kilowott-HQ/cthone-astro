@@ -86,6 +86,7 @@ body {
   background: var(--surface-light);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip; /* decorative bloom/spin art must never cause sideways scroll on phones */
 }
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }

@@ -8,8 +8,8 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'https://www.cthone.com',
   // Keep Webflow-style URLs (/about, /services/x) — no trailing slash.
   trailingSlash: 'never',
-  // Ads may link here; the quote form lives on Contact.
-  redirects: { '/request-a-quote': '/contact#quote' },
+  // Ads may link to /request-a-quote; the quote form is on the homepage. /search has no page.
+  redirects: { '/request-a-quote': '/#quote', '/search': '/' },
   // Pages are prerendered; only /api/quote and /api/upload run as Vercel functions.
   output: 'static',
   adapter: vercel(),
