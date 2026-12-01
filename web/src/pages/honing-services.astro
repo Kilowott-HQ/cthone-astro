@@ -134,7 +134,7 @@ const serviceSchema = {
             <li class="gage">
               <Icon name={g.icon} size={56} class="gage__icon" />
               <span class="t-body-l">{g.name}</span>
-              <span class:list={['t-caption', g.range.includes('not') ? 'muted' : 'amber']}>{g.range}</span>
+              {g.range && <span class="t-caption amber">{g.range}</span>}
             </li>
           ))}
         </ul>

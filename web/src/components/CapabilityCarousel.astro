@@ -53,7 +53,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .carousel__track {
     position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: 16px; align-items: start;
     padding: 0 40px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 40px;
-    scrollbar-width: none;
+    scrollbar-width: none; overscroll-behavior-x: contain;
   }
   .carousel__track::-webkit-scrollbar { display: none; }
 

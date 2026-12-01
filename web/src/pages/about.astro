@@ -66,7 +66,7 @@ const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
             <li class="doc">
               <span class="doc__body">
                 <span class="doc__title">{d.title}</span>
-                <span class="t-caption muted">{d.meta}</span>
+                {d.meta && <span class="t-caption muted">{d.meta}</span>}
               </span>
               {d.file && <a class="btn btn--outline" href={d.file} target="_blank" rel="noopener">Preview</a>}
             </li>

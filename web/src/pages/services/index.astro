@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import RfqSection from '../../components/RfqSection.astro';
+import { getPage, getProjects, getSettings } from '../../lib/content';
+
+// "See all" target for the homepage work list: every project, same card style as the project pages.
+const [settings, projects, shared] = await Promise.all([getSettings(), getProjects(), getPage('project')]);
+
+const seo = { title: `${shared.relatedHeading} | CT Hone`, description: shared.relatedText };
+---
+<Base seo={seo}>
+  <section class="section all" aria-labelledby="all-heading">
+    <div class="container">
+      <div class="all__head" data-reveal>
+        <h1 id="all-heading" class="t-h1">{shared.relatedHeading}</h1>
+        <p class="t-body-l muted">{shared.relatedText}</p>
+      </div>
+      <ul class="cards" data-reveal>
+        {projects.map((p) => (
+          <li class="card">
+            <a href={`/services/${p.slug}`} class="card__link">
+              <Img src={p.image} alt={p.shortTitle} class="card__img" width={690} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+              <span class="card__body">
+                <span class="t-label card__sector">{p.sector}</span>
+                <span class="card__title">{p.title}</span>
+                <span class="card__desc">{p.lead}</span>
+                <span class="link-arrow card__more">See more <span aria-hidden="true"><Icon name="arrow" size={14} /></span></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <RfqSection
+    settings={settings}
+    heading={shared.rfqHeading}
+    text={shared.rfqText.replace('{material}', 'part').replace('part part', 'part')}
+    assurances={[]}
+  />
+</Base>
+
+<style>
+  .all { padding-top: clamp(32px, 5.5vw, 80px); }
+  .all__head { display: grid; gap: 20px; max-width: 760px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: clamp(40px, 5vw, 64px); }
+  .card__link { display: grid; height: 100%; align-content: start; color: #111; }
+  :global(.card__img) { width: 100%; aspect-ratio: 345 / 260; object-fit: cover; }
+  .card__body { display: grid; align-content: start; padding-top: 24px; }
+  .card__sector { color: #4b5563; opacity: 0.7; }
+  .card__title { margin-top: 8px; font-size: 1.125rem; line-height: 1.4; transition: color 0.2s; }
+  .card__desc { margin-top: 8px; color: #6b6d70; font-size: 0.875rem; line-height: 1.4; }
+  .card__more { margin-top: 20px; font-size: 1rem; color: #111; }
+  .card__link:hover .card__title, .card__link:hover .card__more { color: var(--amber-700); }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+</style>

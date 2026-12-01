@@ -62,7 +62,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="section work" id="work" aria-labelledby="work-heading">
       <div class="container">
-        <h2 id="work-heading" class="t-h2" data-reveal>{page.work.heading}</h2>
+        <div class="work__head" data-reveal>
+          <h2 id="work-heading" class="t-h2">{page.work.heading}</h2>
+          <a class="link-arrow" href="/services">See all <span aria-hidden="true"><Icon name="arrow" size={14} /></span></a>
+        </div>
         <div class="work__grid">
           <ol class="parts">
             {projects.map((p, i) => (
@@ -234,6 +237,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .part__arrow { display: flex; position: absolute; right: 0; top: 50%; translate: 0 -50%; color: rgb(242 244 246 / 0.5); transition: transform 0.3s var(--ease), color 0.25s; }
   .part:hover .part__name, .part:hover .part__arrow { color: var(--amber-500); }
   .part:hover .part__arrow { transform: translateX(4px); }
+  .work__head { display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap; }
   :global(.work__img) { width: 100%; aspect-ratio: 1 / 0.97; object-fit: cover; }
   @media (max-width: 900px) {
     .work__grid { grid-template-columns: 1fr; }

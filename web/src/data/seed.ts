@@ -52,7 +52,7 @@ export const siteSettings: SiteSettings = {
   },
   documents: [
     { title: 'Certificate of Registration AS9003', meta: '04 OCT 2026 → 03 OCT 2029', file: '/docs/as9003-certificate.pdf' },
-    { title: 'Business Credit Application', meta: 'Available on request', file: '/docs/credit-application.pdf' },
+    { title: 'Business Credit Application', meta: '', file: '/docs/credit-application.pdf' },
   ],
 };
 
@@ -336,7 +336,7 @@ export const machines: Machine[] = [
 export const gages: Gage[] = [
   { _id: 'g1', name: 'Bendix Profilometer', range: '.140″ and up', icon: 'profilometer' },
   { _id: 'g2', name: 'Diatest Gage', range: '.125″ – .875″', icon: 'diatest' },
-  { _id: 'g3', name: 'Federal Air Gage', range: 'Range not listed', icon: 'air' },
+  { _id: 'g3', name: 'Federal Air Gage', range: '', icon: 'air' },
   { _id: 'g4', name: 'Sunnen Dial Bore Gages', range: '.495″ – 18″', icon: 'dial' },
   { _id: 'g5', name: 'Sunnen PG Gages', range: '.090″ – 3.750″', icon: 'pg' },
 ];
@@ -471,8 +471,8 @@ export const pages = {
       link: { label: 'Learn more', href: '/honing-services#industries' },
       figures: [
         { value: '.00005″', label: 'Tolerances up to' },
-        { value: 'X-63', label: 'Microfinish' },
-        { value: 'Custom', label: 'approach' },
+        { value: 'X-63', label: 'X-63 Microfinish' },
+        { value: 'Custom', label: 'Custom approach' },
       ],
       images: ['/img/industries-1.jpg', '/img/industries-2.jpg'],
     },
@@ -523,7 +523,7 @@ export const pages = {
     },
     equipment: {
       heading: 'Thirteen machines, five gages',
-      text: 'Ten horizontal and three vertical honing machines, one of them built in house for long parts. Inspection is carried out in a climate-controlled facility.',
+      text: 'Ten horizontal and three vertical honing machines, one of them custom-made for long parts. Inspection is carried out in a climate-controlled facility.',
     },
     industries: {
       heading: 'Where these parts go',
@@ -582,7 +582,7 @@ export const pages = {
       valuesHeading: 'Our core values',
       values: ['Expertise you trust.', 'Reliable. Proven. Precise.', 'Value without compromise.'],
       figures: [
-        { value: 'Expertise', label: 'you trust' },
+        { value: 'Expertise', label: 'Expertise you trust' },
         { value: 'X-63', label: 'Microfinish' },
         { value: 'Custom', label: 'approach' },
       ],
