@@ -52,7 +52,7 @@ export const siteSettings: SiteSettings = {
   },
   documents: [
     { title: 'Certificate of Registration AS9003', meta: '04 OCT 2026 → 03 OCT 2029', file: '/docs/as9003-certificate.pdf' },
-    { title: 'Business Credit Application', meta: '', file: '/docs/credit-application.pdf' },
+    { title: 'Business Credit Application', meta: 'PDF', file: '/docs/credit-application.pdf' },
   ],
 };
 
@@ -444,7 +444,7 @@ export const pages = {
       description: 'Custom tight tolerance I.D. honing from single pieces to production runs. AS9003:2012 registered, family owned since 1971.',
     },
     hero: {
-      heading: 'Tight tolerance honing, one part or ten thousand.',
+      heading: 'Tight tolerance honing, from single pieces to production runs.',
       text: 'CT Hone Inc. provides custom tight tolerance honing services from single piece applications to production runs',
       image: '/img/hero-honing-machine.png',
       primary: { label: 'Request a quote', href: '#quote' },
