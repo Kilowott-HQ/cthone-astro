@@ -8,6 +8,7 @@ import { getPage, getProjects, getSettings } from '../../lib/content';
 // "See all" target for the homepage work list: every project, same card style as the project pages.
 const [settings, projects, shared] = await Promise.all([getSettings(), getProjects(), getPage('project')]);
 
+const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 const seo = { title: `${shared.relatedHeading} | CT Hone`, description: shared.relatedText };
 ---
 <Base seo={seo}>
@@ -16,6 +17,10 @@ const seo = { title: `${shared.relatedHeading} | CT Hone`, description: shared.r
       <div class="all__head" data-reveal>
         <h1 id="all-heading" class="t-h1">{shared.relatedHeading}</h1>
         <p class="t-body-l muted">{shared.relatedText}</p>
+      </div>
+      <div class="all__actions" data-reveal>
+        <a class="btn btn--primary" href="#quote">Request a quote</a>
+        <a class="btn btn--outline" href={tel} aria-label={`Call ${settings.phone}`}><Icon name="phone" size={18} /> {settings.phone}</a>
       </div>
       <ul class="cards" data-reveal>
         {projects.map((p) => (
@@ -46,6 +51,7 @@ const seo = { title: `${shared.relatedHeading} | CT Hone`, description: shared.r
 <style>
   .all { padding-top: clamp(32px, 5.5vw, 80px); }
   .all__head { display: grid; gap: 20px; max-width: 760px; }
+  .all__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: clamp(40px, 5vw, 64px); }
   .card__link { display: grid; height: 100%; align-content: start; color: #111; }
   :global(.card__img) { width: 100%; aspect-ratio: 345 / 260; object-fit: cover; }

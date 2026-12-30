@@ -22,6 +22,7 @@ const related = (project.related ?? [])
   .filter((p): p is Project => Boolean(p))
   .slice(0, 3);
 
+const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 const sheet = jobSheet(project);
 const bores = boreSchedule(project);
 const stats = statStrip(project);
@@ -52,7 +53,7 @@ const breadcrumb = {
         </div>
         <div class="actions">
           <a class="btn btn--primary" href="#quote">Request a quote</a>
-          <a class="btn btn--outline" href="/contact">Contact us</a>
+          <a class="btn btn--outline" href={tel} aria-label={`Call ${settings.phone}`}><Icon name="phone" size={18} /> {settings.phone}</a>
         </div>
       </div>
       <PhotoStats image={project.image} alt={project.title} stats={stats} class="hero__photo" eager />
