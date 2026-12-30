@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import FigureRotator from '../components/FigureRotator.astro';
-import RfqSection from '../components/RfqSection.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { getPage, getSettings } from '../lib/content';
 
-const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
+const [page, contact, settings] = await Promise.all([getPage('about'), getPage('contact'), getSettings()]);
+const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 ---
 <Base seo={page.seo} headerTheme="dark">
   <!-- PHILOSOPHY (dark) -->
@@ -19,7 +20,7 @@ const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
         <div class="philosophy__lead">
           <p class="t-body-l">{page.hero.text}</p>
           <div class="actions">
-            <a class="btn btn--primary" href="#quote">Request a quote</a>
+            <a class="btn btn--primary" href="/#quote">Request a quote</a>
             <a class="btn btn--white" href="/contact">Contact us</a>
           </div>
         </div>
@@ -76,7 +77,24 @@ const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
     </div>
   </section>
 
-  <RfqSection settings={settings} />
+  <!-- CONTACT: "Request a quote" links on this page go to the home page's quote form -->
+  <section class="section contact" id="quote" aria-labelledby="contact-heading">
+    <div class="container contact__grid">
+      <div class="contact__copy" data-reveal>
+        <div class="contact__intro">
+          <h2 id="contact-heading" class="t-h2">Contact us</h2>
+          <p class="muted t-body">{contact.text}</p>
+        </div>
+        <p class="t-body-s contact__assurance">Same / next-day response from a real person on our team.</p>
+        <div class="direct">
+          <p class="t-label muted">Prefer to talk?</p>
+          <a href={tel} class="t-h4">{settings.phone}</a>
+          <a href={`mailto:${settings.email}`} class="t-body-s">{settings.email}</a>
+        </div>
+      </div>
+      <ContactForm settings={settings} />
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -134,4 +152,14 @@ const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
     .reg__art { display: none; }
     .doc { padding: 24px; }
   }
+
+  /* CONTACT (same two-column layout as the quote section on other pages) */
+  .contact { background: var(--surface-light); scroll-margin-top: 80px; padding-block: clamp(56px, 7vw, 100px); }
+  .contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .contact__copy { display: grid; gap: 32px; }
+  .contact__intro { display: grid; gap: 16px; max-width: 460px; }
+  .contact__assurance { max-width: 460px; padding-block: 22px; border-block: 1px solid var(--line-strong); color: var(--ink-700); }
+  .direct { display: grid; gap: 10px; }
+  .direct a:hover { color: var(--amber-700); }
+  @media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } }
 </style>
