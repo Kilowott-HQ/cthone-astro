@@ -10,34 +10,16 @@ const tel = (p: string) => `tel:+1${p.replace(/\D/g, '')}`;
 const people = contacts.filter((c) => c.name);
 const inboxes = contacts.filter((c) => !c.name);
 
-const channels = [
-  { key: 'Email', value: settings.email, href: `mailto:${settings.email}` },
-  { key: 'Phone', value: settings.phone, href: tel(settings.phone) },
-  { key: settings.hours.days, value: settings.hours.time },
-  { key: 'Physical address', value: settings.address, href: settings.mapsUrl },
-  { key: 'Mailing address', value: settings.mailingAddress },
-];
 ---
 <Base seo={page.seo}>
   <section class="section contact-hero" id="quote">
     <div class="container">
-      <div class="intro" data-reveal>
-        <p class="t-label amber">{page.eyebrow}</p>
-        <h1 class="t-h1">{page.heading}</h1>
-        <p class="t-body-l muted">{page.text}</p>
-      </div>
-
       <div class="contact-grid">
-        <dl class="channels" data-reveal>
-          {channels.map((c) => (
-            <div class="channel">
-              <dt class="t-label muted">{c.key}</dt>
-              <dd class="t-body-l">
-                {c.href ? <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.value}</a> : c.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div class="intro" data-reveal>
+          <p class="t-label amber">{page.eyebrow}</p>
+          <h1 class="t-h1">{page.heading}</h1>
+          <p class="t-body-l muted">{page.text}</p>
+        </div>
         <ContactForm settings={settings} />
       </div>
     </div>
@@ -85,14 +67,9 @@ const channels = [
 </Base>
 
 <style>
-  .contact-hero { padding-top: clamp(32px, 4vw, 64px); scroll-margin-top: 80px; }
-  .intro { display: grid; gap: 20px; max-width: 760px; }
-  .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 64px); margin-top: 56px; align-items: start; }
-  .channels { background: var(--paper-200); padding: 8px 32px; }
-  .channel { display: grid; gap: 10px; padding-block: 24px; }
-  .channel + .channel { border-top: 1px solid var(--line-paper); }
-  .channel dd { margin: 0; }
-  .channel a:hover { color: var(--amber-700); }
+  .contact-hero { padding-block: clamp(24px, 3vw, 48px); scroll-margin-top: 80px; }
+  .intro { display: grid; gap: 20px; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
   @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 
   /* Figma 02 — WHO TO ASK: 140px padding, 64px head gap, 489px people column beside a 715×470 map */

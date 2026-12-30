@@ -27,6 +27,10 @@ const quoteHref = /^\/(career|thank-you|404)$/.test(Astro.url.pathname.replace(/
             <li><a href={tel}><Icon name="phone" size={22} /> {settings.phone}</a></li>
             <li><a href={`mailto:${settings.email}`}><Icon name="mail" size={22} /> {settings.email}</a></li>
           </ul>
+          <address class="addresses t-body-s">
+            <p><span class="t-label">Physical address</span><a href={settings.mapsUrl} target="_blank" rel="noopener">{settings.address}</a></p>
+            <p><span class="t-label">Mailing address</span>{settings.mailingAddress}</p>
+          </address>
           <ul class="social">
             {settings.socials.map((s) => (
               <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.label} size={20} /></a></li>
@@ -73,8 +77,11 @@ const quoteHref = /^\/(career|thank-you|404)$/.test(Astro.url.pathname.replace(/
   .col-heading { color: var(--on-dark-muted); margin-bottom: 24px; }
   .links { display: grid; gap: 24px; font-size: var(--fs-body-s); color: var(--on-dark-secondary); }
   .contact { display: grid; gap: 14px; font-size: var(--fs-body-s); color: var(--on-dark-primary); }
-  .links a:hover, .contact a:hover { color: var(--amber-500); }
+  .links a:hover, .contact a:hover, .addresses a:hover { color: var(--amber-500); }
   .contact a { display: inline-flex; align-items: center; gap: 8px; }
+  .addresses { display: grid; gap: 16px; margin-top: 24px; max-width: 260px; font-style: normal; color: var(--on-dark-primary); }
+  .addresses p { display: grid; gap: 8px; }
+  .addresses .t-label { color: var(--on-dark-muted); }
   .social { display: flex; gap: 18px; margin-top: 34px; }
   .social a { display: grid; place-items: center; width: 24px; height: 24px; color: var(--on-dark-secondary); transition: color 0.2s; }
   .social a:hover { color: var(--amber-500); }
