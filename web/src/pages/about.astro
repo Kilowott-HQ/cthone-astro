@@ -130,7 +130,7 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
   }
 
   /* STORY */
-  .story__grid { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: clamp(40px, 7vw, 100px); align-items: center; }
+  .story__grid { display: grid; grid-template-columns: minmax(0, 640px) minmax(min-content, 1fr); gap: clamp(40px, 7vw, 100px); align-items: center; }
   .story__copy { display: grid; gap: 16px; }
   .story__copy h2 { margin-bottom: 8px; }
   .values { display: grid; gap: 8px; margin-top: 16px; }
