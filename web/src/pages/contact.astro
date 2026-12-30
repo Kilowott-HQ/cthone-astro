@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import RfqForm from '../components/RfqForm.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { getContacts, getPage, getSettings } from '../lib/content';
 import { imageUrl } from '../lib/sanity';
 
@@ -38,7 +38,7 @@ const channels = [
             </div>
           ))}
         </dl>
-        <RfqForm settings={settings} />
+        <ContactForm settings={settings} />
       </div>
     </div>
   </section>

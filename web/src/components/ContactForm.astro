@@ -1,0 +1,87 @@
+---
+/**
+ * Contact form (Contact page only). The quote form is RfqForm.astro.
+ *
+ * Does not send yet: there is no endpoint for it. /api/quote needs material and part details,
+ * and the static host runs no API routes. Until then, submit validates the fields, then says
+ * nothing was sent and offers email and phone. The button stays disabled without JS.
+ */
+import type { SiteSettings } from '../lib/types';
+
+interface Props {
+  settings: SiteSettings;
+}
+const { settings } = Astro.props;
+const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
+---
+<div class="cform">
+  <form method="POST" class="cform__form" novalidate data-contact-form>
+    <div class="row">
+      <label class="field"><span class="t-label">Name *</span><input name="name" required maxlength="120" autocomplete="name" placeholder="Your name" /></label>
+      <label class="field"><span class="t-label">Company</span><input name="company" maxlength="300" autocomplete="organization" placeholder="Company name" /></label>
+    </div>
+    <div class="row">
+      <label class="field"><span class="t-label">Email *</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@company.com" /></label>
+      <label class="field"><span class="t-label">Phone number</span><input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="(000) 000-0000" /></label>
+    </div>
+    <label class="field"><span class="t-label">Message *</span><textarea name="message" rows="5" required maxlength="5000" placeholder="How can we help?"></textarea></label>
+
+    <button type="submit" class="btn btn--primary btn--block" disabled>Submit</button>
+
+    <p class="cform__error t-body-s" role="alert" data-error hidden></p>
+    <p class="t-body-s" role="status" data-unsent hidden>
+      This form can’t send messages yet, so <strong>your message has not been sent</strong>.
+      Please email <a href={`mailto:${settings.email}`}>{settings.email}</a> or call <a href={tel}>{settings.phone}</a>.
+    </p>
+    <noscript>
+      <p class="t-body-s">
+        This form can’t send messages yet. Please email <a href={`mailto:${settings.email}`}>{settings.email}</a> or call <a href={tel}>{settings.phone}</a>.
+      </p>
+    </noscript>
+  </form>
+</div>
+
+<style>
+  .cform { background: var(--surface-white); color: var(--ink-900); padding: clamp(24px, 3.5vw, 48px); border: 1px solid var(--line-light); }
+  .cform__form { display: grid; gap: 28px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  .field { display: grid; gap: 10px; }
+  .field .t-label { color: var(--ink-600); }
+  .field input, .field textarea {
+    width: 100%; border: 0; border-bottom: 1px solid var(--line-strong);
+    padding: 6px 0 12px; background: transparent; font-size: var(--fs-body-s);
+    border-radius: 0; resize: vertical; transition: border-color 0.2s;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-400); }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--amber-500); }
+  .field input[aria-invalid='true'], .field textarea[aria-invalid='true'] { border-color: #c2410c; }
+
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .cform__error { color: #c2410c; }
+  [data-unsent] a, noscript a { color: var(--amber-700); font-weight: 500; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const errorEl = form.querySelector<HTMLElement>('[data-error]')!;
+    const unsent = form.querySelector<HTMLElement>('[data-unsent]')!;
+    form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let first: HTMLInputElement | HTMLTextAreaElement | null = null;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((el) => {
+        // A required field holding only spaces counts as empty.
+        const bad = !el.checkValidity() || (el.required && !el.value.trim());
+        el.setAttribute('aria-invalid', String(bad));
+        if (bad && !first) first = el;
+      });
+      errorEl.hidden = !first;
+      errorEl.textContent = first ? 'Please fill in the required fields with a valid email address.' : '';
+      unsent.hidden = Boolean(first);
+      if (first) (first as HTMLElement).focus();
+    });
+  });
+</script>
