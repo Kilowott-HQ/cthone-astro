@@ -8,12 +8,14 @@ import ToolSpin from '../components/ToolSpin.astro';
 import Icon from '../components/Icon.astro';
 import RfqSection from '../components/RfqSection.astro';
 import {
-  getHomeProjects, getIndustries, getPage, getProcessSteps, getSettings, getTestimonials,
+  getHomeProjects, getIndustries, getProjects, getPage, getProcessSteps, getSettings, getTestimonials,
 } from '../lib/content';
 
-const [page, settings, projects, industries, testimonials, steps] = await Promise.all([
-  getPage('home'), getSettings(), getHomeProjects(), getIndustries(), getTestimonials(), getProcessSteps(),
+const [page, settings, homeProjects, allProjects, industries, testimonials, steps] = await Promise.all([
+  getPage('home'), getSettings(), getHomeProjects(), getProjects(), getIndustries(), getTestimonials(), getProcessSteps(),
 ]);
+// Every project is listed: the ones picked for the home page first, in that order, then the rest.
+const projects = [...homeProjects, ...allProjects.filter((p) => !homeProjects.includes(p))];
 const featured = testimonials.find((t) => t.featured) ?? testimonials[0];
 const others = testimonials.filter((t) => t !== featured).slice(0, 3);
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -64,20 +66,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="container">
         <div class="work__head" data-reveal>
           <h2 id="work-heading" class="t-h2">{page.work.heading}</h2>
-          <a class="link-arrow" href="/services">See all <span aria-hidden="true"><Icon name="arrow" size={14} /></span></a>
         </div>
         <div class="work__grid">
-          <ol class="parts">
-            {projects.map((p, i) => (
-              <li>
-                <a class="part" href={`/services/${p.slug}`}>
-                  <span class="part__meta t-label"><span>{pad(i + 1)}</span>{p.sector}</span>
-                  <span class="part__name t-body-l">{p.shortTitle}</span>
-                  <span class="part__arrow" aria-hidden="true"><Icon name="arrow" size={14} /></span>
-                </a>
-              </li>
-            ))}
-          </ol>
+          <div class="work__list">
+            <ol class="parts">
+              {projects.map((p, i) => (
+                <li>
+                  <a class="part" href={`/services/${p.slug}`}>
+                    <span class="part__meta t-label"><span>{pad(i + 1)}</span>{p.sector}</span>
+                    <span class="part__name t-body-l">{p.shortTitle}</span>
+                    <span class="part__arrow" aria-hidden="true"><Icon name="arrow" size={14} /></span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <a class="link-arrow work__all" href="/services">See all <span aria-hidden="true"><Icon name="arrow" size={14} /></span></a>
+          </div>
           <Img src={page.work.image} alt="Rows of honed bores" class="work__img" width={1000} sizes="(max-width: 900px) 100vw, 35vw" />
         </div>
       </div>
@@ -227,7 +231,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .work { padding-top: 0; }
   .work__grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr); gap: 24px; margin-top: clamp(40px, 5vw, 72px); align-items: start; }
-  .parts { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, auto); column-gap: 48px; }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(6, auto); column-gap: 48px; }
+  .work__all { margin-top: 32px; }
   .part {
     position: relative; display: grid; gap: 14px; padding: 28px 40px 28px 0;
     border-bottom: 1px solid var(--on-dark-line);

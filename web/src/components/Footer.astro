@@ -6,7 +6,6 @@ import type { SiteSettings } from '../lib/types';
 interface Props { settings: SiteSettings }
 const { settings } = Astro.props;
 const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
-// Pages without a quote form (careers, thank-you, 404) send the link to the Contact page's form.
 // Pages without a quote form send the link to the home page's quote form.
 const path = Astro.url.pathname.replace(/\/$/, '');
 const quoteHref = /^\/(about|contact|contact\/thank-you|career|thank-you|404)$/.test(path) ? '/#quote' : '#quote';
