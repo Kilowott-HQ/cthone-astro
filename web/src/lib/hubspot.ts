@@ -36,8 +36,8 @@ export interface HubSpotContext {
   ipAddress?: string;
 }
 
-const env = (key: string): string | undefined =>
-  (import.meta.env?.[key] as string | undefined) ?? process.env[key];
+// Read when the request runs. import.meta.env would copy the values into the built files.
+const env = (key: string): string | undefined => process.env[key];
 const prop = (key: string, fallback: string) => env(`HUBSPOT_PROP_${key}`) || fallback;
 
 export function toHubSpotPayload(i: RfqInput, ctx: HubSpotContext) {

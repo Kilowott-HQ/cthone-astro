@@ -6,8 +6,8 @@ import { DRAWING_PATH, drawingLink } from '../../lib/drawing-link';
 export const prerender = false;
 
 const HUBSPOT_TIMEOUT_MS = 8000;
-const env = (key: string): string | undefined =>
-  (import.meta.env?.[key] as string | undefined) ?? process.env[key];
+// Read when the request runs. import.meta.env would copy the values into the built files.
+const env = (key: string): string | undefined => process.env[key];
 
 type Fields = Record<string, string>;
 

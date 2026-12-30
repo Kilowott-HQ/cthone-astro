@@ -12,8 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/node": "~11.1.15",
     "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/vercel": "^11.0.22",
     "@sanity/client": "^8.17.0",
     "@sanity/image-url": "^2.2.0",
     "@vercel/blob": "^2.9.0",

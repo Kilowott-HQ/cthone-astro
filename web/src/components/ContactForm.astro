@@ -2,9 +2,9 @@
 /**
  * Contact form (Contact and About pages). The quote form is RfqForm.astro.
  *
- * Does not send yet: there is no endpoint for it. /api/quote needs material and part details,
- * and the static host runs no API routes. Submit validates the fields, then goes to
- * /contact/thank-you (see the TODO in the script). The button stays disabled without JS.
+ * Posts to /api/contact, which forwards to HubSpot. The visitor goes to /contact/thank-you only
+ * once HubSpot has accepted the message; otherwise an error shows and the fields keep their text.
+ * The button stays disabled without JS.
  */
 import type { SiteSettings } from '../lib/types';
 
@@ -15,7 +15,8 @@ const { settings } = Astro.props;
 const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 ---
 <div class="cform">
-  <form method="POST" class="cform__form" novalidate data-contact-form>
+  <form method="POST" action="/api/contact" class="cform__form" novalidate data-contact-form>
+    <p class="visually-hidden"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off" /></label></p>
     <div class="row">
       <label class="field"><span class="t-label">Name *</span><input name="name" required maxlength="120" autocomplete="name" placeholder="Your name" /></label>
       <label class="field"><span class="t-label">Company</span><input name="company" maxlength="300" autocomplete="organization" placeholder="Company name" /></label>
@@ -29,9 +30,12 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
     <button type="submit" class="btn btn--primary btn--block" disabled>Submit</button>
 
     <p class="cform__error t-body-s" role="alert" data-error hidden></p>
+    <p class="cform__error t-body-s" role="alert" data-failed hidden>
+      Sorry, your message was not sent. Please try again, or email <a href={`mailto:${settings.email}`}>{settings.email}</a> or call <a href={tel}>{settings.phone}</a>.
+    </p>
     <noscript>
       <p class="t-body-s">
-        This form can’t send messages yet. Please email <a href={`mailto:${settings.email}`}>{settings.email}</a> or call <a href={tel}>{settings.phone}</a>.
+        This form needs JavaScript. Please email <a href={`mailto:${settings.email}`}>{settings.email}</a> or call <a href={tel}>{settings.phone}</a>.
       </p>
     </noscript>
   </form>
@@ -56,15 +60,20 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
 
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .cform__error { color: #c2410c; }
-  noscript a { color: var(--amber-700); font-weight: 500; }
+  [data-failed] a, noscript a { color: var(--amber-700); font-weight: 500; }
 </style>
 
 <script>
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
     const errorEl = form.querySelector<HTMLElement>('[data-error]')!;
-    form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
+    const failedEl = form.querySelector<HTMLElement>('[data-failed]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const ready = () => { button.disabled = false; button.textContent = 'Submit'; };
+    ready();
+    // Coming back with the browser's Back button must not leave the button stuck on "Sending…".
+    window.addEventListener('pageshow', ready);
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       let first: HTMLInputElement | HTMLTextAreaElement | null = null;
       form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((el) => {
@@ -73,16 +82,29 @@ const tel = `tel:+1${settings.phone.replace(/\D/g, '')}`;
         el.setAttribute('aria-invalid', String(bad));
         if (bad && !first) first = el;
       });
+      failedEl.hidden = true;
       errorEl.hidden = !first;
       errorEl.textContent = first ? 'Please fill in the required fields with a valid email address.' : '';
       if (first) {
         (first as HTMLElement).focus();
         return;
       }
-      // TODO: NOTHING IS SENT YET. Send the message here first, and redirect only after the
-      // submission has succeeded (on failure, show an error and keep what was typed).
-      // Never put form values in the URL.
-      window.location.assign('/contact/thank-you');
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        // Values travel in the request body, never in the URL.
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), page: window.location.pathname }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        window.location.assign('/contact/thank-you');
+      } catch {
+        failedEl.hidden = false;
+        ready();
+      }
     });
   });
 </script>

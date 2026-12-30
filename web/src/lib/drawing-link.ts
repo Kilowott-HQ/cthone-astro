@@ -5,8 +5,8 @@
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-const env = (key: string): string | undefined =>
-  (import.meta.env?.[key] as string | undefined) ?? process.env[key];
+// Read when the request runs. import.meta.env would copy the values into the built files.
+const env = (key: string): string | undefined => process.env[key];
 
 /** Only pathnames our upload route can produce: rfq/<safe-name>-<random>.<ext> */
 export const DRAWING_PATH = /^rfq\/[\w.-]{1,200}$/;
