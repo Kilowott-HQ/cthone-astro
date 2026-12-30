@@ -8,7 +8,7 @@ const { settings, theme = 'light' } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 // Pages without a quote form (careers, thank-you, 404) send the CTA to the Contact page's form.
 // Pages without a quote form send the link to the home page's quote form.
-const quoteHref = /^\/(about|contact|career|thank-you|404)$/.test(path) ? '/#quote' : '#quote';
+const quoteHref = /^\/(about|contact|contact\/thank-you|career|thank-you|404)$/.test(path) ? '/#quote' : '#quote';
 const isActive = (href: string) => {
   const h = href.split('#')[0];
   return h !== '/' && (path === h || path.startsWith(h + '/'));
